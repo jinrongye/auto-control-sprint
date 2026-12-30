@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冲刺讲义 Day 5｜题型④ 根轨迹实战（猜想做题法 + 广义/零度根轨迹）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234E5739'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='16' fill='%23FCFBF7' font-family='serif'%3E%E6%8E%A7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+:root{
+  --c-bg:#F2F1EA;
+  --c-surface:#FCFBF7;
+  --c-surface-alt:#F7F6EF;
+  --c-text:#2C3027;
+  --c-muted:#6D7161;
+  --c-border:#DADBCB;
+  --c-primary:#747C5A;
+  --c-primary-strong:#4E5739;
+  --c-primary-soft:#E3E7D7;
+  --c-primary-tint:#F0F2E8;
+  --c-point:#5C6545;
+  --c-pitfall:#A36552;
+  --c-memo:#4E623F;
+  --c-example:#7B6843;
+  --c-quiz:#6A705D;
+  --c-highlight:#E6DFA8;
+  --c-table-head:#E1E5D5;
+  --c-table-stripe:#F8F7F1;
+  --shadow:0 8px 22px rgba(71,76,55,.06);
+  --radius:8px;
+  --font-serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",Georgia,serif;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"SFMono-Regular","Cascadia Code",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:var(--font-sans);font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--c-primary-strong);text-decoration:none}
+a:hover{text-decoration:underline}
+.katex{overflow-wrap:normal;word-break:normal;font-size:1.03em}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:6px 2px;margin:.35em 0}
+.katex-display>.katex{white-space:nowrap}
+.masthead{border-bottom:1px solid var(--c-border);background:var(--c-surface)}
+.masthead-inner{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.12em;font-weight:700;color:var(--c-primary-strong)}
+.brand-seal{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--c-primary-strong);border-radius:50%;font-family:var(--font-serif);font-size:15px;letter-spacing:0}
+.issue{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-muted)}
+.hero-wrap{max-width:1180px;margin:0 auto;padding:38px 28px 30px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:34px;align-items:center}
+.hero-num{font-family:var(--font-serif);font-size:132px;line-height:.85;color:var(--c-primary);letter-spacing:-.06em;border-right:1px solid var(--c-border);padding-right:24px}
+.hero-num span{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--c-muted);margin-top:14px;padding-left:6px}
+.hero-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;color:var(--c-muted);margin:0 0 10px}
+h1{font-family:var(--font-serif);font-size:clamp(28px,3.8vw,44px);line-height:1.25;margin:0 0 12px;color:#252C1F;font-weight:700}
+.lede{font-size:15.5px;color:var(--c-muted);margin:0 0 16px;max-width:680px}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px}
+.meta{font-size:12.5px;color:#49513A;background:rgba(255,255,255,.55);border:1px solid var(--c-border);padding:4px 10px;border-radius:4px}
+.navbar{position:sticky;top:0;z-index:25;background:rgba(242,241,234,.95);backdrop-filter:blur(10px);border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border)}
+.navbar-inner{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.navbar-inner::-webkit-scrollbar{display:none}
+.navbar a{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--c-muted);padding:13px 14px;white-space:nowrap;border-bottom:2px solid transparent}
+.navbar a:hover{color:var(--c-primary-strong);text-decoration:none;background:rgba(255,255,255,.35)}
+.navbar a.active{color:var(--c-primary-strong);border-bottom-color:var(--c-primary)}
+.navbar a.recap-link{color:var(--c-example);font-weight:700}
+.layout{max-width:1180px;margin:0 auto;padding:36px 28px 84px;display:grid;grid-template-columns:minmax(0,780px) 292px;gap:42px;align-items:start;justify-content:center}
+article{min-width:0}
+section{scroll-margin-top:74px;margin-bottom:48px}
+h2{font-family:var(--font-serif);font-size:27px;line-height:1.3;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid var(--c-primary-strong);color:#252E1F;display:flex;align-items:baseline;gap:12px;scroll-margin-top:74px}
+h2 .sec{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-primary);font-weight:500}
+h3{font-size:18.5px;margin:34px 0 10px;color:#303A27;line-height:1.45;font-weight:700;scroll-margin-top:74px}
+h3:first-of-type{margin-top:4px}
+h4{font-size:16.5px;margin:20px 0 8px;color:#3A442F;line-height:1.5}
+p{margin:0 0 13px}
+.callout{margin:16px 0 20px;padding:13px 16px 13px 18px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);border-radius:0 4px 4px 0;min-width:0;max-width:100%}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin-bottom:0}
+.callout .callout-label{display:inline-block;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--c-point);padding:2px 7px;margin-right:8px;border-radius:2px;vertical-align:1px}
+.callout.pitfall{background:#FBF3EF;border-left-color:var(--c-pitfall)}
+.callout.pitfall .callout-label{background:var(--c-pitfall)}
+.callout.memo{background:#F3F7EF;border-left-color:var(--c-memo)}
+.callout.memo .callout-label{background:var(--c-memo)}
+.formula{margin:14px 0;padding:10px 14px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-primary);text-align:center;color:#303C27;overflow-x:auto;overflow-y:hidden;white-space:normal;max-width:100%;line-height:1.6}
+.mother{margin:22px 0 26px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-example);border-radius:4px;padding:0 0 2px;box-shadow:var(--shadow);min-width:0;max-width:100%}
+.mother-head{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 18px 10px;border-bottom:1px dashed var(--c-border);background:#FBF9F2}
+.tag{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;background:var(--c-example);color:#fff;padding:3px 8px;border-radius:2px}
+.source{font-family:var(--font-mono);font-size:11.5px;color:var(--c-muted);letter-spacing:.02em}
+.mother-body{padding:16px 18px 18px;min-width:0}
+.mother-body p{margin:0 0 9px}
+.field-label{margin:0 0 4px!important}
+.steps{margin:8px 0 14px;padding-left:22px}
+.steps li{margin:8px 0;min-width:0}
+.answer-final{margin:14px 0;padding:11px 14px;border-left:3px solid var(--c-memo);background:var(--c-primary-soft);color:#2E3D28;font-weight:700;overflow-x:auto}
+.self-check{margin:10px 0 0!important;padding:9px 11px;background:var(--c-surface-alt);border:1px dashed var(--c-border);font-size:13.5px;color:var(--c-muted)}
+.score-point{margin:8px 0 6px!important;padding:8px 11px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);font-size:14.5px}
+.figure{margin:20px 0 24px;padding:16px 12px 12px;background:var(--c-surface);border:1px solid var(--c-border);text-align:center;overflow-x:auto;max-width:100%}
+.figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.figcaption,figcaption{font-size:12.5px;color:var(--c-muted);margin-top:8px;line-height:1.6}
+figcaption strong{color:var(--c-primary-strong)}
+.table-caption{font-size:13px;color:var(--c-muted);margin:18px 0 -8px;font-family:var(--font-mono);letter-spacing:.02em}
+.table-wrap{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--c-border);border-radius:4px;background:var(--c-surface);max-width:100%}
+table.striped{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55}
+table.striped th{background:var(--c-table-head);color:#313B26;text-align:left;font-size:13px;letter-spacing:.03em;padding:10px 13px;border-bottom:2px solid #BFC6AE;white-space:nowrap}
+table.striped td{padding:9px 13px;border-bottom:1px solid #E7E7DA;vertical-align:top}
+table.striped tbody tr:nth-child(even){background:var(--c-table-stripe)}
+table.striped tbody tr:last-child td{border-bottom:0}
+.num{text-align:right!important;font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.time-table td:first-child,.time-table th:first-child{white-space:nowrap}
+.list-tight{margin:4px 0 14px;padding-left:20px}
+.list-tight li{margin:5px 0}
+.quiz{margin:14px 0;padding:14px 16px;background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-quiz);border-radius:2px;min-width:0;max-width:100%}
+.quiz-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.qno{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#fff;background:var(--c-quiz);padding:2px 6px;border-radius:2px}
+.qtag{font-family:var(--font-mono);font-size:11px;color:var(--c-muted);border:1px solid var(--c-border);padding:1px 7px;border-radius:2px;background:var(--c-surface-alt)}
+.qtag.bonus{color:#fff;background:var(--c-example);border-color:var(--c-example);font-weight:700}
+.quiz p{margin:0 0 5px}
+.quiz-options{font-size:14.5px}
+.hint{font-size:12.5px;color:var(--c-muted)}
+details{margin:11px 0;background:var(--c-surface);border:1px solid var(--c-border);border-radius:3px;min-width:0;max-width:100%}
+details summary{cursor:pointer;list-style:none;padding:12px 15px;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c-primary-strong);font-size:14.5px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--c-primary);font-size:12px}
+details[open] summary::before{content:"▾"}
+.details-body{padding:13px 16px;border-top:1px dashed var(--c-border);min-width:0}
+.details-body p:last-child{margin-bottom:0}
+.check-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--c-border)}
+.check-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--c-border)}
+.check-list input{margin-top:6px;accent-color:var(--c-primary);width:16px;height:16px;flex:0 0 auto}
+#sec-7 h2{border-bottom-color:var(--c-example)}
+#sec-7 h2 .sec{color:var(--c-example)}
+.recap-item{position:relative;margin:14px 0;padding:13px 16px 13px 50px;background:var(--c-surface);border:1px solid var(--c-border);border-left:4px solid var(--c-memo);border-radius:4px 8px 8px 4px;min-width:0;max-width:100%}
+.recap-item p{margin:0 0 6px}
+.recap-item p:last-child{margin-bottom:0}
+.recap-sym{position:absolute;left:14px;top:12px;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;background:var(--c-memo);line-height:1}
+.recap-item.recap-must{border-left-color:var(--c-memo);background:#F3F7EF}
+.recap-item.recap-must .recap-sym{background:var(--c-memo)}
+.recap-item.recap-confuse{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-confuse .recap-sym{background:var(--c-pitfall)}
+.recap-item.recap-mnemonic{border-left-color:var(--c-example);background:#FBF9F2}
+.recap-item.recap-mnemonic .recap-sym{background:var(--c-example)}
+.recap-item.recap-qa{border-left-color:var(--c-point);background:var(--c-primary-tint)}
+.recap-item.recap-qa .recap-sym{background:var(--c-point)}
+.recap-item.recap-pitfall{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-pitfall .recap-sym{background:var(--c-pitfall)}
+#sec-7 .table-wrap table.striped td:first-child{font-weight:700;color:var(--c-memo);white-space:nowrap}
+#sec-7 .recap-item strong{color:#2E3D28}
+code{font-family:var(--font-mono);font-size:.9em;background:#EEEEDF;padding:1px 4px;border-radius:2px}
+mark{background:var(--c-highlight);padding:0 2px;border-radius:2px}
+aside{position:sticky;top:74px;display:flex;flex-direction:column;gap:16px}
+.side-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:5px;padding:16px 16px 15px;box-shadow:var(--shadow)}
+.side-card h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;color:var(--c-primary);margin:0 0 10px;text-transform:uppercase}
+.side-title{font-family:var(--font-serif);font-size:18px;line-height:1.35;color:#2B3524;margin:0 0 10px}
+.side-formula{font-size:14.5px;text-align:center;padding:10px 6px;background:var(--c-primary-tint);border:1px dashed #CDD3BD;margin:8px 0 10px;overflow-x:auto}
+.side-card p{font-size:13.5px;line-height:1.7;margin:0 0 8px}
+.side-card p:last-child{margin-bottom:0}
+.mini-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.mini-table th,.mini-table td{padding:6px 4px;border-bottom:1px solid #E5E6D8;text-align:left}
+.mini-table th{font-weight:700;color:#4C563E;background:transparent}
+.mini-table td:last-child,.mini-table th:last-child{text-align:right;font-family:var(--font-mono)}
+.side-rule{height:1px;background:var(--c-border);margin:10px 0}
+.side-note{font-size:12.5px;color:var(--c-muted)}
+.footer-note{margin-top:40px;padding:15px 17px;border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);font-size:12.5px;color:var(--c-muted)}
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:26px 22px 64px}
+  aside{position:static;order:-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .side-card:first-child{grid-column:1/-1}
+  .hero-wrap{grid-template-columns:120px minmax(0,1fr);gap:22px;padding:28px 22px 24px}
+  .hero-num{font-size:92px;padding-right:16px}
+  .masthead-inner,.navbar-inner{padding-left:22px;padding-right:22px}
+}
+@media (max-width:720px){
+  body{font-size:15.5px;line-height:1.8;overflow-x:clip}
+  .layout,article,aside,.side-card,.table-wrap,.mother,.quiz,.callout,.recap-item{min-width:0;max-width:100%}
+  code{overflow-wrap:anywhere;word-break:break-word}
+  .katex{overflow-wrap:normal;word-break:normal;font-size:.98em}
+  h1,.lede{max-width:100%;overflow-wrap:anywhere}
+  .hero-wrap{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 16px 20px}
+  .hero-num{font-size:64px;border-right:0;border-bottom:1px solid var(--c-border);padding:0 0 8px;width:100%}
+  .hero-num span{display:inline;font-size:13px;font-family:var(--font-mono);letter-spacing:.1em;margin:0 0 0 10px;padding-left:0;vertical-align:middle}
+  .masthead-inner{padding:10px 16px}.issue{display:none}
+  .navbar-inner{padding:0 12px}
+  .navbar a{padding:11px 10px;font-size:11px}
+  .layout{padding:20px 16px 52px}
+  aside{grid-template-columns:1fr}
+  h2{font-size:22px;flex-direction:column;gap:4px}
+  h3{font-size:17px}
+  .mother-body{padding:14px 14px 16px}
+  table.striped{font-size:13.5px}
+  table.striped th,table.striped td{padding:8px 9px}
+  .formula{padding:9px 8px}
+  .recap-item{padding:12px 12px 12px 46px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.55}
+  .masthead,.navbar,aside{display:none!important}
+  .hero-wrap{display:block;padding:0 0 14px;max-width:none}
+  .hero-num{display:none}
+  .layout{display:block;max-width:none;padding:0}
+  section{margin-bottom:20px;break-inside:auto}
+  .mother,.formula,.figure,.table-wrap,.quiz,.side-card,.recap-item{box-shadow:none}
+  details{display:block!important;break-inside:auto}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  details>*:not(summary){display:block!important}
+  details summary{display:none!important}
+  .details-body{display:block!important;border-top:0;padding:8px 12px}
+  h2,h3{break-after:avoid}
+  tr,.figure,.formula,.recap-item{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+.home-back{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--c-primary-strong);border:1px solid var(--c-border);background:var(--c-primary-tint);padding:4px 10px;border-radius:4px;white-space:nowrap;text-decoration:none}.home-back:hover{background:var(--c-primary-soft);text-decoration:none}@media print{.home-back{display:none!important}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="brand-seal">控</span><span>自动控制原理 · 7 天 90 分冲刺讲义</span></div>
+    <a class="home-back" href="../index.html">← 返回目录</a>
+    <div class="issue">VOL. 05 / 2027-01-02 / 橄榄手册</div>
+  </div>
+</header>
+
+<div class="hero-wrap">
+  <div class="hero-num">05<span>DAY / 07</span></div>
+  <div>
+    <p class="hero-kicker">DAY 5 / 7 · 橄榄手册 · 90 分冲刺</p>
+    <h1>题型④ 根轨迹实战（猜想做题法 + 广义/零度根轨迹）</h1>
+    <p class="lede">把 Day 4 的七条法则升级为考场实战体系：用“猜想做题法”3 秒看穿六种经典构型轮廓，精算分离点、复极点出射角、虚轴交点与稳定参数范围；同时完整攻克广义（参数）根轨迹与零度根轨迹两大必选模块。</p>
+    <div class="meta-row">
+      <span class="meta">日期：2027-01-02</span>
+      <span class="meta">范围：第 4 章（下）</span>
+      <span class="meta">用时：180 min</span>
+      <span class="meta">练习：8 题（概念 2 + 计算 4 + 附加 2）</span>
+      <span class="meta">简答：Q7 / Q8</span>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="章节导航">
+  <div class="navbar-inner">
+    <a href="#sec-0" class="active">00 / 本日导航</a>
+    <a href="#sec-1">01 / 核心考点与母题</a>
+    <a href="#sec-2">02 / 简答必背</a>
+    <a href="#sec-3">03 / 易错与技巧</a>
+    <a href="#sec-4">04 / 限时练习</a>
+    <a href="#sec-5">05 / 闭卷复盘</a>
+    <a href="#sec-6">06 / 答案与解析</a>
+    <a href="#sec-7" class="recap-link">07 / 重点复习速记</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <article>
+<section id="sec-0">
+<h2><span class="sec">SECTION 00</span>本日导航</h2>
+<p>昨天我们学会了劳斯判据与根轨迹七条法则；今天要把七条法则真正变成<strong>考场拿满 12 分的做题肌肉记忆</strong>。你会学到三个最省力的武器：一看零极点就能“猜出轮廓”的<strong>猜想做题法</strong>、解决复极点圆弧方向的<strong>出射/入射角向量法</strong>，以及本方案升格为必选知识点的<strong>广义（参数）根轨迹</strong>和<strong>零度根轨迹</strong>。</p>
+<h3 id="kp-0-1">0.1 时间分配与回炉小测</h3>
+<div class="table-wrap"><table class="striped time-table">
+<thead><tr>
+<th>时段</th>
+<th class="num">用时</th>
+<th>学习任务</th>
+<th>达标动作</th>
+</tr></thead><tbody>
+<tr>
+<td>0–15 min</td>
+<td class="num">15 min</td>
+<td>回炉小测（Day 4 劳斯全零行 + 七条法则）</td>
+<td>闭卷答完 5 道快问，卡壳立刻翻 Day 4</td>
+</tr>
+<tr>
+<td>15–105 min</td>
+<td class="num">90 min</td>
+<td>精讲考点 <code>1.1</code>～<code>1.4</code> 及 4 组母题</td>
+<td>每讲完一题，盖住解答独立重算分离点/出射角</td>
+</tr>
+<tr>
+<td>105–125 min</td>
+<td class="num">20 min</td>
+<td>简答模板 Q7、Q8 背诵与 30 秒复述</td>
+<td>闭卷说清等效开环传函三步法与三处差异</td>
+</tr>
+<tr>
+<td>125–165 min</td>
+<td class="num">40 min</td>
+<td>闭卷限时练习（共 8 题，含附加题 2 题）</td>
+<td>不翻前文，标明计算器模式独立作答</td>
+</tr>
+<tr>
+<td>165–180 min</td>
+<td class="num">15 min</td>
+<td>核对第 6 节解析 + 速览第 7 节</td>
+<td>订正错因，勾选第 5 节复盘清单</td>
+</tr>
+</tbody></table></div>
+<p><strong>回炉小测（5 分钟自检，不计分）</strong>：</p>
+<ol class="list-tight"><li>劳斯表某一行全部为零时，应该怎么做？辅助方程解出的根有什么特征？（参考：用全零行<strong>上一行</strong>系数构造偶数次辅助方程 \(F(s)=0\)，求导后系数替代全零行；辅助方程的根对称于原点，常含纯虚根。）</li><li>常规 \(180^\circ\) 根轨迹的渐近线交点 \(\sigma_a\) 与倾角 \(\varphi_a\) 公式是什么？（参考：\(\sigma_a = \frac{\sum p_i - \sum z_j}{n-m}\)，\(\varphi_a = \frac{(2k+1)\pi}{n-m}\)，\(k=0,1,\dots,n-m-1\)。）</li><li>实轴上某一段属于常规 \(180^\circ\) 根轨迹的判定条件是什么？（参考：该区间<strong>右侧</strong>的开环实数零、极点个数之和为<strong>奇数</strong>。）</li><li>分离点方程 \(\sum\frac{1}{d-p_i} = \sum\frac{1}{d-z_j}\) 解出两个实根后，怎么判定谁才是真正的分离点？（参考：必须位于<strong>实轴根轨迹区间内</strong>，不满足相角条件的实根一律舍去。）</li><li>复数 \(-1 + \mathrm{j}\sqrt{3}\) 的幅角是多少度？（参考：位于第二象限，\(180^\circ - \arctan\sqrt{3} = 120^\circ\)，【计算器 DEG 模式】。）</li></ol>
+<h3 id="kp-0-2">0.2 今日必会题型</h3>
+<ul class="list-tight"><li><strong>常规根轨迹“猜想 + 精算”完整流程</strong>：拿到零极点先在 3 秒内猜出分支走向与大致图形，再精算渐近线、分离/会合点、虚轴交点与稳定 \(K^*\) 范围（对应 <code>教材课后题 4-2</code>、<code>4-3</code>）。</li><li><strong>复数极/零点出射角与入射角</strong>：用“终点减起点”法零符号错误求出 \(\theta_{p_i}\) 与 \(\varphi_{z_i}\)，识别“一零两极”精确圆弧轨迹（对应 <code>改编自 4-4</code>、<code>4-6</code>）。</li><li><strong>4-3 广义（参数）根轨迹（必选）</strong>：把非 \(K^*\) 的变化参数（如系数 \(K\)、极点位置 \(b\)）改写为 \(1 + G_{\mathrm{eq}}(s) = 0\) 的等效开环传函，完整走完绘制步骤（对应 <code>课堂重点图 4-11(1)、4-12(1)</code> 及附加题 <code>4-11(2)</code>）。</li><li><strong>4-3 零度根轨迹（必选）</strong>：识别正反馈与负号因子（如 \(1-s = -(s-1)\)），准确应用与 \(180^\circ\) 法则的三处差异并求圆心半径与稳定范围（对应 <code>课堂重点图 4-14</code> 及附加题）。</li></ul>
+<h3 id="kp-0-3">0.3 验收标准</h3>
+<ul class="list-tight"><li>看到教材 <code>4-2</code> 的六种零极点分布，能不列方程在 5 秒内画出正确概略轮廓。</li><li>能用【计算器 DEG 模式】零符号错误算出复极点出射角，并利用共轭对称性 \(\theta_{\bar{p}} = -\theta_p\) 自检。</li><li>能独立完成 <code>4-11(1)</code>、<code>4-12(1)</code>、<code>4-11(2)</code> 的等效开环传函构造、渐近线、分离点、虚轴交点与稳定参数范围。</li><li>能独立完成 <code>4-14</code> 零度根轨迹的 8 步分析，并算出精确圆心、半径、重实根增益与纯虚根增益。</li><li>闭卷背出简答 <strong>Q7</strong>、<strong>Q8</strong>，采分关键词命中 <strong>≥80%</strong>；限时练习 8 题正确率 <strong>≥80%</strong>。</li></ul>
+<h3 id="kp-0-4">0.4 术语与符号约定表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th>符号/术语</th>
+<th>含义</th>
+<th>本讲义写法说明</th>
+</tr></thead><tbody>
+<tr>
+<td>\(G_{\mathrm{eq}}(s)\)</td>
+<td>等效开环传递函数</td>
+<td>由 \(D(s)=0\) 改写成 \(1+G_{\mathrm{eq}}(s)=0\) 得到</td>
+</tr>
+<tr>
+<td>\(\theta_{p_i}\)</td>
+<td>复数极点 \(p_i\) 处的出射角（起始角）</td>
+<td>离开极点的切线与实轴正方向逆时针夹角（DEG）</td>
+</tr>
+<tr>
+<td>\(\varphi_{z_i}\)</td>
+<td>复数零点 \(z_i\) 处的入射角（终止角）</td>
+<td>进入零点的切线与实轴正方向逆时针夹角（DEG）</td>
+</tr>
+<tr>
+<td>\(\varphi_{z_j p_i}\)</td>
+<td>从零点 \(z_j\) <strong>指向</strong>极点 \(p_i\) 的向量角</td>
+<td>一律按 \(\arg(p_i - z_j)\)（终点减起点）计算</td>
+</tr>
+<tr>
+<td>\(\theta_{p_j p_i}\)</td>
+<td>从极点 \(p_j\) <strong>指向</strong>极点 \(p_i\) 的向量角</td>
+<td>一律按 \(\arg(p_i - p_j)\)（终点减起点）计算</td>
+</tr>
+<tr>
+<td>\(d\)</td>
+<td>实轴分离点或会合点坐标</td>
+<td>必须代回实轴根轨迹区间检验并计算对应增益</td>
+</tr>
+<tr>
+<td>\(K_{\mathrm{cr}}^*,\; K_{\mathrm{cr}}\)</td>
+<td>临界根轨迹增益 / 临界开环增益</td>
+<td>注意区分首一标准型 \(K^*\) 与尾一标准型 \(K\)</td>
+</tr>
+<tr>
+<td>\(\omega_c\)</td>
+<td>虚轴交点角频率（\(s = \pm \mathrm{j}\omega_c\)）</td>
+<td>单位 \(\mathrm{rad/s}\)，由劳斯表全零行或代 \(s=\mathrm{j}\omega\) 求得</td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-0-5">0.5 素材依据清单</h3>
+<ul class="list-tight"><li>教材：《自动控制原理》（胡寿松，第 7 版）第 4 章 4.2～4.3 节（基本法则综合运用、广义根轨迹与零度根轨迹，含表 4-3 对比）。</li><li>课堂重点图 OCR：<code>图片版本资料/课堂重点/adc52de57f983a303f82319353ec0dec_md/adc52de57f983a303f82319353ec0dec.md</code>（习题 <code>4-11</code>～<code>4-14</code>）。</li><li>答案核对：<code>md版本资料/答案md/答案1.md</code>（<code>4-2</code>、<code>4-3(1)</code>、<code>4-4(1)/(2)</code>、<code>4-6</code>、<code>4-11(1)/(2)</code>、<code>4-12(1)</code>、<code>4-14</code>；均已用 Python 独立复算，并在 <code>## 6.</code> 标注参考答案的微瑕与笔误）。</li></ul>
+<p>---</p>
+</section>
+<section id="sec-1">
+<h2><span class="sec">SECTION 01</span>核心考点与母题</h2>
+<h3 id="kp-1-1">1.1 “猜想做题法”全景演练：先看零极点猜轮廓，再精算关键点</h3>
+<p><strong>一句话</strong>：就像看天气云图先判断台风往哪走，画根轨迹也要先花 3 秒猜大方向，再动笔精算拐点与边界。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>为什么不要一上来就列方程？</strong> 零基础同学最容易一看到题就埋头算渐近线、列高次分离点方程，结果算错一个负号画出一张违背物理直觉的怪图。“猜想做题法”把流程反过来：<strong>先定性猜轮廓，再定量精算验证</strong>。一旦你的精算结果和猜想打架，立刻就能发现哪一步算错了。</li></ol>
+<ol class="list-tight"><li><strong>“猜轮廓三问”（拿到任何常规 \(180^\circ\) 根轨迹都按这三句过一遍）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>第一问（几条线，谁去哪？）</strong>：看开环极点数 \(n\) 和有限零点数 \(m\)。有 \(n\) 条分支从极点 <code>×</code> 出发，其中 \(m\) 条跑到零点 <code>○</code>，剩下 \(n - m\) 条按渐近线方向奔向无穷远。</li><li><strong>第二问（实轴哪段涂粗？）</strong>：从最右边的实数零极点开始，<strong>从右往左交替涂色</strong>——最右一个点左边是“奇（涂）”，再往左遇一个实数零/极点变成“偶（空）”，再遇一个变“奇（涂）”，依次交替！（注意：共轭复数零/极点<strong>不影响</strong>实轴奇偶性！）</li><li><strong>第三问（怎么分离、怎么拐弯？）</strong>：</li><li>两相邻极点之间涂了粗线 → 必定<strong>相向撞出实轴</strong>进入复平面（存在分离点）；</li><li>两相邻零点之间涂了粗线 → 复分支必定<strong>相向落回实轴</strong>再奔向两端零点（存在会合点）；</li><li>一极一零之间涂了粗线 → 极点直接沿实轴走向零点，<strong>通常无需离开实轴</strong>。</li></ul>
+<ol class="list-tight"><li><strong>六种经典构型矩阵（熟记这 6 张脸，90% 考题都能一眼认出）</strong>： 图 1 完整还原了胡寿松教材习题 <code>4-2</code>（图 4-38）的六种经典开环零极点分布与对应根轨迹形状：</li></ol>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444" role="img" aria-labelledby="fig1-title fig1-desc">
+  <title id="fig1-title">六种经典零极点根轨迹“一眼猜轮廓”矩阵图</title>
+  <desc id="fig1-desc">还原教材习题 4-2（图 4-38）的六种经典开环零极点分布及对应的 180 度闭环概略根轨迹轮廓。</desc>
+  <rect x="0" y="0" width="720" height="444" rx="8" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <text x="16" y="23" font-size="13" font-weight="700" fill="#4E5739">六种经典 180° 根轨迹构型（先看零极点，3 秒猜轮廓）</text>
+  <text x="704" y="23" text-anchor="end" font-size="12" fill="#6D7161">× 开环极点  ○ 开环零点  实线 根轨迹</text>
+  <rect x="10" y="34" width="224" height="194" rx="6" fill="#F0F2E8" fill-opacity="0.55" stroke="#747C5A" stroke-width="1"/>
+  <text x="20" y="53" font-size="12" font-weight="700" fill="#4E5739">(a) 交错分布：全在实轴</text>
+  <text x="20" y="219" font-size="12" fill="#6D7161">n=2, m=2｜两段实轴，无分离点</text>
+  <line x1="26" y1="136" x2="222" y2="136" stroke="#6D7161" stroke-width="1"/>
+  <line x1="204" y1="66" x2="204" y2="202" stroke="#6D7161" stroke-width="1"/>
+  <polygon points="222.0,136.0 217.7,133.5 217.7,138.5" fill="#6D7161"/>
+  <polygon points="204.0,66.0 201.5,70.3 206.5,70.3" fill="#6D7161"/>
+  <text x="208" y="150" font-size="12" fill="#6D7161">0</text>
+  <line x1="204.0" y1="136.0" x2="159.0" y2="136.0" stroke="#4E5739" stroke-width="2.6"/>
+  <line x1="114.0" y1="136.0" x2="69.0" y2="136.0" stroke="#4E5739" stroke-width="2.6"/>
+  <polygon points="178.5,136.0 183.7,139.0 183.7,133.0" fill="#4E5739"/>
+  <polygon points="88.5,136.0 93.7,139.0 93.7,133.0" fill="#4E5739"/>
+  <line x1="199.5" y1="131.5" x2="208.5" y2="140.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="199.5" y1="140.5" x2="208.5" y2="131.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <line x1="109.5" y1="131.5" x2="118.5" y2="140.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="109.5" y1="140.5" x2="118.5" y2="131.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="159.0" cy="136.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="69.0" cy="136.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <rect x="248" y="34" width="224" height="194" rx="6" fill="#F0F2E8" fill-opacity="0.55" stroke="#747C5A" stroke-width="1"/>
+  <text x="258" y="53" font-size="12" font-weight="700" fill="#4E5739">(b) 两极夹两零：实轴双向合拢</text>
+  <text x="258" y="219" font-size="12" fill="#6D7161">n=2, m=2｜无渐近线，恒稳定</text>
+  <line x1="264" y1="136" x2="460" y2="136" stroke="#6D7161" stroke-width="1"/>
+  <line x1="442" y1="66" x2="442" y2="202" stroke="#6D7161" stroke-width="1"/>
+  <polygon points="460.0,136.0 455.7,133.5 455.7,138.5" fill="#6D7161"/>
+  <polygon points="442.0,66.0 439.5,70.3 444.5,70.3" fill="#6D7161"/>
+  <text x="446" y="150" font-size="12" fill="#6D7161">0</text>
+  <line x1="442.0" y1="136.0" x2="397.0" y2="136.0" stroke="#4E5739" stroke-width="2.6"/>
+  <line x1="307.0" y1="136.0" x2="352.0" y2="136.0" stroke="#4E5739" stroke-width="2.6"/>
+  <polygon points="416.5,136.0 421.7,139.0 421.7,133.0" fill="#4E5739"/>
+  <polygon points="332.5,136.0 327.3,133.0 327.3,139.0" fill="#4E5739"/>
+  <line x1="437.5" y1="131.5" x2="446.5" y2="140.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="437.5" y1="140.5" x2="446.5" y2="131.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <line x1="302.5" y1="131.5" x2="311.5" y2="140.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="302.5" y1="140.5" x2="311.5" y2="131.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="397.0" cy="136.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="352.0" cy="136.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <rect x="486" y="34" width="224" height="194" rx="6" fill="#F0F2E8" fill-opacity="0.55" stroke="#747C5A" stroke-width="1"/>
+  <text x="496" y="53" font-size="12" font-weight="700" fill="#4E5739">(c) 一实二复极点：±60° 出右半平面</text>
+  <text x="496" y="219" font-size="12" fill="#6D7161">n=3, m=0｜有临界 K*，越界失稳</text>
+  <line x1="502" y1="136" x2="698" y2="136" stroke="#6D7161" stroke-width="1"/>
+  <line x1="658" y1="66" x2="658" y2="202" stroke="#6D7161" stroke-width="1"/>
+  <polygon points="698.0,136.0 693.7,133.5 693.7,138.5" fill="#6D7161"/>
+  <polygon points="658.0,66.0 655.5,70.3 660.5,70.3" fill="#6D7161"/>
+  <text x="662" y="150" font-size="12" fill="#6D7161">0</text>
+  <line x1="606.7" y1="136.0" x2="635.3" y2="86.5" stroke="#7B6843" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="606.7" y1="136.0" x2="635.3" y2="185.5" stroke="#7B6843" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="636.0" y1="136" x2="506" y2="136" stroke="#4E5739" stroke-width="2.6"/>
+  <polygon points="587.6,136.0 592.8,139.0 592.8,133.0" fill="#4E5739"/>
+  <polyline points="592.0,92.0 597.2,96.5 610.9,99.3 621.5,91.8 629.2,82.9 636.0,73.8" fill="none" stroke="#4E5739" stroke-width="2.4"/>
+  <polyline points="592.0,180.0 597.2,175.5 610.9,172.7 621.5,180.2 629.2,189.1 636.0,198.2" fill="none" stroke="#4E5739" stroke-width="2.4"/>
+  <line x1="631.5" y1="131.5" x2="640.5" y2="140.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="631.5" y1="140.5" x2="640.5" y2="131.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <line x1="587.5" y1="87.5" x2="596.5" y2="96.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="587.5" y1="96.5" x2="596.5" y2="87.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <line x1="587.5" y1="175.5" x2="596.5" y2="184.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="587.5" y1="184.5" x2="596.5" y2="175.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <rect x="10" y="242" width="224" height="194" rx="6" fill="#F0F2E8" fill-opacity="0.55" stroke="#747C5A" stroke-width="1"/>
+  <text x="20" y="261" font-size="12" font-weight="700" fill="#4E5739">(d) 两极两零：先分离再圆弧会合</text>
+  <text x="20" y="427" font-size="12" fill="#6D7161">n=2, m=2｜圆心在两实分离点中点</text>
+  <line x1="26" y1="344" x2="222" y2="344" stroke="#6D7161" stroke-width="1"/>
+  <line x1="204" y1="274" x2="204" y2="410" stroke="#6D7161" stroke-width="1"/>
+  <polygon points="222.0,344.0 217.7,341.5 217.7,346.5" fill="#6D7161"/>
+  <polygon points="204.0,274.0 201.5,278.3 206.5,278.3" fill="#6D7161"/>
+  <text x="208" y="358" font-size="12" fill="#6D7161">0</text>
+  <line x1="204.0" y1="344" x2="168.0" y2="344" stroke="#4E5739" stroke-width="2.6"/>
+  <line x1="96.0" y1="344" x2="60.0" y2="344" stroke="#4E5739" stroke-width="2.6"/>
+  <circle cx="132.0" cy="344.0" r="50.9" fill="none" stroke="#4E5739" stroke-width="2.4"/>
+  <polygon points="128.0,293.1 133.2,296.1 133.2,290.1" fill="#4E5739"/>
+  <polygon points="128.0,394.9 133.2,397.9 133.2,391.9" fill="#4E5739"/>
+  <line x1="199.5" y1="339.5" x2="208.5" y2="348.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="199.5" y1="348.5" x2="208.5" y2="339.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <line x1="163.5" y1="339.5" x2="172.5" y2="348.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="163.5" y1="348.5" x2="172.5" y2="339.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="96.0" cy="344.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="60.0" cy="344.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <rect x="248" y="242" width="224" height="194" rx="6" fill="#F0F2E8" fill-opacity="0.55" stroke="#747C5A" stroke-width="1"/>
+  <text x="258" y="261" font-size="12" font-weight="700" fill="#4E5739">(e) 两极二复零：圆弧奔向复零点</text>
+  <text x="258" y="427" font-size="12" fill="#6D7161">n=2, m=2｜复数轨迹为精确圆弧</text>
+  <line x1="264" y1="344" x2="460" y2="344" stroke="#6D7161" stroke-width="1"/>
+  <line x1="442" y1="274" x2="442" y2="410" stroke="#6D7161" stroke-width="1"/>
+  <polygon points="460.0,344.0 455.7,341.5 455.7,346.5" fill="#6D7161"/>
+  <polygon points="442.0,274.0 439.5,278.3 444.5,278.3" fill="#6D7161"/>
+  <text x="446" y="358" font-size="12" fill="#6D7161">0</text>
+  <line x1="442.0" y1="344" x2="390.0" y2="344" stroke="#4E5739" stroke-width="2.6"/>
+  <path d="M 338.0,292.0 A 54.8,54.8 0 1 1 338.0,396.0" fill="none" stroke="#4E5739" stroke-width="2.4"/>
+  <polygon points="352.3,289.2 357.5,292.2 357.5,286.2" fill="#4E5739"/>
+  <line x1="437.5" y1="339.5" x2="446.5" y2="348.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="437.5" y1="348.5" x2="446.5" y2="339.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <line x1="385.5" y1="339.5" x2="394.5" y2="348.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="385.5" y1="348.5" x2="394.5" y2="339.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="338.0" cy="292.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="338.0" cy="396.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <rect x="486" y="242" width="224" height="194" rx="6" fill="#F0F2E8" fill-opacity="0.55" stroke="#747C5A" stroke-width="1"/>
+  <text x="496" y="261" font-size="12" font-weight="700" fill="#4E5739">(f) 三极二零：拱桥跨过零点回实轴</text>
+  <text x="496" y="427" font-size="12" fill="#6D7161">n=3, m=2｜渐近线 180° 奔 -∞</text>
+  <line x1="502" y1="344" x2="698" y2="344" stroke="#6D7161" stroke-width="1"/>
+  <line x1="680" y1="274" x2="680" y2="410" stroke="#6D7161" stroke-width="1"/>
+  <polygon points="698.0,344.0 693.7,341.5 693.7,346.5" fill="#6D7161"/>
+  <polygon points="680.0,274.0 677.5,278.3 682.5,278.3" fill="#6D7161"/>
+  <text x="684" y="358" font-size="12" fill="#6D7161">0</text>
+  <line x1="680.0" y1="344" x2="659.0" y2="344" stroke="#4E5739" stroke-width="2.6"/>
+  <line x1="638.0" y1="344" x2="617.0" y2="344" stroke="#4E5739" stroke-width="2.6"/>
+  <line x1="596.0" y1="344" x2="504" y2="344" stroke="#4E5739" stroke-width="2.6"/>
+  <polyline points="668.0,344.0 667.9,341.2 667.3,336.8 665.8,331.5 662.7,324.8 658.3,318.5 651.9,312.0 641.7,304.3 629.5,297.4 614.6,291.9 598.0,289.9 580.8,292.7 563.7,301.9 550.9,316.4 544.5,332.3 543.2,344.0" fill="none" stroke="#4E5739" stroke-width="2.3"/>
+  <polyline points="668.0,344.0 667.9,346.8 667.3,351.2 665.8,356.5 662.7,363.2 658.3,369.5 651.9,376.0 641.7,383.7 629.5,390.6 614.6,396.1 598.0,398.1 580.8,395.3 563.7,386.1 550.9,371.6 544.5,355.7 543.2,344.0" fill="none" stroke="#4E5739" stroke-width="2.3"/>
+  <polygon points="598.1,290.0 603.3,293.0 603.3,287.0" fill="#4E5739"/>
+  <polygon points="598.1,398.0 603.3,401.0 603.3,395.0" fill="#4E5739"/>
+  <line x1="675.5" y1="339.5" x2="684.5" y2="348.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="675.5" y1="348.5" x2="684.5" y2="339.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <line x1="654.5" y1="339.5" x2="663.5" y2="348.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="654.5" y1="348.5" x2="663.5" y2="339.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <line x1="612.5" y1="339.5" x2="621.5" y2="348.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/><line x1="612.5" y1="348.5" x2="621.5" y2="339.5" stroke="#A36552" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="638.0" cy="344.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="596.0" cy="344.0" r="4.8" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+</svg>
+<figcaption><strong>图 1｜六种经典零极点根轨迹“一眼猜轮廓”矩阵图</strong> 按教材习题 4-2（图 4-38）还原；拿到题目先归类到这 6 种构型之一，再精算关键点。</figcaption>
+</figure>
+<ol class="list-tight"><li><strong>从“猜轮廓”到“精算关键点”的三把尺子</strong>：</li></ol>
+<ul class="list-tight"><li><strong>分离/会合点 \(d\)</strong>：令 \(\dfrac{\mathrm{d}K^*}{\mathrm{d}s} = 0\)，等效公式为 \(\sum_{i=1}^{n}\dfrac{1}{d-p_i} = \sum_{j=1}^{m}\dfrac{1}{d-z_j}\)（零点放一边、极点放一边，绝不漏负号）。</li><li><strong>虚轴交点与临界 \(K_{\mathrm{cr}}^*\)</strong>：既可以用 Day 4 的<strong>劳斯表法</strong>（让 \(s^1\) 行或对应行为 0，再解上一行辅助方程），也可以直接令 \(s = \mathrm{j}\omega\) 代入闭环特征方程 \(D(\mathrm{j}\omega)=0\)，拆成实部 = 0、虚部 = 0 两个方程联立求解！</li><li><strong>稳定 \(K^*\) 范围</strong>：当所有开环极点都在左半平面时，常见情形是 \(0 &lt; K^* &lt; K_{\mathrm{cr}}^*\)（但若存在右半平面开环极点，则需用完整劳斯表确认<strong>双边范围</strong>！）。</li></ul>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li>考题问法：“已知开环零极点分布/开环传函，概略绘出闭环根轨迹，并求分离点、虚轴交点及系统稳定时的 \(K^*\)（或 \(K\)）范围。”</li><li>按步给分（典型 12 分）：起终点与分支数（2 分）→ 实轴区间（1 分）→ 渐近线 \(\sigma_a, \varphi_a\)（2 分）→ 分离点 \(d\) 及取舍（2 分）→ 虚轴交点与 \(K_{\mathrm{cr}}^*\)（2 分）→ 规范根轨迹草图含箭头与关键坐标（3 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：教材课后题 <code>4-2</code> 精选 4 构型（<code>a</code>、<code>c</code>、<code>d</code>、<code>e</code>；原图无具体刻度，下述精算数据为按图 4-38 比例附设的典型坐标示例，已用 Python 复算验证）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>按图 1 所示的 4 种经典构型完成“猜想 → 精算”全流程：</p>
+<p>(1) 构型 <code>(a)</code>：极点 \(0, -2\)，零点 \(-1, -3\)； (2) 构型 <code>(c)</code>：极点 \(-1, -3\pm\mathrm{j}2\)（即 \(G(s)=\dfrac{K^*}{(s+1)(s^2+6s+13)}\)），求渐近线、虚轴交点及稳定 \(K^*\) 范围； (3) 构型 <code>(d)</code>：极点 \(0, -1\)，零点 \(-3, -4\)（即 \(G(s)=\dfrac{K^*(s+3)(s+4)}{s(s+1)}\)），求分离点、会合点及对应 \(K^*\)； (4) 构型 <code>(e)</code>：极点 \(0, -2\)，复零点 \(-4\pm\mathrm{j}2\)，说出猜想轮廓与分离点位置。</p>
+<p><strong>思路：</strong>先遮住所有公式，只盯 <code>×</code> 和 <code>○</code> 喊出“几条分支、哪段涂粗、会不会出实轴”。然后再针对需要精算的构型 <code>(c)</code> 和 <code>(d)</code> 列出渐近线、分离点与劳斯表方程，逐项验算是否和猜想一致。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li><strong>构型 <code>(a)</code>（\(p = 0, -2;\; z = -1, -3\)）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>猜轮廓</strong>：\(n=2, m=2\)，无渐近线；从右往左交替涂粗，实轴根轨迹为 \([-1, 0]\) 和 \([-3, -2]\)。两个区间都是一极一零配对，故极点 <code>0</code> 直接向左走到 <code>-1</code>，极点 <code>-2</code> 直接向左走到 <code>-3</code>。</li><li><strong>结论</strong>：无分离点、无虚轴交点，对所有 \(K^* &gt; 0\) 闭环系统恒稳定。</li></ul>
+<ol class="steps"><li><strong>构型 <code>(c)</code>（\(p_1 = -1,\; p_{2,3} = -3\pm\mathrm{j}2\)，\(m=0\)）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>猜轮廓</strong>：\(n=3, m=0\)，有 3 条分支全部奔向无穷远；实轴只有 1 个实极点 <code>-1</code>，故区间 \((-\infty, -1]\) 为根轨迹（实极点向左奔 \(-\infty\)）。剩下 2 条共轭复极点沿渐近线向右上方和右下方延伸，<strong>一定会穿过虚轴进入右半平面</strong>。</li><li><strong>渐近线</strong>：</li></ul>
+<div class="formula">\[
+\sigma_a = \frac{(-1) + (-3+\mathrm{j}2) + (-3-\mathrm{j}2) - 0}{3 - 0} = -\frac{7}{3} \approx -2.333, \qquad \varphi_a = \frac{(2k+1)\pi}{3} = \pm 60^\circ,\; 180^\circ
+\]</div>
+<ul class="list-tight"><li><strong>检查有无实轴分离点</strong>：</li></ul>
+<div class="formula">\[
+K^* = -(s^3 + 7s^2 + 19s + 13) \implies \frac{\mathrm{d}K^*}{\mathrm{d}s} = -(3s^2 + 14s + 19) = 0
+\]</div>
+<p>判别式 \(\Delta = 14^2 - 4\times 3\times 19 = 196 - 228 = -32 &lt; 0\)，<strong>无实根</strong>，因此实轴上不存在分离点，与猜想一致！</p>
+<ul class="list-tight"><li><strong>虚轴交点与稳定 \(K^*\) 范围</strong>：闭环特征方程为</li></ul>
+<div class="formula">\[
+D(s) = (s+1)(s^2+6s+13) + K^* = s^3 + 7s^2 + 19s + (13 + K^*) = 0
+\]</div>
+<p>列劳斯表：</p>
+<ul class="list-tight"><li>\(s^3\) 行：\(1,\quad 19\)</li><li>\(s^2\) 行：\(7,\quad 13+K^*\)</li><li>\(s^1\) 行：\(\dfrac{7\times 19 - 1\times(13+K^*)}{7} = \dfrac{133 - 13 - K^*}{7} = \dfrac{120 - K^*}{7}\)</li><li>\(s^0\) 行：\(13 + K^*\)</li></ul>
+<p>由第一列全正得 \(120 - K^* &gt; 0\) 且 \(13 + K^* &gt; 0\)，结合 \(K^* &gt; 0\)，稳定范围为 <mark>\(0 &lt; K^* &lt; 120\)</mark>。 当 \(K^* = 120\) 时，由 \(s^2\) 行辅助方程得：</p>
+<div class="formula">\[
+7s^2 + (13 + 120) = 7s^2 + 133 = 0 \implies s^2 = -19 \implies s = \pm \mathrm{j}\sqrt{19} \approx \pm \mathrm{j}4.359
+\]</div>
+<ol class="steps"><li><strong>构型 <code>(d)</code>（\(p = 0, -1;\; z = -3, -4\)）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>猜轮廓</strong>：\(n=2, m=2\)，无渐近线；从右往左交替涂粗，实轴根轨迹为 \([-1, 0]\)（两极之间）和 \([-4, -3]\)（两零之间）。两极从 <code>0</code> 和 <code>-1</code> 相向撞出实轴，走对称圆弧跨过 <code>(-3, -1)</code> 空白区，再落回 <code>(-4, -3)</code> 会合后分别进入 <code>-3</code> 和 <code>-4</code>！</li><li><strong>精算分离点与会合点</strong>：</li></ul>
+<div class="formula">\[
+\frac{1}{d} + \frac{1}{d+1} = \frac{1}{d+3} + \frac{1}{d+4}
+\]</div>
+<p>两边分别通分：</p>
+<div class="formula">\[
+\frac{2d+1}{d^2+d} = \frac{2d+7}{d^2+7d+12}
+\]</div>
+<p>交叉相乘并逐项展开：</p>
+<div class="formula">\[
+(2d+1)(d^2+7d+12) = (2d+7)(d^2+d)
+\]</div>
+<div class="formula">\[
+2d^3 + 15d^2 + 31d + 12 = 2d^3 + 9d^2 + 7d
+\]</div>
+<p>消去 \(2d^3\) 并移项合并同类项：</p>
+<div class="formula">\[
+6d^2 + 24d + 12 = 0 \implies d^2 + 4d + 2 = 0
+\]</div>
+<p>用求根公式得：</p>
+<div class="formula">\[
+d = \frac{-4 \pm \sqrt{16 - 8}}{2} = -2 \pm \sqrt{2}
+\]</div>
+<p>即 \(d_1 = -2 + \sqrt{2} \approx -0.5858 \in [-1, 0]\)（<strong>分离点</strong>），\(d_2 = -2 - \sqrt{2} \approx -3.414 \in [-4, -3]\)（<strong>会合点</strong>）。两点均在实轴根轨迹区间内，全部保留！</p>
+<ul class="list-tight"><li><strong>对应根轨迹增益（幅值条件）</strong>：</li></ul>
+<div class="formula">\[
+K_1^* = \frac{|d_1||d_1+1|}{|d_1+3||d_1+4|} = \frac{0.5858 \times 0.4142}{2.4142 \times 3.4142} = \frac{0.2426}{8.2426} \approx 0.02943
+\]</div>
+<div class="formula">\[
+K_2^* = \frac{|d_2||d_2+1|}{|d_2+3||d_2+4|} = \frac{3.4142 \times 2.4142}{0.4142 \times 0.5858} = \frac{8.2426}{0.2426} \approx 33.97
+\]</div>
+<ul class="list-tight"><li><strong>圆心与半径</strong>：圆心恰为两实分离/会合点中点 \((-2, 0)\)，半径 \(R = \sqrt{2} \approx 1.414\)，全部根轨迹在左半平面，故 \(K^* &gt; 0\) 恒稳定。</li></ul>
+<ol class="steps"><li><strong>构型 <code>(e)</code>（\(p = 0, -2;\; z = -4\pm\mathrm{j}2\)）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>猜轮廓</strong>：\(n=2, m=2\)，无渐近线；实轴根轨迹只有 \([-2, 0]\)。两条分支从 <code>0</code> 和 <code>-2</code> 相向分离出实轴，沿着精确圆弧绕向左方，最终分别进入复零点 \(-4+\mathrm{j}2\) 和 \(-4-\mathrm{j}2\)（全在左半平面，对所有 \(K^* &gt; 0\) 恒稳定）。</li><li><strong>分离点</strong>：经 \(\frac{1}{d} + \frac{1}{d+2} = \frac{2(d+4)}{(d+4)^2+4}\) 解得 \(d \approx -1.225 \in [-2, 0]\)（另一根 \(-5.442\) 在根轨迹外舍去）。</li></ul>
+<p class="score-point"><strong>得分点：</strong>每个构型先写清分支数与实轴区间（2 分）；<code>(c)</code> 的渐近线、判别式查分离点、劳斯表求 \(K^*&lt;120\) 与 \(\pm\mathrm{j}\sqrt{19}\)（5 分）；<code>(d)</code> 的通分展开消元求 \(d=-2\pm\sqrt{2}\) 与 \(K_1^*, K_2^*\)（4 分）；猜想与精算呼应（1 分）。</p>
+<p class="self-check"><strong>自查：</strong></p>
+<ul class="list-tight"><li>对 <code>(c)</code>，检查 \(\sum_{i=1}^3 s_i\) 在 \(K^*=120\) 时应等于原极点之和 \(-7\)：已知两根 \(\pm\mathrm{j}\sqrt{19}\) 之和为 0，故第三根必为 \(-7\)。代回 \(D(-7) = (-7)^3 + 7(-7)^2 + 19(-7) + 133 = -343 + 343 - 133 + 133 = 0\)，完全吻合！</li><li>对 <code>(d)</code>，检验圆顶 \(s = -2 + \mathrm{j}\sqrt{2}\)：它到两零点与两极点满足相角条件，且实轴上 \(d_1, d_2\) 恰好关于 \(-2\) 对称，对称性完全成立。</li></ul>
+</div>
+</article>
+<p><strong>变式提示</strong>：若构型 <code>(d)</code> 中最左的零点被移到右半平面，就会变成“极点全部在左、却可能有分支穿虚轴”；若出现“3 极 2 零”（图 1 <code>(f)</code>），\(n-m=1\) 只有一条渐近线 \(\varphi_a = 180^\circ\)，跨过中间零点后会<strong>拱桥回落</strong>到最左零点左侧的实轴区间！</p>
+<p>---</p>
+<h3 id="kp-1-2">1.2 含复数极/零点的出射角、入射角与圆弧根轨迹</h3>
+<p><strong>一句话</strong>：站在目标复极点上看四周，把其他零极点指向自己的箭头角度“加零减极”，就是它出发的切线方向。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>为什么会有出射角 \(\theta_{p_i}\) 和入射角 \(\varphi_{z_i}\)？</strong> 根轨迹从实轴分离时，切线角度总固定为 \(\pm 90^\circ\)；但如果起点本身是一对<strong>共轭复数极点</strong>（如 \(p = -1 \pm \mathrm{j}2\)），曲线一离开它就会斜着飞出去！这个离开切线与实轴正方向的逆时针夹角叫<strong>出射角（起始角）\(\theta_{p_i}\)</strong>；同理，进入复数零点的切线角度叫<strong>入射角（终止角）\(\varphi_{z_i}\)</strong>。</li></ol>
+<ol class="list-tight"><li><strong>零基础绝不搞错的推导（来自相角条件）</strong>： 在目标复极点 \(p_i\) 旁边取一个极近的测试点 \(s \approx p_i\)，向量 \((s - p_i)\) 的方向恰恰就是根轨迹离开 \(p_i\) 的方向 \(\theta_{p_i}\)。把这个点代入常规 \(180^\circ\) 相角条件：</li></ol>
+<div class="formula">\[
+\sum_{j=1}^{m} \angle(p_i - z_j) - \sum_{\substack{j=1 \\ j\neq i}}^{n} \angle(p_i - p_j) - \theta_{p_i} = (2k+1)\cdot 180^\circ
+\]</div>
+<p>把 \(-\theta_{p_i}\) 移到右边，就得到<strong>出射角公式</strong>（口诀：<strong>加零去余极</strong>）：</p>
+<div class="formula">\[
+\theta_{p_i} = 180^\circ + \sum_{j=1}^{m} \varphi_{z_j p_i} - \sum_{\substack{j=1 \\ j\neq i}}^{n} \theta_{p_j p_i} \pmod{360^\circ}
+\]</div>
+<p>同理，把测试点放在复零点 \(z_i\) 旁，解出<strong>入射角公式</strong>（口诀：<strong>加极去余零</strong>）：</p>
+<div class="formula">\[
+\varphi_{z_i} = 180^\circ + \sum_{j=1}^{n} \theta_{p_j z_i} - \sum_{\substack{j=1 \\ j\neq i}}^{m} \varphi_{z_j z_i} \pmod{360^\circ}
+\]</div>
+<ol class="list-tight"><li><strong>向量角怎么量？记住四字铁律：终点减起点！</strong> 例如求 \(\varphi_{z_j p_i}\)（从零点 \(z_j\) 指向极点 \(p_i\)），一定计算 \(\Delta = p_i - z_j = \Delta x + \mathrm{j}\Delta y\)，然后看 \((\Delta x, \Delta y)\) 在哪个象限再用【计算器 DEG 模式】：</li></ol>
+<ul class="list-tight"><li>第一象限（\(\Delta x &gt; 0,\; \Delta y &gt; 0\)）：\(\arctan(\Delta y/\Delta x)\)（\(0^\circ \sim 90^\circ\)）</li><li>第二象限（\(\Delta x &lt; 0,\; \Delta y &gt; 0\)）：\(180^\circ - \arctan(|\Delta y|/|\Delta x|)\)（\(90^\circ \sim 180^\circ\)）</li><li>第三象限（\(\Delta x &lt; 0,\; \Delta y &lt; 0\)）：\(180^\circ + \arctan(|\Delta y|/|\Delta x|)\)（或负角 \(-180^\circ + \arctan|\Delta y/\Delta x|\)）</li><li>第四象限（\(\Delta x &gt; 0,\; \Delta y &lt; 0\)）：\(-\arctan(|\Delta y|/\Delta x)\)（\(-90^\circ \sim 0^\circ\)）</li><li>正上方（\(\Delta x = 0,\; \Delta y &gt; 0\)）：\(+90^\circ\)；正下方（\(\Delta x = 0,\; \Delta y &lt; 0\)）：\(-90^\circ\)。</li></ul>
+<ol class="list-tight"><li><strong>复数根轨迹的“圆弧福利”</strong>： 只要系统是<strong>“两极 + 一零”</strong>（无论两极是实极点还是共轭复极点，只要零点在实轴上），它的复数部分根轨迹<strong>必定是以该实零点 \((z_1, 0)\) 为圆心、以零点到极点（或分离点）距离 \(R\) 为半径的精确圆弧</strong>！画完圆弧后还可以用“<strong>切线垂直于半径</strong>”秒检你算的出射角对不对！</li></ol>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" aria-labelledby="fig2-title fig2-desc">
+  <title id="fig2-title">复极点出射角量角几何图</title>
+  <desc id="fig2-desc">以母题 1.2 的开环传函为例，演示在复极点 p2=-1+j2 处如何量取向量角 φ_z1p2=63.43° 与 θ_p1p2=90°，算出出射角 θ_p2=153.43° 并贴合以 (-2,0) 为圆心的圆弧。</desc>
+  <rect x="0" y="0" width="720" height="350" rx="8" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <rect x="16" y="18" width="212" height="314" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+  <text x="30" y="44" font-size="13" font-weight="700" fill="#4E5739">量角口诀：终点减起点</text>
+  <text x="30" y="72" font-size="12" fill="#2C3027">向量 z₁ → p₂：</text>
+  <text x="30" y="92" font-size="12" fill="#2C3027">Δ = (−1+j2) − (−2)</text>
+  <text x="30" y="112" font-size="12" font-weight="700" fill="#4E5739">  = +1 + j2 ⇒ φ = 63.43°</text>
+  <text x="30" y="144" font-size="12" fill="#2C3027">向量 p₁ → p₂：</text>
+  <text x="30" y="164" font-size="12" fill="#2C3027">Δ = (−1+j2) − (−1−j2)</text>
+  <text x="30" y="184" font-size="12" font-weight="700" fill="#A36552">  = +j4 ⇒ θ = 90.00°</text>
+  <line x1="30" y1="202" x2="212" y2="202" stroke="#747C5A" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="30" y="226" font-size="12" font-weight="700" fill="#7B6843">加零去余极（DEG 模式）：</text>
+  <text x="30" y="248" font-size="12" fill="#2C3027">θ_p2 = 180° + 63.43° − 90°</text>
+  <text x="30" y="270" font-size="13" font-weight="700" fill="#4E5739">     = 153.43°</text>
+  <text x="30" y="298" font-size="12" fill="#6D7161">共轭对称：θ_p1 = −153.43°</text>
+  <text x="30" y="318" font-size="12" fill="#6D7161">圆心 (−2,0)，半径 √5 ≈ 2.24</text>
+  <line x1="252" y1="196" x2="696" y2="196" stroke="#6D7161" stroke-width="1.2"/>
+  <line x1="590" y1="24" x2="590" y2="332" stroke="#6D7161" stroke-width="1.2"/>
+  <polygon points="696.0,196.0 689.9,192.5 689.9,199.5" fill="#6D7161"/>
+  <polygon points="590.0,24.0 586.5,30.1 593.5,30.1" fill="#6D7161"/>
+  <text x="698" y="212" font-size="12" fill="#6D7161">σ</text>
+  <text x="598" y="31" font-size="12" fill="#6D7161">jω</text>
+  <text x="524" y="214" font-size="12" fill="#6D7161">-1</text>
+  <text x="456" y="214" font-size="12" fill="#6D7161">-2</text>
+  <text x="320" y="214" font-size="12" fill="#4E5739" font-weight="700">d=-4.24</text>
+  <text x="597" y="88" font-size="12" fill="#6D7161">+j2</text>
+  <text x="597" y="312" font-size="12" fill="#6D7161">-j2</text>
+  <path d="M 534.0,84.0 A 125.2,125.2 0 1 0 534.0,308.0" fill="none" stroke="#4E5739" stroke-width="2.6"/>
+  <path d="M 534.0,84.0 A 125.2,125.2 0 0 1 534.0,308.0" fill="none" stroke="#747C5A" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="478.0" y1="196" x2="256" y2="196" stroke="#4E5739" stroke-width="2.6"/>
+  <polygon points="292.0,196.0 298.1,199.5 298.1,192.5" fill="#4E5739"/>
+  <polygon points="382.0,144.0 387.8,140.1 381.5,137.0" fill="#4E5739"/>
+  <line x1="478.0" y1="196.0" x2="534.0" y2="84.0" stroke="#7B6843" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <polygon points="529.0,94.0 523.2,97.9 529.4,101.0" fill="#7B6843"/>
+  <line x1="534.0" y1="308.0" x2="534.0" y2="84.0" stroke="#A36552" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <polygon points="534.0,95.0 530.5,101.1 537.5,101.1" fill="#A36552"/>
+  <line x1="510.0" y1="84.0" x2="600.0" y2="84.0" stroke="#6D7161" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="534.0" y1="84.0" x2="475.0" y2="54.5" stroke="#7B6843" stroke-width="2.2"/>
+  <polygon points="475.0,54.5 479.4,61.2 483.0,54.1" fill="#7B6843"/>
+  <path d="M 564.0,84.0 A 30,30 0 0 0 507.2,70.6" fill="none" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="546.0" y="60.0" font-size="12" font-weight="700" fill="#7B6843">θ_p2 = 153.43°</text>
+  <path d="M 504.0,196.0 A 26,26 0 0 0 489.6,172.7" fill="none" stroke="#7B6843" stroke-width="1.4"/>
+  <text x="498.0" y="182.0" font-size="12" fill="#7B6843">63.43°</text>
+  <path d="M 556.0,308.0 A 22,22 0 0 0 534.0,286.0" fill="none" stroke="#A36552" stroke-width="1.4"/>
+  <text x="544.0" y="284.0" font-size="12" fill="#A36552">90°</text>
+  <text x="412.0" y="48.0" font-size="12" fill="#4E5739">切线⊥半径</text>
+  <circle cx="352.8" cy="196.0" r="4.5" fill="#7B6843"/>
+  <line x1="528.5" y1="78.5" x2="539.5" y2="89.5" stroke="#A36552" stroke-width="2.4" stroke-linecap="round"/><line x1="528.5" y1="89.5" x2="539.5" y2="78.5" stroke="#A36552" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="528.5" y1="302.5" x2="539.5" y2="313.5" stroke="#A36552" stroke-width="2.4" stroke-linecap="round"/><line x1="528.5" y1="313.5" x2="539.5" y2="302.5" stroke="#A36552" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="478.0" cy="196.0" r="5.5" fill="#FCFBF7" stroke="#4E5739" stroke-width="2.2"/>
+  <text x="544.0" y="100.0" font-size="12" font-weight="700" fill="#A36552">p₂</text>
+  <text x="512.0" y="324.0" font-size="12" font-weight="700" fill="#A36552">p₁</text>
+  <text x="458.0" y="184.0" font-size="12" font-weight="700" fill="#4E5739">z₁</text>
+</svg>
+<figcaption><strong>图 2｜复极点出射角量角几何图</strong> 所有向量均从其他零极点指向待求极点 <em>p</em>₂；切线与圆心到 <em>p</em>₂ 的半径严格垂直。</figcaption>
+</figure>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li>考题常给出含一对共轭复极点（如 \(s^2+2s+5\)）或复零点的传函，要求算“出射角/入射角、分离点与根轨迹草图”。</li><li>按步给分：因式分解找出精确复根（1 分）→ 写出各向量角计算（2 分）→ 套“加零去余极”算出 \(\theta_{p_2}\) 与共轭角 \(\theta_{p_1}=-\theta_{p_2}\)（2 分）→ 会合点 \(d\) 与圆心半径校验（2 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：改编自教材课后题 <code>4-4(1)</code> 及 <code>4-6</code>（已对照习题解析第三版）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>设单位负反馈系统开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K^*(s+2)}{(s+1+\mathrm{j}2)(s+1-\mathrm{j}2)}
+\]</div>
+<p>试求：(1) 实轴根轨迹与会合点 \(d\)（含该点 \(K^*\) 值）；(2) 复极点 \(p_2 = -1+\mathrm{j}2\) 与 \(p_1 = -1-\mathrm{j}2\) 的出射角；(3) 证明复数根轨迹是圆弧并写出圆心和半径。</p>
+<p><strong>思路：</strong>先把所有零极点标在图 2 上——<code>p2 = -1+j2</code>、<code>p1 = -1-j2</code>、<code>z1 = -2</code>。这是经典的“一零两极”构型，两条分支从复极点出发画圆弧落到实轴会合点，再分别奔向 <code>-2</code> 和 <code>-∞</code>！算完出射角后，立刻用“切线垂直于半径 \(z_1 p_2\)”自检。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li><strong>分支、起终点与实轴区间</strong>： \(n=2,\; m=1,\; n-m=1\)，共 2 条分支，起点 \(p_1 = -1-\mathrm{j}2,\; p_2 = -1+\mathrm{j}2\)，终点 \(z_1 = -2\) 和无穷远处（\(\varphi_a = 180^\circ\)）。实轴上只有 1 个实数零点 \(-2\)，故实轴根轨迹为 \((-\infty, -2]\)。</li></ol>
+<ol class="steps"><li><strong>会合点 \(d\) 与对应增益 \(K^*\)</strong>： 列出分离/会合点方程：</li></ol>
+<div class="formula">\[
+\frac{1}{d+1+\mathrm{j}2} + \frac{1}{d+1-\mathrm{j}2} = \frac{1}{d+2}
+\]</div>
+<p>左边两项互为共轭，通分相加后虚部恰好抵消：</p>
+<div class="formula">\[
+\frac{2(d+1)}{(d+1)^2 + 4} = \frac{1}{d+2}
+\]</div>
+<p>交叉相乘展开：</p>
+<div class="formula">\[
+2(d+1)(d+2) = d^2 + 2d + 5 \implies 2d^2 + 6d + 4 = d^2 + 2d + 5
+\]</div>
+<p>移项合并：</p>
+<div class="formula">\[
+d^2 + 4d - 1 = 0 \implies d = \frac{-4 \pm \sqrt{16 + 4}}{2} = -2 \pm \sqrt{5}
+\]</div>
+<p>计算得 \(d_1 = -2 - \sqrt{5} \approx -4.236\)，\(d_2 = -2 + \sqrt{5} \approx +0.236\)。因为实轴根轨迹区间为 \((-\infty, -2]\)，所以 <strong>\(d_2 = 0.236\) 舍去</strong>，会合点为 <mark>\(d = -4.236\)</mark>。 由幅值条件求该点 \(K^*\)：</p>
+<div class="formula">\[
+K^* = \frac{|d - p_1|\cdot|d - p_2|}{|d - z_1|} = \frac{(-4.236 + 1)^2 + 2^2}{|-4.236 + 2|} = \frac{3.236^2 + 4}{2.236} = \frac{14.47}{2.236} \approx 6.472
+\]</div>
+<ol class="steps"><li><strong>出射角计算（【计算器 DEG 模式】）</strong>： 对上半平面极点 \(p_2 = -1 + \mathrm{j}2\) 逐个计算向量（终点减起点）：</li></ol>
+<ul class="list-tight"><li>\(z_1 \to p_2\)：\(\Delta = (-1+\mathrm{j}2) - (-2) = +1 + \mathrm{j}2\)（第一象限），故 \(\varphi_{z_1 p_2} = \arctan(2/1) = 63.43^\circ\)。</li><li>\(p_1 \to p_2\)：\(\Delta = (-1+\mathrm{j}2) - (-1-\mathrm{j}2) = +\mathrm{j}4\)（正上方），故 \(\theta_{p_1 p_2} = 90.00^\circ\)。</li></ul>
+<p>代入“加零去余极”：</p>
+<div class="formula">\[
+\theta_{p_2} = 180^\circ + \varphi_{z_1 p_2} - \theta_{p_1 p_2} = 180^\circ + 63.43^\circ - 90.00^\circ = \mathbf{153.43^\circ}
+\]</div>
+<p>根据共轭对称性，下半平面极点 \(p_1 = -1 - \mathrm{j}2\) 的出射角为：</p>
+<div class="formula">\[
+\theta_{p_1} = -\theta_{p_2} = \mathbf{-153.43^\circ}\;(\text{等效 } 206.57^\circ)
+\]</div>
+<ol class="steps"><li><strong>圆弧方程证明（参考教材 <code>4-6</code> 方法）</strong>： 闭环特征方程为：</li></ol>
+<div class="formula">\[
+D(s) = (s+1)^2 + 4 + K^*(s+2) = s^2 + (2+K^*)s + (5+2K^*) = 0
+\]</div>
+<p>设复根为 \(s = x + \mathrm{j}y\)，由韦达定理（两根之和与积）：</p>
+<div class="formula">\[
+2x = -(2+K^*) \implies K^* = -2x - 2, \qquad x^2 + y^2 = 5 + 2K^*
+\]</div>
+<p>把 \(K^* = -2x - 2\) 代入第二式：</p>
+<div class="formula">\[
+x^2 + y^2 = 5 + 2(-2x - 2) = 1 - 4x \implies (x+2)^2 + y^2 = 5
+\]</div>
+<p>证毕！复数根轨迹是以 <strong>\((-2, 0)\)</strong> 为圆心、以 <strong>\(\sqrt{5} \approx 2.236\)</strong> 为半径的圆弧（过 \(p_1, p_2\) 与会合点 \(-2-\sqrt{5}\)）。</p>
+<p class="score-point"><strong>得分点：</strong>分离方程通分消虚部并舍去正根 \(0.236\)（3 分）；向量角终点减起点与 \(\theta_{p_2}=153.43^\circ\)、\(\theta_{p_1}=-153.43^\circ\)（4 分）；韦达定理消去 \(K^*\) 证出圆方程（3 分）。</p>
+<p class="self-check"><strong>自查：</strong>检查半径向量 \(z_1 \to p_2\) 的角度是 \(63.43^\circ\)，加上 \(90^\circ\) 正好等于 \(153.43^\circ\)——切线与半径<strong>精确垂直</strong>！再看圆最左端 \(x = -2 - \sqrt{5} \approx -4.236\)，与步骤 2 的会合点 \(d = -4.236\) 完全重合！</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果题干把零点换成一对<strong>共轭复零点</strong>（如构型 <code>(e)</code>），只需套入射角公式 \(\varphi_{z_i} = 180^\circ + \sum\theta_{p_j z_i} - \sum\varphi_{z_j z_i}\)（加极去余零），同样用“终点减起点”和共轭对称性 \(\varphi_{\bar{z}} = -\varphi_z\) 自检！</p>
+<p>---</p>
+<h3 id="kp-1-3">1.3 4-3 广义（参数）根轨迹（必选知识点）：定义与等效开环传函三步法</h3>
+<p><strong>一句话</strong>：不是只有增益 \(K^*\) 才能变——只要把任意待变参数“提出来伪装成新 \(K^*\)”，七条法则照样通吃。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>什么是广义（参数）根轨迹？</strong> 常规根轨迹研究的是单位负反馈下<strong>根轨迹增益 \(K^*\)</strong> 从 \(0 \to +\infty\) 变化时的闭环极点轨迹。而在工程和考试中，常常需要改变<strong>其他参数</strong>（例如某个放大器时间常数、极点位置 \(b\)、反馈系数 \(a\)、甚至多项式中的系数 \(K\)），这类非 \(K^*\) 变化（以及零度根轨迹）统一称为<strong>广义根轨迹</strong>；其中由某系统参数从 \(0 \to +\infty\) 变化引起的叫<strong>参数根轨迹</strong>。</li></ol>
+<ol class="list-tight"><li><strong>构造方法：等效开环传函三步法（闭卷必背！）</strong> 设待变参数为 \(a\)（它可以是 \(K, b, \tau, K_t\) 等任意正实数），我们<strong>不要</strong>背新法则，只需三步把闭环特征方程改写成 \(1 + G_{\mathrm{eq}}(s) = 0\)：</li></ol>
+<ul class="list-tight"><li><strong>第 1 步（写闭环特征方程）</strong>：无论题目给的是结构图、开环传函还是多项式，先写出完整的 \(D(s) = 0\)（若给 \(G(s)H(s)\)，则 \(D(s) = \text{分母} + \text{分子} = 0\)）。</li><li><strong>第 2 步（拆分归类并提参数）</strong>：把 \(D(s)\) 拆成<strong>“完全不含 \(a\) 的项”</strong>加上<strong>“含 \(a\) 的项”</strong>，并把 \(a\) 连同使其首一化（最高次项系数为 \(+1\)）所需的正系数一并提到括号外：</li></ul>
+<div class="formula">\[
+D(s) = P(s) + a\,Q(s) = 0
+\]</div>
+<ul class="list-tight"><li><strong>第 3 步（同除 \(P(s)\) 构造 \(G_{\mathrm{eq}}(s)\)）</strong>：两边同除以不含参数项 \(P(s)\)，得到：</li></ul>
+<div class="formula">\[
+1 + \frac{a\,Q(s)}{P(s)} = 0 \implies G_{\mathrm{eq}}(s) = \frac{a\,Q(s)}{P(s)}
+\]</div>
+<p>只要 \(P(s)\) 和 \(Q(s)\) 的最高次项系数同号（通常整理为均为 \(+1\)），就可以把 \(a\) 当作常规的 \(K^*\)，<strong>100% 照搬 Day 4 的七条法则</strong>！（若两者异号，则属于下一节 <code>1.4</code> 的零度根轨迹！）</p>
+<ol class="list-tight"><li><strong>超级提醒</strong>：</li></ol>
+<ul class="list-tight"><li>等效开环传函 \(G_{\mathrm{eq}}(s)\) <strong>不是</strong>原系统的物理开环传函！它只用来求闭环极点轨迹（因为两者共享同一个闭环特征方程 \(D(s)=0\)）。</li><li>当题干出现“\(b\) 变化”或“\(K\) 不是首一增益”时，<strong>分离点公式与幅值条件必须用 \(G_{\mathrm{eq}}(s)\) 的等效零、极点</strong>，算出来的系数就是参数 \(b\) 或 \(K\) 本身！</li></ul>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li>典型问法：“试绘制下列多项式方程随 \(K\)（或参数 \(b\)）从 \(0 \to +\infty\) 变化的根轨迹图。”</li><li>按步给分：正确写出 \(D(s)=0\) 并整理为 \(1 + G_{\mathrm{eq}}(s) = 0\)（3 分，错一步后面全错！）→ 正确分解 \(P(s)\) 得等效开环极点（2 分）→ 渐近线/分离点/出射角/虚轴交点（4 分）→ 规范根轨迹图（3 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：课堂重点图 <code>4-11(1)、4-12(1)</code>（已对照《自动控制原理习题解析（第三版）》并用 Python 独立复算）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>试构造等效开环传函并完整分析下列参数从 \(0 \to +\infty\) 变化时的根轨迹：</p>
+<p>(1) 多项式方程（<code>4-11(1)</code>）：\(s^3 + 2s^2 + 3s + Ks + 2K = 0\)； (2) 单位负反馈系统（<code>4-12(1)</code>）：\(G(s) = \dfrac{20}{(s+4)(s+b)}\)（\(b: 0 \to +\infty\)）。</p>
+<p><strong>思路：</strong>严格执行三步法！第 (1) 题已经是特征方程，直接按“不含 \(K\)”和“含 \(K\)”分组；第 (2) 题先写出闭环特征方程 \((s+4)(s+b) + 20 = 0\)，再把 \(b\) 单独拆出来。拆完之后，两题都会惊奇地变成“一对共轭复极点 + 一个实零点”的漂亮构型！</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<p><strong>(1) 题 <code>4-11(1)</code>：</strong></p>
+<ol class="steps"><li><strong>构造等效开环传函</strong>：将含 \(K\) 的项与不含 \(K\) 的项分开：</li></ol>
+<div class="formula">\[
+D(s) = (s^3 + 2s^2 + 3s) + K(s + 2) = 0 \implies 1 + \frac{K(s+2)}{s(s^2+2s+3)} = 0
+\]</div>
+<p>用求根公式分解 \(s^2 + 2s + 3 = 0\)：</p>
+<div class="formula">\[
+s = \frac{-2 \pm \sqrt{4 - 12}}{2} = -1 \pm \mathrm{j}\sqrt{2}
+\]</div>
+<p>故等效开环传递函数为：</p>
+<div class="formula">\[
+G_{\mathrm{eq}}(s) = \frac{K(s+2)}{s(s+1+\mathrm{j}\sqrt{2})(s+1-\mathrm{j}\sqrt{2})}
+\]</div>
+<ol class="steps"><li><strong>分支与起终点</strong>：\(n=3,\; m=1,\; n-m=2\)，共 3 条分支；起点为 \(p_1 = -1+\mathrm{j}\sqrt{2},\; p_2 = -1-\mathrm{j}\sqrt{2},\; p_3 = 0\)，终点为 \(z_1 = -2\) 和无穷远处。</li><li><strong>实轴根轨迹</strong>：实轴上仅有 <code>0</code> 和 <code>-2</code>，故实轴根轨迹区间为 <mark>\([-2, 0]\)</mark>（从 <code>0</code> 走向 <code>-2</code>）。</li><li><strong>渐近线</strong>：</li></ol>
+<div class="formula">\[
+\sigma_a = \frac{0 + (-1+\mathrm{j}\sqrt{2}) + (-1-\mathrm{j}\sqrt{2}) - (-2)}{3 - 1} = \frac{0}{2} = 0, \qquad \varphi_a = \pm \frac{\pi}{2} = \pm 90^\circ
+\]</div>
+<p>注意：渐近线虽然与虚轴重合，但两条复分支<strong>是否在有限频率穿越虚轴</strong>还需用劳斯判据核查！</p>
+<ol class="steps"><li><strong>出射角（【计算器 DEG 模式】）</strong>：对 \(p_1 = -1 + \mathrm{j}\sqrt{2}\)（终点减起点）：</li></ol>
+<ul class="list-tight"><li>\(z_1 \to p_1\)：\(\Delta = +1 + \mathrm{j}\sqrt{2} \implies \varphi_{z_1 p_1} = \arctan\sqrt{2} \approx 54.74^\circ\)</li><li>\(p_2 \to p_1\)：\(\Delta = +\mathrm{j}2\sqrt{2} \implies \theta_{p_2 p_1} = 90.00^\circ\)</li><li>\(p_3 \to p_1\)：\(\Delta = -1 + \mathrm{j}\sqrt{2}\)（第二象限）\(\implies \theta_{p_3 p_1} = 180^\circ - \arctan\sqrt{2} \approx 125.26^\circ\)</li></ul>
+<div class="formula">\[
+\theta_{p_1} = 180^\circ + 54.74^\circ - 90.00^\circ - 125.26^\circ = \mathbf{+19.47^\circ}
+\]</div>
+<p>由共轭对称性，\(\theta_{p_2} = \mathbf{-19.47^\circ}\)。 （说明：<code>答案1.md</code> 将 \(p_1\) 记为下半平面 \(-1-\mathrm{j}\sqrt{2}\) 并把公式写出正负互换凑得 \(+19.47^\circ\)；按标准定义，<strong>上半平面极点 \(-1+\mathrm{j}\sqrt{2}\) 的出射角为 \(+19.47^\circ\)</strong>，下半平面极点 \(-1-\mathrm{j}\sqrt{2}\) 为 \(-19.47^\circ\)，此处已用 Python 微扰验证！）</p>
+<ol class="steps"><li><strong>补充核查分离点与虚轴交点</strong>：</li></ol>
+<ul class="list-tight"><li>分离方程化简得 \(d^3 + 4d^2 + 4d + 3 = 0\)，唯一实根 \(d = -3 \notin [-2, 0]\)，舍去（无实轴分离点）。</li><li>对 \(D(s) = s^3 + 2s^2 + (3+K)s + 2K = 0\) 列劳斯表：\(s^1\) 行首元素为 \(\dfrac{2(3+K) - 2K}{2} = 3 &gt; 0\)，\(s^0\) 行 \(2K &gt; 0\)。故对所有 \(K &gt; 0\) 闭环特征根<strong>全部在左半平面，永不穿越虚轴，系统恒稳定</strong>（两条复分支在左半平面逐渐贴近虚轴，但从不穿过！）。</li></ul>
+<p><strong>(2) 题 <code>4-12(1)</code>：</strong></p>
+<ol class="steps"><li><strong>构造等效开环传函</strong>：先写闭环特征方程：</li></ol>
+<div class="formula">\[
+D(s) = (s+4)(s+b) + 20 = (s^2 + 4s + 20) + b(s + 4) = 0
+\]</div>
+<p>两边同除以 \((s^2+4s+20)\)：</p>
+<div class="formula">\[
+1 + \frac{b(s+4)}{s^2+4s+20} = 0 \implies G_{\mathrm{eq}}(s) = \frac{b(s+4)}{(s+2+\mathrm{j}4)(s+2-\mathrm{j}4)}
+\]</div>
+<ol class="steps"><li><strong>分支与实轴区间</strong>：\(n=2,\; m=1,\; n-m=1\)，起点 \(p_{1,2} = -2\pm\mathrm{j}4\)，终点 \(z_1 = -4\) 和无穷远（\(\varphi_a = 180^\circ\)）；实轴根轨迹为 \((-\infty, -4]\)。</li><li><strong>会合点 \(d\) 及对应 \(b\) 值</strong>：</li></ol>
+<div class="formula">\[
+\frac{1}{d+2+\mathrm{j}4} + \frac{1}{d+2-\mathrm{j}4} = \frac{1}{d+4} \implies \frac{2(d+2)}{(d+2)^2+16} = \frac{1}{d+4}
+\]</div>
+<p>交叉相乘展开：</p>
+<div class="formula">\[
+2(d^2+6d+8) = d^2+4d+20 \implies d^2 + 8d - 4 = 0 \implies d = -4 \pm \sqrt{20} = -4 \pm 2\sqrt{5}
+\]</div>
+<p>得 \(d_1 = -4 - 2\sqrt{5} \approx -8.472 \in (-\infty, -4]\)（保留），\(d_2 \approx +0.472\)（舍去）。 代回等效幅值条件求会合点处 \(b\) 值：</p>
+<div class="formula">\[
+b = \frac{|d_1 - p_1||d_1 - p_2|}{|d_1 - z_1|} = \frac{(-8.472+2)^2 + 4^2}{|-8.472+4|} = \frac{41.89 + 16}{4.472} = \frac{57.89}{4.472} \approx \mathbf{12.94}
+\]</div>
+<ol class="steps"><li><strong>出射角（【计算器 DEG 模式】）</strong>：对上半平面极点 \(p_1 = -2+\mathrm{j}4\)：</li></ol>
+<ul class="list-tight"><li>\(z_1 \to p_1\)：\(\Delta = +2+\mathrm{j}4 \implies \varphi_{z_1 p_1} = \arctan 2 \approx 63.43^\circ\)</li><li>\(p_2 \to p_1\)：\(\Delta = +\mathrm{j}8 \implies \theta_{p_2 p_1} = 90.00^\circ\)</li><li>\(\theta_{p_1} = 180^\circ + 63.43^\circ - 90.00^\circ = \mathbf{153.43^\circ}\)，\(\theta_{p_2} = \mathbf{-153.43^\circ}\)。</li></ul>
+<p>因属“一零两极”，复数根轨迹是以 <strong>\((-4, 0)\)</strong> 为圆心、半径 <strong>\(R = \sqrt{2^2+4^2} = \sqrt{20} \approx 4.472\)</strong> 的圆弧，全在左半平面，\(b &gt; 0\) 恒稳定。</p>
+<p class="score-point"><strong>得分点：</strong>正确拆分 \(D(s)\) 写 \(G_{\mathrm{eq}}(s)\)（两题各 3 分）；正确分解复极点与计算 \(\sigma_a, \varphi_a, d, b, \theta_p\)（6 分）；劳斯核查与圆心半径结论（3 分）。</p>
+<p class="self-check"><strong>自查：</strong></p>
+<ul class="list-tight"><li><code>4-11(1)</code> 在 \(p_1 = -1+\mathrm{j}\sqrt{2}\) 处沿 \(+19.47^\circ\) 微移 \(0.01\) 后，Python 测得开环相角为 \(-179.68^\circ \approx 180^\circ\)，方向完全正确！</li><li><code>4-12(1)</code> 的圆心 \(-4\) 减去半径 \(4.472\) 恰等于会合点 \(-8.472\)，且把 \(b = 4 + 4\sqrt{5} \approx 12.944\) 代回原特征方程 \((s+4)(s+b)+20=0\) 得判别式 \((b+4)^2 - 4(4b+20) = b^2 - 8b - 64 = 0\)，恰为重根！</li></ul>
+</div>
+</article>
+<p><strong>变式提示</strong>：遇到 <code>4-12(2)</code>（\(G(s)=\frac{30(s+b)}{s(s+10)}\)）这类分子含 \(b\) 的题，同样先展开闭环特征方程 \(s^2 + 40s + 30b = 0\)，得到极其简单的 \(G_{\mathrm{eq}}(s) = \frac{30b}{s(s+40)}\)，切记<strong>别把分子系数 <code>30</code> 扔掉</strong>，否则算出的 \(b\) 会差 30 倍！</p>
+<p>---</p>
+<h3 id="kp-1-4">1.4 4-3 零度根轨迹（必选知识点）：定义与 \(180^\circ\) 法则三处差异</h3>
+<p><strong>一句话</strong>：遇到正反馈或右半平面零点自带的负号，相角目标从 \(180^\circ\) 变成 \(0^\circ\)，只需改三条法则。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>什么时候会出现零度根轨迹？</strong> 常规根轨迹要求闭环特征方程满足 \(1 + G^*(s)H^*(s) = 0\)（即 \(G^*(s)H^*(s) = -1 = 1\angle 180^\circ\)）。但考试中有两类情况会出现<strong>负号</strong>：</li></ol>
+<ul class="list-tight"><li><strong>情形 A（正反馈系统）</strong>：特征方程为 \(1 - G(s)H(s) = 0 \implies G(s)H(s) = +1 = 1\angle 0^\circ\)。</li><li><strong>情形 B（负增益或非最小相位因子）</strong>：例如 \(G(s) = \dfrac{K^*(1-s)}{s(s+2)}\)。为了化为首一标准型，必须写成 \(\dfrac{-K^*(s-1)}{s(s+2)}\)——<strong>负号一旦提出来</strong>，特征方程变成 \(1 - \dfrac{K^*(s-1)}{s(s+2)} = 0 \implies \dfrac{K^*(s-1)}{s(s+2)} = +1\)，<strong>相角条件立刻从 \(180^\circ\) 切换为 \(0^\circ + 2k\pi\)</strong>！</li></ul>
+<ol class="list-tight"><li><strong>\(0^\circ\) 零度根轨迹 vs \(180^\circ\) 常规根轨迹（教材表 4-3 全对照）</strong>： 因为模值条件 \(|G_{\mathrm{eq}}(s)| = 1\) <strong>完全没变</strong>，所以 <strong>8 条法则里有 5 条完全不变，只有标了 <mark>变化</mark> 的 3 处需要调整</strong>！</li></ol>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th>法则</th>
+<th>常规 \(180^\circ\) 根轨迹</th>
+<th>零度 \(0^\circ\) 根轨迹</th>
+<th>是否变化</th>
+</tr></thead><tbody>
+<tr>
+<td>相角条件</td>
+<td>\(\angle G(s)H(s) = (2k+1)\pi\)</td>
+<td>\(\angle G(s)H(s) = 2k\pi\)</td>
+<td><strong>源头变化</strong></td>
+</tr>
+<tr>
+<td>1. 起终点、2. 分支对称</td>
+<td>起极点、终零点；\(n\) 支对称连续</td>
+<td>完全相同</td>
+<td>不变</td>
+</tr>
+<tr>
+<td><strong>3. 渐近线交角 \(\varphi_a\)</strong></td>
+<td>\(\varphi_a = \dfrac{(2k+1)\pi}{n-m}\)</td>
+<td><mark>\(\varphi_a = \dfrac{2k\pi}{n-m}\)</mark>（交点 \(\sigma_a\) 不变）</td>
+<td><strong>变化 ①</strong></td>
+</tr>
+<tr>
+<td><strong>4. 实轴分布</strong></td>
+<td>右侧零极点之和为<strong>奇数</strong></td>
+<td><mark>右侧零极点之和为<strong>偶数</strong></mark>（含 0）</td>
+<td><strong>变化 ②</strong></td>
+</tr>
+<tr>
+<td>5. 分离点 / 7. 虚轴 / 8. 根之和</td>
+<td>\(\sum\frac{1}{d-p_i}=\sum\frac{1}{d-z_j}\) 等</td>
+<td>完全相同</td>
+<td>不变</td>
+</tr>
+<tr>
+<td><strong>6. 出射角 / 入射角</strong></td>
+<td>基准角 <strong>\(180^\circ\)</strong></td>
+<td><mark>基准角改为 <strong>\(0^\circ\)</strong></mark>（即 \(2k\pi\)）</td>
+<td><strong>变化 ③</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>小贴士（偶数含 0！）</strong>：零度根轨迹最容易漏画 <strong>最右边一直到 \(+\infty\) 的那一段实轴</strong>！因为最右零极点的右侧有 <code>0</code> 个零极点，而 <strong><code>0</code> 是偶数</strong>，所以从最右零/极点往右直到 \(+\infty\) 必定都是 \(0^\circ\) 根轨迹！</p>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="fig3-title fig3-desc">
+  <title id="fig3-title">题 4-14 零度根轨迹完整圆弧图</title>
+  <desc id="fig3-desc">精确绘制 G(s)=K*(1-s)/(s(s+2)) 的 0° 根轨迹：实轴区间 [-2,0] 和 [1,+∞)，以及圆心 (1,0)、半径 √3≈1.732 的完整圆弧，标出虚轴交点 ±j√2 (K*=2) 与分离/会合点 d1=-0.732、d2=2.732。</desc>
+  <rect x="0" y="0" width="720" height="380" rx="8" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <rect x="20" y="24" width="230" height="328" fill="#F0F2E8" fill-opacity="0.72"/>
+  <text x="32" y="46" font-size="12" font-weight="700" fill="#4E5739">稳定区域（左半平面）</text>
+  <text x="32" y="65" font-size="12" fill="#6D7161">对应 0 &lt; K* &lt; 2</text>
+  <text x="514" y="46" font-size="12" font-weight="700" fill="#A36552">不稳定区域（右半平面）</text>
+  <text x="514" y="65" font-size="12" fill="#6D7161">对应 K* &gt; 2（右侧偶数为轨迹）</text>
+  <line x1="20" y1="190" x2="692" y2="190" stroke="#6D7161" stroke-width="1.3"/>
+  <line x1="250" y1="22" x2="250" y2="354" stroke="#6D7161" stroke-width="1.3"/>
+  <polygon points="692.0,190.0 685.9,186.5 685.9,193.5" fill="#6D7161"/>
+  <polygon points="250.0,22.0 246.5,28.1 253.5,28.1" fill="#6D7161"/>
+  <text x="696" y="195" font-size="12" fill="#6D7161">σ</text>
+  <text x="258" y="29" font-size="12" fill="#6D7161">jω</text>
+  <line x1="314.0" y1="61.1" x2="314.0" y2="318.9" stroke="#7B6843" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="314.0" y1="190.0" x2="250.0" y2="99.5" stroke="#7B6843" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="288.0" y="140.7" font-size="12" font-weight="700" fill="#7B6843">R = √3 ≈ 1.732</text>
+  <line x1="122.0" y1="190" x2="250.0" y2="190" stroke="#4E5739" stroke-width="3.0"/>
+  <line x1="314.0" y1="190" x2="682" y2="190" stroke="#4E5739" stroke-width="3.0"/>
+  <polygon points="666.0,190.0 659.9,186.5 659.9,193.5" fill="#4E5739"/>
+  <polygon points="157.2,190.0 151.1,186.5 151.1,193.5" fill="#4E5739"/>
+  <polygon points="227.6,190.0 233.7,193.5 233.7,186.5" fill="#4E5739"/>
+  <polygon points="368.4,190.0 374.5,193.5 374.5,186.5" fill="#4E5739"/>
+  <circle cx="314.0" cy="190.0" r="110.9" fill="none" stroke="#4E5739" stroke-width="2.8"/>
+  <polygon points="314.0,79.1 307.1,75.1 307.1,83.1" fill="#4E5739"/>
+  <polygon points="314.0,300.9 307.1,296.9 307.1,304.9" fill="#4E5739"/>
+  <circle cx="250.0" cy="99.5" r="4.8" fill="#A36552" stroke="#FCFBF7" stroke-width="1.2"/>
+  <circle cx="250.0" cy="280.5" r="4.8" fill="#A36552" stroke="#FCFBF7" stroke-width="1.2"/>
+  <circle cx="203.1" cy="190.0" r="4.6" fill="#7B6843" stroke="#FCFBF7" stroke-width="1.2"/>
+  <circle cx="424.9" cy="190.0" r="4.6" fill="#7B6843" stroke="#FCFBF7" stroke-width="1.2"/>
+  <line x1="244.5" y1="184.5" x2="255.5" y2="195.5" stroke="#A36552" stroke-width="2.4" stroke-linecap="round"/><line x1="244.5" y1="195.5" x2="255.5" y2="184.5" stroke="#A36552" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="116.5" y1="184.5" x2="127.5" y2="195.5" stroke="#A36552" stroke-width="2.4" stroke-linecap="round"/><line x1="116.5" y1="195.5" x2="127.5" y2="184.5" stroke="#A36552" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="314.0" cy="190.0" r="5.5" fill="#FCFBF7" stroke="#4E5739" stroke-width="2.3"/>
+  <text x="112.0" y="214" font-size="12" font-weight="700" fill="#A36552">-2</text>
+  <text x="256.0" y="214" font-size="12" font-weight="700" fill="#A36552">0</text>
+  <text x="308.0" y="214" font-size="12" font-weight="700" fill="#4E5739">+1</text>
+  <text x="128.0" y="176" font-size="12" font-weight="700" fill="#7B6843">d₁=-0.732</text>
+  <text x="124.0" y="229" font-size="12" fill="#6D7161">(K*=0.536)</text>
+  <text x="432.0" y="176" font-size="12" font-weight="700" fill="#7B6843">d₂=2.732</text>
+  <text x="432.0" y="229" font-size="12" fill="#6D7161">(K*=7.464)</text>
+  <text x="134.0" y="103.5" font-size="12" font-weight="700" fill="#A36552">+j√2 (K*=2)</text>
+  <text x="134.0" y="284.5" font-size="12" font-weight="700" fill="#A36552">-j√2 (K*=2)</text>
+  <text x="248.0" y="69.1" font-size="12" fill="#4E5739" font-weight="700">圆心 (1, 0) · 顺/逆时针向右</text>
+  <text x="444" y="330" font-size="12" fill="#6D7161">d₂ 后：一支 → +1，一支 → +∞</text>
+  <text x="444" y="348" font-size="12" fill="#6D7161">n−m=1：渐近角 φ_a = 0°（沿实轴→+∞）</text>
+</svg>
+<figcaption><strong>图 3｜题 4-14 零度根轨迹完整圆弧图</strong> <em>G(s)=K*(1−s)/[s(s+2)]</em> 经 Python 精确绘圆：圆心 (1, 0)、半径 √3≈1.732，虚轴交点 ±j√2（<em>K</em>*=2）。</figcaption>
+</figure>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li>典型问法：“识别是否为零度根轨迹，绘制其根轨迹图，并求产生重实根、纯虚根的 \(K^*\) 值及稳定范围。”</li><li>按步给分：化标准型识别负号判为零度根轨迹（2 分）→ 偶数规则画实轴区间（2 分）→ 渐近线 \(\varphi_a=0^\circ\) 与分离/会合点 \(d_1, d_2\) 及 \(K_1^*, K_2^*\)（4 分）→ 虚轴交点 \(\omega_c, K_{\mathrm{cr}}^*\) 与稳定范围（2 分）→ 完整圆弧图（2 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：课堂重点图 <code>4-14</code>（已对照《自动控制原理习题解析（第三版）》并用 Python 独立复算）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>设单位负反馈控制系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K^*(1 - s)}{s(s + 2)}
+\]</div>
+<p>试绘制其根轨迹图（\(K^*: 0 \to +\infty\)），并求出使系统产生重实根、纯虚根的 \(K^*\) 值及闭环稳定时的 \(K^*\) 范围。</p>
+<p><strong>思路：</strong>第一眼盯住分子的 <strong><code>(1 - s)</code></strong>！把它化成首一形式必须提个负号 \(-(s-1)\)，因此虽然是单位<strong>负</strong>反馈，它却是货真价实的<strong>零度根轨迹</strong>！接着严格套用“右侧偶数”法则画实轴，再算出重实根（分离/会合点）与虚轴交点，最后用韦达定理证出圆心 <code>(1,0)</code> 和半径 <code>√3</code>。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li><strong>化首一标准型，判定根轨迹类型</strong>：</li></ol>
+<div class="formula">\[
+1 + G(s) = 1 - \frac{K^*(s-1)}{s(s+2)} = 0 \implies \frac{K^*(s-1)}{s(s+2)} = +1 = 1\angle 0^\circ
+\]</div>
+<p>满足相角条件 \(2k\pi\)（\(0^\circ\)），故为<strong>零度根轨迹</strong>！</p>
+<ol class="steps"><li><strong>分支数、起终点</strong>：\(n=2,\; m=1,\; n-m=1\)，共 2 条分支；起点 \(p_1 = 0,\; p_2 = -2\)，终点 \(z_1 = +1\) 和无穷远处。</li><li><strong>实轴上的零度根轨迹（右侧偶数！）</strong>：</li></ol>
+<ul class="list-tight"><li>区间 \((+1, +\infty)\)：右侧有 0 个（偶数）零极点 → <strong>是</strong>根轨迹！</li><li>区间 \((0, +1)\)：右侧有 1 个（\(z_1=1\)，奇数）→ <strong>不是</strong>。</li><li>区间 \([-2, 0]\)：右侧有 2 个（\(z_1=1,\; p_1=0\)，偶数）→ <strong>是</strong>根轨迹！</li><li>区间 \((-\infty, -2)\)：右侧有 3 个（奇数）→ <strong>不是</strong>。</li></ul>
+<p>综上，实轴根轨迹为 <mark>\([-2, 0]\)</mark> 与 <mark>\([1, +\infty)\)</mark>。</p>
+<ol class="steps"><li><strong>渐近线</strong>：\(n-m=1\)，唯一渐近角 \(\varphi_a = \frac{2\times 0\times \pi}{1} = 0^\circ\)（沿着正实轴奔向 \(+\infty\)）。</li><li><strong>分离点与会合点（重实根处）</strong>：</li></ol>
+<div class="formula">\[
+\frac{1}{d} + \frac{1}{d+2} = \frac{1}{d-1}
+\]</div>
+<p>左边通分：</p>
+<div class="formula">\[
+\frac{2d+2}{d^2+2d} = \frac{1}{d-1}
+\]</div>
+<p>交叉相乘展开：</p>
+<div class="formula">\[
+(2d+2)(d-1) = d^2 + 2d \implies 2d^2 - 2 = d^2 + 2d \implies d^2 - 2d - 2 = 0
+\]</div>
+<p>用求根公式得：</p>
+<div class="formula">\[
+d = \frac{2 \pm \sqrt{4 + 8}}{2} = 1 \pm \sqrt{3}
+\]</div>
+<ul class="list-tight"><li>分离点 \(d_1 = 1 - \sqrt{3} \approx -0.7321 \in [-2, 0]\)（保留！）</li><li>会合点 \(d_2 = 1 + \sqrt{3} \approx 2.7321 \in [1, +\infty)\)（保留！）</li></ul>
+<p>由幅值条件 \(K^* = \left|\dfrac{d(d+2)}{1-d}\right|\) 分别算出产生重实根的 \(K^*\) 值：</p>
+<div class="formula">\[
+K_1^* = \frac{0.7321 \times (2 - 0.7321)}{1 + 0.7321} = \frac{0.7321 \times 1.2679}{1.7321} = 4 - 2\sqrt{3} \approx \mathbf{0.5359}
+\]</div>
+<div class="formula">\[
+K_2^* = \frac{2.7321 \times (2 + 2.7321)}{2.7321 - 1} = \frac{2.7321 \times 4.7321}{1.7321} = 4 + 2\sqrt{3} \approx \mathbf{7.464}
+\]</div>
+<ol class="steps"><li><strong>虚轴交点（纯虚根处）与稳定范围</strong>：闭环特征方程为</li></ol>
+<div class="formula">\[
+D(s) = s^2 + 2s + K^*(1 - s) = s^2 + (2 - K^*)s + K^* = 0
+\]</div>
+<p>因二阶特征方程全正即稳定，故要求 \(2 - K^* &gt; 0\) 且 \(K^* &gt; 0\)，稳定范围为 <mark>\(0 &lt; K^* &lt; 2\)</mark>。 令 \(s = \mathrm{j}\omega\) 代入：</p>
+<div class="formula">\[
+-\omega^2 + \mathrm{j}\omega(2 - K^*) + K^* = 0 \implies \begin{cases} -\omega^2 + K^* = 0 \\ (2 - K^*)\omega = 0 \end{cases}
+\]</div>
+<p>因 \(\omega \neq 0\)，解得 <mark>\(K^* = 2,\; \omega = \pm\sqrt{2} \approx \pm 1.414\)</mark>，虚轴交点为 \(\pm\mathrm{j}\sqrt{2}\)。</p>
+<ol class="steps"><li><strong>圆心与半径精确验证</strong>：由 \(D(s)=0\) 的复根 \(s = x \pm \mathrm{j}y\) 知 \(2x = -(2-K^*) \implies K^* = 2x + 2\)，代入 \(x^2 + y^2 = K^*\) 得：</li></ol>
+<div class="formula">\[
+x^2 + y^2 = 2x + 2 \implies (x - 1)^2 + y^2 = 3
+\]</div>
+<p>复数根轨迹是<strong>圆心 \((1, 0)\)、半径 \(\sqrt{3} \approx 1.732\)</strong> 的完整圆（见图 3）。</p>
+<ol class="steps"><li><strong>最终结论</strong>：产生重实根的 \(K^*\) 值为 <strong>\(0.536\)</strong> 和 <strong>\(7.464\)</strong>；产生纯虚根的 \(K^*\) 值为 <strong>\(2\)</strong>；系统稳定范围 <strong>\(0 &lt; K^* &lt; 2\)</strong>。</li></ol>
+<p class="score-point"><strong>得分点：</strong>识别 <code>(1-s)</code> 负号为零度根轨迹（2 分）；正确画出 \([-2,0]\) 与 \([1,+\infty)\)（2 分）；求齐 \(d_1, d_2\) 及 \(K_1^*, K_2^*\)（4 分）；求出 \(K^*=2,\; \pm\mathrm{j}\sqrt{2}\) 与稳定范围（2 分）；标出圆心 \((1,0)\) 与半径 \(\sqrt{3}\) 并绘图（2 分）。</p>
+<p class="self-check"><strong>自查：</strong>把虚轴交点 \((0, \sqrt{2})\) 代入圆方程：\((0-1)^2 + (\sqrt{2})^2 = 1 + 2 = 3 = R^2\)！再检验 \(K^* = 0.5359\) 时 \(D(s)=s^2+1.4641s+0.5359=0\)，判别式 \(1.4641^2 - 4\times 0.5359 = 2.1436 - 2.1436 = 0\)，确为重根 \(s = -0.732\)！</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果遇到正反馈系统（如 <code>4-13</code>）且所有因子都是正的 \((s+a)\)，它同样是零度根轨迹；若遇到“<strong>正反馈 + 分子又带 \((1-s)\)</strong>”，负负得正，反而回到<strong>常规 \(180^\circ\) 根轨迹</strong>！判断前务必把所有首项负号相乘清点总个数。</p>
+<p>---</p>
+</section>
+<section id="sec-2">
+<h2><span class="sec">SECTION 02</span>简答必背</h2>
+<h3 id="kp-2-1">2.1 Q7 广义（参数）根轨迹的定义及等效开环传函构造法是什么？</h3>
+<aside class="callout memo">
+<p><span class="callout-label">必背</span><strong>标准答题模板（按采分点分条背诵，10 分制）</strong>： 1. <strong>定义</strong>（3 分）：在控制系统中，除了常规负反馈下根轨迹增益 \(K^*\) 从 \(0 \to +\infty\) 变化的情形外，由<strong>其他系统参数</strong>（如某个时间常数、放大系数、反馈参数或极/零点位置 \(a\)）变化引起的闭环特征根轨迹，统称为<strong>广义（参数）根轨迹</strong>（通常也把零度根轨迹归入广义根轨迹范畴）。 2. <strong>构造等效开环传函的目的</strong>（2 分）：在不改变原系统闭环特征方程 \(D(s) = 0\) 的前提下，将待变参数 \(a\) 分离并“等价”为标准形式中的根轨迹增益，从而直接套用常规根轨迹绘制法则。 3. <strong>构造三步法</strong>（5 分）： - ① 写出闭环特征方程 \(D(s) = 0\)； - ② 按“不含参数 \(a\) 的项”与“含参数 \(a\) 的项”分组，整理为 \(P(s) + a\,Q(s) = 0\)（使 \(a\) 成为分子首项系数）； - ③ 两边同除以不含参数项 \(P(s)\)，化为等效形式 \(1 + G_{\mathrm{eq}}(s) = 0\)，其中 <mark>\(G_{\mathrm{eq}}(s) = \dfrac{a\,Q(s)}{P(s)}\)</mark>，再按 \(P, Q\) 首项同号（\(180^\circ\)）或异号（\(0^\circ\)）套用相应法则绘制。</p>
+</aside>
+<p><strong>30 秒闭卷口述关键词</strong>：<code>非 K* 其他参数</code> · <code>闭环特征方程 D(s)=0 不变</code> · <code>不含参数项 + a×含参数项</code> · <code>同除不含参数项得 1 + a·Q/P = 0</code> · <code>再套常规或零度法则</code>。</p>
+<h3 id="kp-2-2">2.2 Q8 零度根轨迹的定义是什么？它与 \(180^\circ\) 常规根轨迹有哪三处核心区别？</h3>
+<aside class="callout memo">
+<p><span class="callout-label">必背</span><strong>标准答题模板（按采分点分条背诵，10 分制）</strong>： 1. <strong>定义</strong>（3 分）：当开环传递函数满足相角条件 <mark>\(\angle G(s)H(s) = 2k\pi\)（即 \(0^\circ\)，\(k = 0, \pm 1, \pm 2, \dots\)）</mark> 时绘制的闭环根轨迹，称为<strong>零度根轨迹</strong>。它常见于<strong>正反馈系统</strong>或含<strong>负号/右半平面零极点</strong>（如 \(1 - s = -(s - 1)\)）的非最小相位系统。 2. <strong>模值条件不变</strong>（1 分）：零度根轨迹与常规 \(180^\circ\) 根轨迹的模值条件完全相同（均为 \(|G(s)H(s)| = 1\)），因此起终点、分支数与对称性、渐近线交点 \(\sigma_a\)、分离点方程、虚轴交点劳斯法及根之和法则<strong>全部不变</strong>。 3. <strong>三处核心区别</strong>（6 分，每条 2 分）： - ① <strong>实轴分布法则不同</strong>：实轴上某一区间右侧开环实数零、极点个数之和为<mark><strong>偶数</strong>（含 0）</mark>时，才是根轨迹（\(180^\circ\) 为奇数）； - ② <strong>渐近线交角不同</strong>：<mark>\(\varphi_a = \dfrac{2k\pi}{n - m}\)</mark>（\(k = 0, 1, \dots, n-m-1\)；\(180^\circ\) 为 \(\dfrac{(2k+1)\pi}{n-m}\)）； - ③ <strong>出射角与入射角公式不同</strong>：计算公式中的基准角由 \(180^\circ\) 改为 <mark>\(0^\circ\)（\(2k\pi\)）</mark>，即 \(\theta_{p_i} = 2k\pi + \sum\varphi_{z_j p_i} - \sum\theta_{p_j p_i}\)，\(\varphi_{z_i} = 2k\pi + \sum\theta_{p_j z_i} - \sum\varphi_{z_j z_i}\)。</p>
+</aside>
+<p><strong>30 秒闭卷口述关键词</strong>：<code>相角 2kπ（0°）</code> · <code>正反馈/负号因子</code> · <code>模值条件不变</code> · <code>①实轴右侧偶数</code> · <code>②渐近角 2kπ/(n-m)</code> · <code>③出/入射角基准改 0°</code>。</p>
+<p>---</p>
+</section>
+<section id="sec-3">
+<h2><span class="sec">SECTION 03</span>易错点与考场技巧</h2>
+<h3 id="kp-3-1">3.1 易错点</h3>
+<aside class="callout pitfall">
+<p><span class="callout-label">易错</span>1. <strong>忽略分子/分母里的隐藏负号（如 <code>1-s</code>、<code>2-s</code>、<code>1-Ts</code>）</strong> 看见负反馈就无脑画 \(180^\circ\) 根轨迹是最惨的失分！动手前<strong>必须</strong>把每个因式化成 <code>(s ± a)</code> 首一形式，清点总负号个数：偶数个 → \(180^\circ\)，奇数个 → \(0^\circ\)。</p>
+</aside>
+<aside class="callout pitfall">
+<p><span class="callout-label">易错</span>2. <strong>出射角向量方向画反（起点减终点！）</strong> 记死“<strong>终点减起点</strong>”：求极点 \(p_i\) 的出射角时，所有箭头都必须<strong>指向 \(p_i\)</strong>，即计算 \((p_i - z_j)\) 和 \((p_i - p_j)\)。哪怕只画反一根箭头，角度会差 \(180^\circ\)！</p>
+</aside>
+<aside class="callout pitfall">
+<p><span class="callout-label">易错</span>3. <strong>广义根轨迹求分离点时还用原传函的零极点</strong> 在 <code>4-11</code>、<code>4-12</code> 里，必须先化成 \(1 + G_{\mathrm{eq}}(s) = 0\)，之后所有的起终点、渐近线、分离点、幅值条件<strong>全部只看 \(G_{\mathrm{eq}}(s)\)</strong>，再也不要回头看原开环传函。</p>
+</aside>
+<aside class="callout pitfall">
+<p><span class="callout-label">易错</span>4. <strong>忘记区分尾一增益 \(K\) 与首一增益 \(K^*\)</strong> 如 <code>4-3(1)</code> 中 \(G(s) = \frac{K}{s(0.2s+1)(0.5s+1)} = \frac{10K}{s(s+2)(s+5)}\)，所以 \(K^* = 10K\)。求出 \(K_{\mathrm{cr}}^* = 70\) 后，别忘除回 10 写 \(K_{\mathrm{cr}} = 7\)！</p>
+</aside>
+<aside class="callout pitfall">
+<p><span class="callout-label">易错</span>5. <strong>存在右半平面开环极点时漏掉下界</strong> 常规题稳定范围常为 \(0 &lt; K^* &lt; K_{\mathrm{cr}}^*\)，但一旦开环含有右半平面极点（如练习 6），必须列出<strong>完整劳斯表第一列全部不等式</strong>，经常得到<strong>双边区间</strong> \(K_1^* &lt; K^* &lt; K_2^*\)！</p>
+</aside>
+<aside class="callout pitfall">
+<p><span class="callout-label">易错</span>6. <strong>计算器忘切 DEG 模式 / 舍去判断失误</strong> <code>atan(2)</code> 在 RAD 模式下给出 <code>1.107</code> 而不是 <code>63.43°</code>！每次算角度前先看屏幕顶部的 <strong><code>D</code> / <code>DEG</code></strong> 标志。解出分离点 \(d\) 后，务必代回实轴涂粗区间验证！</p>
+</aside>
+<h3 id="kp-3-2">3.2 得分技巧</h3>
+<ol class="list-tight"><li><strong>考场 6 行标准答题模板（拿满步骤分）</strong>： ① 化首一标准型，定 \(K^*\) 与 \(180^\circ/0^\circ\) 类型；② 分支数 \(n\)、起终点；③ 实轴涂粗区间；④ 渐近线 \(\sigma_a, \varphi_a\)（及出射/入射角）；⑤ 分离/会合点 \(d\) 与取舍；⑥ 虚轴交点（劳斯表或 \(s=\mathrm{j}\omega\)）、稳定范围与规范草图。</li><li><strong>一零两极秒判圆弧</strong>： 只要 \(G_{\mathrm{eq}}(s)\) 恰好是 <strong>2 极点 + 1 实零点</strong>（无论 \(180^\circ\) 还是 \(0^\circ\)），它的复数根轨迹<strong>必为以该实零点为圆心的圆</strong>！用圆规或“十字定上下左右四点”画出来既漂亮又拿满分。</li><li><strong>两极两零对称圆</strong>： 实轴上两极在右、两零在左（图 1 <code>(d)</code>）时，圆心恰在两实分离/会合点 \(d_1, d_2\) 的中点，先求 \(d_1, d_2\) 就能立刻画圆。</li><li><strong>交卷前 10 秒双重验算</strong>：</li></ol>
+<ul class="list-tight"><li>用<strong>共轭对称性</strong>检出射角：\(\theta_{\bar{p}} = -\theta_p\)；</li><li>用<strong>根之和</strong>检虚轴交点：当 \(n-m \ge 2\) 时，临界处 \(\sum s_i = \sum p_i\)，纯虚根之和为 0，剩下实根之和必等于原极点之和，代回 \(D(s)=0\) 应精确等于 0！</li></ul>
+<p>---</p>
+</section>
+<section id="sec-4">
+<h2><span class="sec">SECTION 04</span>限时练习（8 题）</h2>
+<blockquote><p>说明：建议闭卷计时 <strong>40 分钟</strong>。本节仅列题目与来源信息，<strong>不含答案与解析</strong>；做完后统一到第 6 节核对。凡涉及反正切、开方、分式小数，请先确认计算器处于 <code>DEG</code> 模式，中间值保留 4 位有效数字。</p></blockquote>
+<h3 id="kp-4-1">4.1 概念选择/填空</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q1</span><span class="qtag">选择</span><span class="qtag">概念</span><span class="qtag">2 分</span><span class="qtag">来源：自编</span></div>
+<p>已知某闭环系统的特征方程为 \(s^3 + 4s^2 + 5s + a(s^2 + 2) = 0\)，其中 \(a\) 从 \(0 \to +\infty\) 变化。若要绘制参数 \(a\) 的广义根轨迹，其等效开环传递函数 \(G_{\mathrm{eq}}(s)\) 应为（ ）。</p>
+<p class="quiz-options">A. \(\dfrac{a(s^2+2)}{s^3+4s^2+5s}\)　　B. \(\dfrac{s^3+4s^2+5s}{a(s^2+2)}\)　　C. \(\dfrac{a(s^2+2)}{s^3+(4+a)s^2+5s+2a}\)　　D. \(\dfrac{a}{s^3+4s^2+5s+2}\)</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q2</span><span class="qtag">填空</span><span class="qtag">概念</span><span class="qtag">2 分</span><span class="qtag">来源：自编</span></div>
+<p>零度根轨迹满足的相角条件为 \(\underline{\qquad}\)；与常规 \(180^\circ\) 根轨迹相比，模值条件不变，仅三处法则需要调整：① 实轴根轨迹在右侧开环实数零、极点个数之和为 \(\underline{\qquad}\)（填“奇数”或“偶数”）的区间；② 渐近线交角 \(\varphi_a = \underline{\qquad}\)；③ 出射角与入射角公式中的基准角由 \(180^\circ\) 改为 \(\underline{\qquad}\)。</p>
+</div>
+<h3 id="kp-4-2">4.2 必做计算</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q3</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 `4-3(1</span></div>
+<p>`，已对照习题解析第三版）</p>
+<p>设单位负反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K}{s(0.2s + 1)(0.5s + 1)}
+\]</div>
+<p>试完成：(1) 先用“猜想做题法”说明分支数、实轴区间与大致走向；(2) 精算渐近线、分离点 \(d\)（含该点 \(K^*\) 和 \(K\) 值）；(3) 用劳斯判据求虚轴交点及系统稳定时<strong>开环增益 \(K\)</strong>（与根轨迹增益 \(K^*\)）的取值范围。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q4</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 `4-4(2</span></div>
+<p>`，已对照习题解析第三版）</p>
+<p>设单位负反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K^*(s + 20)}{s(s + 10 + \mathrm{j}10)(s + 10 - \mathrm{j}10)}
+\]</div>
+<p>试完成：(1) 分支起终点与实轴根轨迹区间；(2) 渐近线交点与倾角；(3) 复极点 \(p_2 = -10 + \mathrm{j}10\) 和 \(p_1 = -10 - \mathrm{j}10\) 的出射角（【计算器 DEG 模式】）；(4) 用劳斯判据判断 \(K^* &gt; 0\) 时根轨迹是否穿越虚轴并给出稳定 \(K^*\) 范围。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q5</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：自编</span></div>
+<p>设单位负反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K^*(s + 6)}{s(s + 1)(s + 2)}
+\]</div>
+<p>试完成：(1) 确定分支数、实轴根轨迹与渐近线；(2) 列出分离点方程，说明分离点 \(d\) 所在区间并验证 \(d \approx -0.443\)（给出代回检验）；(3) 精确求出根轨迹与虚轴的交点坐标、临界根轨迹增益 \(K_{\mathrm{cr}}^*\) 及闭环系统稳定时 \(K^*\) 的取值范围。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q6</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：自编</span></div>
+<p>设单位负反馈系统的开环传递函数（含右半平面开环极点）为</p>
+<div class="formula">\[
+G(s) = \frac{K^*(s + 10)}{(s - 1)(s + 2)(s + 5)}
+\]</div>
+<p>试完成：(1) 判定起终点、实轴根轨迹区间与渐近线；(2) 列出闭环特征方程并用<strong>完整劳斯表</strong>求闭环系统稳定时 \(K^*\) 的双边取值范围；(3) 分别求出根轨迹穿过虚轴的<strong>两个临界位置</strong>及对应 \(K^*\) 值。</p>
+</div>
+<h3 id="kp-4-3">4.3 提分附加题（90 分专练）</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q7</span><span class="qtag bonus">附加题</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：教材课后题 `4-11(2</span></div>
+<p>`，已对照习题解析第三版）</p>
+<p>试绘出多项式方程 \(s^3 + 3s^2 + (K + 2)s + 10K = 0\) 在参数 \(K\) 从 \(0 \to +\infty\) 变化时的完整参数根轨迹分析步骤，要求写出：</p>
+<p>(1) 等效开环传递函数 \(G_{\mathrm{eq}}(s)\)；(2) 起终点、分支数与实轴根轨迹区间；(3) 渐近线交点与倾角；(4) 分离点方程与分离点坐标 \(d\)（精确到 3 位小数，并说明另一实根为何舍去）；(5) 虚轴交点、临界 \(K\) 值及系统稳定时 \(K\) 的取值范围。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q8</span><span class="qtag bonus">附加题</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 <code>4-14</code></span></div>
+<p>设单位负反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K^*(2 - s)}{s(s + 4)}
+\]</div>
+<p>试完整完成零度根轨迹分析步骤：(1) 化标准型并说明为何为零度根轨迹；(2) 起终点、实轴根轨迹区间与渐近线；(3) 求出分离点 \(d_1\)、会合点 \(d_2\) 及对应的 \(K_1^*,\; K_2^*\) 值；(4) 求虚轴交点、临界 \(K_{\mathrm{cr}}^*\) 及稳定 \(K^*\) 范围；(5) 推导复数根轨迹的圆心与半径。</p>
+</div>
+<p>---</p>
+</section>
+<section id="sec-5">
+<h2><span class="sec">SECTION 05</span>闭卷复盘清单</h2>
+<p>完成第 4 节练习并核对第 6 节解析后，逐项闭卷勾选：</p>
+<ul class="check-list"><li><input type="checkbox"><span>能不翻前文，在 30 秒内说出“猜轮廓三问”并区分图 1 的 6 种经典零极点构型。</span></li><li><input type="checkbox"><span>能独立完成 <code>4-2</code> 精选 <code>(c)</code>、<code> (d)</code> 构型的渐近线、分离/会合点、虚轴交点与稳定 \(K^*\) 计算。</span></li><li><input type="checkbox"><span>算复极点出射角时能牢记“<strong>终点减起点</strong>”并确认计算器处于 <code>DEG</code> 模式。</span></li><li><input type="checkbox"><span>知道如何用共轭对称性 \(\theta_{\bar{p}} = -\theta_p\) 和“切线⊥半径”双保险验算出射角。</span></li><li><input type="checkbox"><span>能把任意参数方程或含参数开环传函拆分为 \(1 + G_{\mathrm{eq}}(s) = 0\)（<code>4-11</code>、<code>4-12</code> 型零失误）。</span></li><li><input type="checkbox"><span>能闭卷背出简答 <strong>Q7</strong>，命中等效开环传函三步法全部关键词。</span></li><li><input type="checkbox"><span>遇到 <code>(1-s)</code>、<code>(2-s)</code> 或正反馈时，能第一时间识别为<strong>零度根轨迹</strong>并改用右侧偶数法则（含 <code>0</code>）。</span></li><li><input type="checkbox"><span>能闭卷背出简答 <strong>Q8</strong>，准确说出零度与 \(180^\circ\) 的三处核心差异。</span></li><li><input type="checkbox"><span>遇到含右半平面开环极点题（如练习 6），能用完整劳斯表求出双边稳定范围。</span></li><li><input type="checkbox"><span>练习 1–8 整体得分率 <strong>≥80%</strong>，错题已写清错因（概念错 / 符号错 / 区间取舍错 / 计算器模式错）。</span></li></ul>
+<p>---</p>
+</section>
+<section id="sec-6">
+<h2><span class="sec">SECTION 06</span>参考答案与解析</h2>
+<h3 id="kp-6-1">6.1 概念题答案</h3>
+<details>
+<summary>第 1 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>1. <strong>A</strong></p>
+<p><strong>关键步骤：</strong>将特征方程按“不含 \(a\)”与“含 \(a\)”拆分，得 \((s^3+4s^2+5s) + a(s^2+2) = 0\)；两边同除以不含 \(a\) 的项 \((s^3+4s^2+5s)\)，得 \(1 + \dfrac{a(s^2+2)}{s^3+4s^2+5s} = 0\)，因此 \(G_{\mathrm{eq}}(s) = \dfrac{a(s^2+2)}{s^3+4s^2+5s}\)，选 <strong>A</strong>。</p>
+<p><strong>易错提醒：</strong>选 B 是把分子分母除反了；选 C 分母里仍留着参数 \(a\)，违背了“等效开环极点必须固定不变”的要求；选 D 漏掉了含 \(a\) 项中的 \(s^2\)。</p>
+</div>
+</details>
+<details>
+<summary>第 2 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>2. \(2k\pi\)（或 \(0^\circ + 2k\pi\)，\(k=0,\pm 1,\pm 2,\dots\)）；<strong>偶数</strong>（含 0）；\(\dfrac{2k\pi}{n-m}\)（\(k=0,1,\dots,n-m-1\)）；<strong>\(0^\circ\)</strong>（或 \(2k\pi\)）。</p>
+<p><strong>关键步骤：</strong>零度根轨迹由 \(G_{\mathrm{eq}}(s) = +1 = 1\angle 0^\circ\) 推出，相角条件从奇数倍 \(\pi\) 改为偶数倍 \(\pi\)，因此直接与相角条件挂钩的实轴分布、渐近线倾角、出射/入射角基准角三处同步修改。</p>
+<p><strong>易错提醒：</strong>渐近线交点 \(\sigma_a = \frac{\sum p_i - \sum z_j}{n-m}\) 和分离点方程 \(\sum\frac{1}{d-p_i} = \sum\frac{1}{d-z_j}\) <strong>完全不变</strong>，不要误以为它们也要改符号！</p>
+</div>
+</details>
+<h3 id="kp-6-2">6.2 必做计算答案</h3>
+<details>
+<summary>第 3 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>3. 渐近线 \(\sigma_a = -\dfrac{7}{3} \approx -2.333,\; \varphi_a = \pm 60^\circ, 180^\circ\)；分离点 \(d \approx -0.8804\)（\(K^* \approx 4.061,\; K \approx 0.4061\)）；虚轴交点 \(\pm\mathrm{j}\sqrt{10} \approx \pm\mathrm{j}3.162\)；临界值 \(K_{\mathrm{cr}}^* = 70,\; K_{\mathrm{cr}} = 7\)；稳定范围 <strong>\(0 &lt; K &lt; 7\)</strong>（即 \(0 &lt; K^* &lt; 70\)）。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li><strong>化首一标准型</strong>：</li></ol>
+<div class="formula">\[
+G(s) = \frac{K}{s \cdot 0.2(s+5) \cdot 0.5(s+2)} = \frac{10K}{s(s+2)(s+5)} = \frac{K^*}{s(s+2)(s+5)} \quad (K^* = 10K)
+\]</div>
+<ol class="steps"><li><strong>猜想轮廓</strong>：\(n=3, m=0\)，共 3 条分支起于 \(0, -2, -5\)，全奔无穷远；实轴涂粗区间为 \([-2, 0]\) 和 \((-\infty, -5]\)。极点 <code>0</code> 和 <code>-2</code> 相向在 \([-2,0]\) 内分离出实轴，然后沿 \(\pm 60^\circ\) 渐近线向右穿虚轴；极点 <code>-5</code> 沿实轴向左奔 \(-\infty\)。</li><li><strong>渐近线</strong>：</li></ol>
+<div class="formula">\[
+\sigma_a = \frac{0 + (-2) + (-5) - 0}{3 - 0} = -\frac{7}{3} \approx -2.333, \qquad \varphi_a = \pm 60^\circ,\; 180^\circ
+\]</div>
+<ol class="steps"><li><strong>分离点精算</strong>：</li></ol>
+<div class="formula">\[
+\frac{1}{d} + \frac{1}{d+2} + \frac{1}{d+5} = 0
+\]</div>
+<p>通分后取分子为 0（等效于对 \(K^* = -(s^3+7s^2+10s)\) 求导）：</p>
+<div class="formula">\[
+3d^2 + 14d + 10 = 0 \implies d = \frac{-14 \pm \sqrt{196 - 120}}{6} = \frac{-14 \pm \sqrt{76}}{6}
+\]</div>
+<p>用【计算器 DEG 模式/普通开方】得 \(\sqrt{76} \approx 8.7178\)，故：</p>
+<ul class="list-tight"><li>\(d_1 = \dfrac{-14 + 8.7178}{6} = -0.8804 \in [-2, 0]\)（<strong>保留，真分离点</strong>）</li><li>\(d_2 = \dfrac{-14 - 8.7178}{6} = -3.786 \in (-5, -2)\)（<strong>不在根轨迹区间，舍去</strong>）</li></ul>
+<p>对应增益：</p>
+<div class="formula">\[
+K^* = |d_1||d_1+2||d_1+5| = 0.8804 \times 1.1196 \times 4.1196 \approx 4.061 \implies K = \frac{K^*}{10} \approx 0.4061
+\]</div>
+<ol class="steps"><li><strong>虚轴交点与稳定范围</strong>：闭环特征方程 \(D(s) = s^3 + 7s^2 + 10s + K^* = 0\)。列劳斯表：</li></ol>
+<ul class="list-tight"><li>\(s^3\)：\(1,\quad 10\)</li><li>\(s^2\)：\(7,\quad K^*\)</li><li>\(s^1\)：\(\dfrac{70 - K^*}{7}\)</li><li>\(s^0\)：\(K^*\)</li></ul>
+<p>全正条件得 \(0 &lt; K^* &lt; 70\)，换回原开环增益 \(K = K^*/10\) 得 <mark>\(0 &lt; K &lt; 7\)</mark>。 当 \(K^* = 70\) 时，由 \(s^2\) 行辅助方程 \(7s^2 + 70 = 0 \implies s = \pm\mathrm{j}\sqrt{10} \approx \pm\mathrm{j}3.162\)。</p>
+<p><strong>易错提醒：</strong>题干问的是“开环增益 \(K\) 的稳定范围”，很多同学算出 \(0 &lt; K^* &lt; 70\) 就交卷，白白丢掉换算回 \(K = K^*/10 \implies 0 &lt; K &lt; 7\) 的最后 2 分！用根之和自查：第三根为 \(-7\)，\(D(-7) = -343+343-70+70 = 0\)。</p>
+</div>
+</details>
+<details>
+<summary>第 4 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>4. 起点 \(0, -10\pm\mathrm{j}10\)，终点 \(-20\) 及 \(\infty\)；实轴区间 \([-20, 0]\)；渐近线 \(\sigma_a = 0,\; \varphi_a = \pm 90^\circ\)；出射角 <strong>\(\theta_{p_2} = 0^\circ,\; \theta_{p_1} = 0^\circ\)</strong>；对所有 <strong>\(K^* &gt; 0\) 恒稳定</strong>，永不穿越虚轴。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li><strong>分支与实轴</strong>：\(n=3, m=1, n-m=2\)，3 条分支起于 \(p_1=-10-\mathrm{j}10,\; p_2=-10+\mathrm{j}10,\; p_3=0\)，终于 \(z_1=-20\) 和 \(\infty\)；实轴根轨迹为 \([-20, 0]\)（\(p_3=0\) 单调向左奔向 \(z_1=-20\)）。</li><li><strong>渐近线</strong>：</li></ol>
+<div class="formula">\[
+\sigma_a = \frac{0 + (-10+\mathrm{j}10) + (-10-\mathrm{j}10) - (-20)}{3 - 1} = \frac{0}{2} = 0, \qquad \varphi_a = \pm 90^\circ
+\]</div>
+<ol class="steps"><li><strong>复极点出射角（【计算器 DEG 模式】）</strong>：对上半平面极点 \(p_2 = -10 + \mathrm{j}10\) 逐一算向量（终点减起点）：</li></ol>
+<ul class="list-tight"><li>\(z_1(-20) \to p_2\)：\(\Delta = +10 + \mathrm{j}10\)（第一象限）\(\implies \varphi_{z_1 p_2} = 45.00^\circ\)</li><li>\(p_1(-10-\mathrm{j}10) \to p_2\)：\(\Delta = +\mathrm{j}20\)（正上方）\(\implies \theta_{p_1 p_2} = 90.00^\circ\)</li><li>\(p_3(0) \to p_2\)：\(\Delta = -10 + \mathrm{j}10\)（第二象限）\(\implies \theta_{p_3 p_2} = 180^\circ - 45^\circ = 135.00^\circ\)</li></ul>
+<div class="formula">\[
+\theta_{p_2} = 180^\circ + 45^\circ - 90^\circ - 135^\circ = \mathbf{0^\circ}
+\]</div>
+<p>由共轭对称性，下半平面极点 \(p_1 = -10 - \mathrm{j}10\) 的出射角为：</p>
+<div class="formula">\[
+\theta_{p_1} = -\theta_{p_2} = \mathbf{0^\circ}
+\]</div>
+<p>（<strong>核对提示</strong>：<code>答案1.md</code> 第 5138 行第一行误印为 \(\theta_{p_1} = 180^\circ\)，但第二行正确得出 \(\theta_{p_2} = 0^\circ\)，违反复共轭对称性。经 Python 独立复算及沿 \(0^\circ\) 方向微扰验证，<strong>两极点出射角均为 \(0^\circ\)</strong>，即水平向右离开！）</p>
+<ol class="steps"><li><strong>劳斯判据核查虚轴交点</strong>：展开闭环特征方程：</li></ol>
+<div class="formula">\[
+D(s) = s(s^2+20s+200) + K^*(s+20) = s^3 + 20s^2 + (200+K^*)s + 20K^* = 0
+\]</div>
+<p>劳斯表 \(s^1\) 行首元素：</p>
+<div class="formula">\[
+\frac{20(200+K^*) - 20K^*}{20} = 200 &gt; 0 \quad (\text{恒正！})
+\]</div>
+<p>\(s^0\) 行元素为 \(20K^* &gt; 0\)，故第一列全正，<strong>对所有 \(K^* &gt; 0\) 闭环系统恒稳定，不穿越虚轴</strong>。</p>
+<p><strong>易错提醒：</strong>别看到 \(\sigma_a = 0, \varphi_a = \pm 90^\circ\) 就想当然说“会穿越虚轴”！渐近线只是 \(K^* \to +\infty\) 的极限方向，两支曲线可以从左侧无限贴近虚轴而始终保持在左半平面。</p>
+</div>
+</details>
+<details>
+<summary>第 5 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>5. 实轴区间 \([-1, 0]\) 与 \([-6, -2]\)；渐近线 \(\sigma_a = +1.5,\; \varphi_a = \pm 90^\circ\)；分离点 <strong>\(d \approx -0.4430\)</strong>（\(K^* \approx 0.0691\)）；虚轴交点 <strong>\(\pm\mathrm{j}2\)</strong>；临界值 <strong>\(K_{\mathrm{cr}}^* = 2\)</strong>；稳定范围 <strong>\(0 &lt; K^* &lt; 2\)</strong>。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li><strong>分支、实轴与渐近线</strong>：\(n=3, m=1, n-m=2\)，起于 \(0, -1, -2\)，终于 \(-6\) 和无穷远。从右往左交替涂粗得实轴根轨迹：\([-1, 0]\) 与 \([-6, -2]\)。</li></ol>
+<div class="formula">\[
+\sigma_a = \frac{0 + (-1) + (-2) - (-6)}{3 - 1} = \frac{3}{2} = +1.5, \qquad \varphi_a = \pm 90^\circ
+\]</div>
+<p>注意 \(\sigma_a = +1.5\) 在右半平面！所以两支从 \([-1,0]\) 分离后一定会<strong>向右穿过虚轴进入右半平面</strong>。</p>
+<ol class="steps"><li><strong>分离点方程与验证</strong>：</li></ol>
+<div class="formula">\[
+\frac{1}{d} + \frac{1}{d+1} + \frac{1}{d+2} = \frac{1}{d+6}
+\]</div>
+<p>先整理 \(K^* = -\dfrac{s^3+3s^2+2s}{s+6}\)，按商的求导法则令分子为 0：</p>
+<div class="formula">\[
+(3d^2+6d+2)(d+6) - (d^3+3d^2+2d) = 0
+\]</div>
+<p>逐项展开：</p>
+<div class="formula">\[
+(3d^3 + 24d^2 + 38d + 12) - (d^3 + 3d^2 + 2d) = 2d^3 + 21d^2 + 36d + 12 = 0
+\]</div>
+<p>把 \(d = -0.443\) 代入检验：</p>
+<ul class="list-tight"><li>\(d^2 \approx 0.1962,\quad d^3 \approx -0.08694\)</li><li>\(2(-0.08694) + 21(0.1962) + 36(-0.443) + 12 = -0.1739 + 4.120 - 15.948 + 12 \approx -0.002 \approx 0\)</li></ul>
+<p>确认 \(d \approx -0.4430 \in [-1, 0]\) 为真分离点（另一实根 \(-1.602 \in (-2, -1)\) 不在根轨迹区间，舍去）。该处 \(K^* = \frac{0.4430 \times 0.5570 \times 1.5570}{5.5570} \approx 0.0691\)。</p>
+<ol class="steps"><li><strong>虚轴交点与稳定范围</strong>：闭环特征方程 \(D(s) = s^3 + 3s^2 + (2+K^*)s + 6K^* = 0\)。列劳斯表：</li></ol>
+<ul class="list-tight"><li>\(s^3\)：\(1,\quad 2+K^*\)</li><li>\(s^2\)：\(3,\quad 6K^*\)</li><li>\(s^1\)：\(\dfrac{3(2+K^*) - 6K^*}{3} = \dfrac{6 - 3K^*}{3} = 2 - K^*\)</li><li>\(s^0\)：\(6K^*\)</li></ul>
+<p>全正条件得 <mark>\(0 &lt; K^* &lt; 2\)</mark>。 当 \(K^* = 2\) 时，辅助方程为：</p>
+<div class="formula">\[
+3s^2 + 6(2) = 3s^2 + 12 = 0 \implies s^2 = -4 \implies s = \pm\mathrm{j}2
+\]</div>
+<p><strong>易错提醒：</strong>代入虚轴交点时别忘“第三根检验”：原极点之和 \(-3\)，两虚根之和 0，故第三根必为 \(-3\)。代回 \(D(-3)\)（\(K^*=2\)）：\((-3)^3 + 3(-3)^2 + 4(-3) + 12 = -27 + 27 - 12 + 12 = 0\)，零误差！</p>
+</div>
+</details>
+<details>
+<summary>第 6 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>6. 实轴区间 \([-2, +1]\) 与 \([-10, -5]\)；渐近线 \(\sigma_a = +2,\; \varphi_a = \pm 90^\circ\)；双边稳定范围 <strong>\(1 &lt; K^* &lt; 7\)</strong>；两个穿越虚轴的临界位置分别是 <strong>\(s = 0\)（\(K^* = 1\)）</strong> 与 <strong>\(s = \pm\mathrm{j}\sqrt{10} \approx \pm\mathrm{j}3.162\)（\(K^* = 7\)）</strong>。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li><strong>起终点、实轴与渐近线</strong>：\(n=3, m=1, n-m=2\)，起于 \(+1, -2, -5\)，终于 \(-10\) 和无穷远。注意虽然有右半平面极点 <code>+1</code>，但分子分母首项系数均为 <code>+1</code>，所以依然是 <strong>\(180^\circ\) 常规根轨迹</strong>！从右往左交替涂粗得实轴区间：\([-2, +1]\) 与 \([-10, -5]\)。渐近线：</li></ol>
+<div class="formula">\[
+\sigma_a = \frac{(+1) + (-2) + (-5) - (-10)}{3 - 1} = \frac{4}{2} = +2, \qquad \varphi_a = \pm 90^\circ
+\]</div>
+<ol class="steps"><li><strong>完整劳斯表求双边稳定范围</strong>：展开闭环特征方程：</li></ol>
+<div class="formula">\[
+D(s) = (s-1)(s^2+7s+10) + K^*(s+10) = s^3 + 6s^2 + (3+K^*)s + (10K^* - 10) = 0
+\]</div>
+<p>列劳斯表：</p>
+<ul class="list-tight"><li>\(s^3\)：\(1,\quad 3 + K^*\)</li><li>\(s^2\)：\(6,\quad 10K^* - 10\)</li><li>\(s^1\)：\(\dfrac{6(3+K^*) - (10K^*-10)}{6} = \dfrac{18 + 6K^* - 10K^* + 10}{6} = \dfrac{28 - 4K^*}{6}\)</li><li>\(s^0\)：\(10K^* - 10\)</li></ul>
+<p>令第一列全部大于 0：</p>
+<ul class="list-tight"><li>由 \(s^0\) 行：\(10K^* - 10 &gt; 0 \implies K^* &gt; 1\)；</li><li>由 \(s^1\) 行：\(28 - 4K^* &gt; 0 \implies K^* &lt; 7\)。</li></ul>
+<p>联立得双边稳定范围：<mark>\(1 &lt; K^* &lt; 7\)</mark>！</p>
+<ol class="steps"><li><strong>两个穿越虚轴的临界位置</strong>：</li></ol>
+<ul class="list-tight"><li><strong>第一次穿轴（实轴穿原点，左进）</strong>：\(K^* = 1\) 时，\(s^0\) 行等于 0，常数项为 0，必有根 <strong>\(s = 0\)</strong>（即原本在 <code>+1</code> 的不稳定极点向左穿过原点进入左半平面，系统从此变稳！）。</li><li><strong>第二次穿轴（复平面穿虚轴，右出）</strong>：\(K^* = 7\) 时，\(s^1\) 行等于 0，由 \(s^2\) 行辅助方程得：</li></ul>
+<div class="formula">\[
+6s^2 + (10\times 7 - 10) = 6s^2 + 60 = 0 \implies s^2 = -10 \implies s = \pm\mathrm{j}\sqrt{10} \approx \pm\mathrm{j}3.162
+\]</div>
+<p>（从分离点 \(d \approx -0.375\)、\(K^* \approx 1.074\) 分离出来的两支向左进左半平面，在 \(K^*=7\) 时越过 \(\pm\mathrm{j}\sqrt{10}\) 再次进入右半平面失稳。）</p>
+<p><strong>易错提醒：</strong>有右半平面开环极点 <code>+1</code> <strong>不等于</strong>系统是零度根轨迹！判断 \(0^\circ/180^\circ\) 只看首一化后总符号，而 \((s-1)\) 的 \(s\) 系数本来就是 <code>+1</code>。另外千万别漏掉 \(s^0 &gt; 0\) 给出的下界 \(K^* &gt; 1\)！</p>
+</div>
+</details>
+<h3 id="kp-6-3">6.3 附加题答案</h3>
+<details>
+<summary>第 7 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>7. \(G_{\mathrm{eq}}(s) = \dfrac{K(s+10)}{s(s+1)(s+2)}\)；实轴区间 \([-1, 0]\) 与 \([-10, -2]\)；渐近线 \(\sigma_a = +3.5,\; \varphi_a = \pm 90^\circ\)；分离点 <strong>\(d \approx -0.434\)</strong>（\(K \approx 0.0402\)，另一实根 \(-1.590\) 舍去）；虚轴交点 <strong>\(\pm\mathrm{j}\sqrt{20/7} \approx \pm\mathrm{j}1.690\)</strong>；临界值 <strong>\(K_{\mathrm{cr}} = \dfrac{6}{7} \approx 0.857\)</strong>；稳定范围 <strong>\(0 &lt; K &lt; \dfrac{6}{7}\)</strong>。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li><strong>构造等效开环传函</strong>：把含 \(K\) 项与不含 \(K\) 项拆分：</li></ol>
+<div class="formula">\[
+D(s) = (s^3 + 3s^2 + 2s) + K(s + 10) = 0 \implies 1 + \frac{K(s+10)}{s(s+1)(s+2)} = 0
+\]</div>
+<p>故 \(G_{\mathrm{eq}}(s) = \dfrac{K(s+10)}{s(s+1)(s+2)}\)（首项同为正，按常规 \(180^\circ\) 法则绘制）。</p>
+<ol class="steps"><li><strong>分支、起终点与实轴区间</strong>：\(n=3,\; m=1,\; n-m=2\)，起点 \(p_1=0,\; p_2=-1,\; p_3=-2\)，终点 \(z_1=-10\) 与无穷远。实轴根轨迹为 <mark>\([-1, 0]\)</mark> 与 <mark>\([-10, -2]\)</mark>。</li><li><strong>渐近线</strong>：</li></ol>
+<div class="formula">\[
+\sigma_a = \frac{0 + (-1) + (-2) - (-10)}{3 - 1} = \frac{7}{2} = +3.5, \qquad \varphi_a = \pm 90^\circ
+\]</div>
+<ol class="steps"><li><strong>分离点精算</strong>：由等效幅值条件 \(K = -\dfrac{s^3+3s^2+2s}{s+10}\) 求导，或直接列 \(\dfrac{1}{d} + \dfrac{1}{d+1} + \dfrac{1}{d+2} = \dfrac{1}{d+10}\)：</li></ol>
+<div class="formula">\[
+(3d^2+6d+2)(d+10) - (d^3+3d^2+2d) = 0
+\]</div>
+<p>展开合并：</p>
+<div class="formula">\[
+2d^3 + 33d^2 + 60d + 20 = 0 \implies d^3 + 16.5d^2 + 30d + 10 = 0
+\]</div>
+<p>在 \([-1, 0]\) 内试凑精算（【计算器】）：</p>
+<ul class="list-tight"><li>\(d = -0.43\): \(-0.0795 + 3.0509 - 12.9 + 10 = +0.0714 &gt; 0\)</li><li>\(d = -0.435\): \(-0.0823 + 3.1222 - 13.05 + 10 = -0.0101 &lt; 0\)</li><li>线性插值得精确分离点 <mark>\(d \approx -0.4344 \approx -0.434\)</mark>（注：<code>答案1.md</code> 试凑取 \(-0.433\)，与 Python 精确解误差仅 \(0.001\)）。</li></ul>
+<p>另一实根 \(d \approx -1.590 \in (-2, -1)\)，不在实轴根轨迹区间内，舍去！分离点处 \(K = \dfrac{0.4344 \times 0.5656 \times 1.5656}{9.5656} \approx 0.0402\)。</p>
+<ol class="steps"><li><strong>虚轴交点与稳定范围</strong>：令 \(s = \mathrm{j}\omega\) 代入 \(D(s)=0\)：</li></ol>
+<div class="formula">\[
+-\mathrm{j}\omega^3 - 3\omega^2 + 2\mathrm{j}\omega + \mathrm{j}K\omega + 10K = 0 \implies \begin{cases} -3\omega^2 + 10K = 0 \\ -\omega^3 + (2+K)\omega = 0 \end{cases}
+\]</div>
+<p>因 \(\omega \neq 0\)，由第二式得 \(\omega^2 = 2 + K\)，代入第一式：</p>
+<div class="formula">\[
+-3(2 + K) + 10K = 0 \implies 7K = 6 \implies K_{\mathrm{cr}} = \frac{6}{7} \approx 0.8571
+\]</div>
+<div class="formula">\[
+\omega = \pm\sqrt{2 + \frac{6}{7}} = \pm\sqrt{\frac{20}{7}} \approx \pm 1.690
+\]</div>
+<p>虚轴交点为 \(\pm\mathrm{j}1.690\)；结合 \(K &gt; 0\)（也可由劳斯表验证），稳定范围为 <mark>\(0 &lt; K &lt; \dfrac{6}{7}\)</mark>。</p>
+<p><strong>易错提醒：</strong>展开 \(s^3+3s^2+(K+2)s+10K=0\) 时极易漏掉 <code>+2s</code> 项导致等效极点全错！算完后务必把 \(K=6/7\) 代回原多项式检验：\(\sigma_a=+3.5\) 在右半平面，所以 \(K\) 越大越容易穿虚轴，\(0 &lt; K &lt; 6/7\) 物理直觉完全自洽。</p>
+</div>
+</details>
+<details>
+<summary>第 8 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>8. 零度根轨迹；实轴区间 \([-4, 0]\) 与 \([2, +\infty)\)；渐近角 \(\varphi_a = 0^\circ\)；分离点 <strong>\(d_1 = 2 - 2\sqrt{3} \approx -1.464\)</strong>（\(K_1^* = 8 - 4\sqrt{3} \approx 1.072\)），会合点 <strong>\(d_2 = 2 + 2\sqrt{3} \approx 5.464\)</strong>（\(K_2^* = 8 + 4\sqrt{3} \approx 14.93\)）；虚轴交点 <strong>\(\pm\mathrm{j}2\sqrt{2} \approx \pm\mathrm{j}2.828\)</strong>（\(K_{\mathrm{cr}}^* = 4\)）；稳定范围 <strong>\(0 &lt; K^* &lt; 4\)</strong>；圆心 <strong>\((2, 0)\)</strong>、半径 <strong>\(2\sqrt{3} \approx 3.464\)</strong>。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li><strong>化首一标准型，判定类型</strong>：</li></ol>
+<div class="formula">\[
+1 + G(s) = 1 - \frac{K^*(s-2)}{s(s+4)} = 0 \implies \frac{K^*(s-2)}{s(s+4)} = +1 = 1\angle 0^\circ
+\]</div>
+<p>因分子 <code>(2-s)</code> 提出负号，相角条件为 \(2k\pi\)，属<strong>零度根轨迹</strong>。</p>
+<ol class="steps"><li><strong>起终点、实轴与渐近线</strong>：\(n=2,\; m=1,\; n-m=1\)，起点 \(0, -4\)，终点 \(+2\) 和无穷远。按“右侧偶数（含 0）”涂粗，实轴根轨迹为 <mark>\([-4, 0]\)</mark> 和 <mark>\([2, +\infty)\)</mark>；渐近角 \(\varphi_a = \frac{0}{1} = 0^\circ\)。</li><li><strong>分离点与会合点</strong>：</li></ol>
+<div class="formula">\[
+\frac{1}{d} + \frac{1}{d+4} = \frac{1}{d-2} \implies \frac{2d+4}{d^2+4d} = \frac{1}{d-2}
+\]</div>
+<p>交叉相乘展开：</p>
+<div class="formula">\[
+2d^2 - 8 = d^2 + 4d \implies d^2 - 4d - 8 = 0 \implies d = \frac{4 \pm \sqrt{16 + 32}}{2} = 2 \pm 2\sqrt{3}
+\]</div>
+<ul class="list-tight"><li>\(d_1 = 2 - 2\sqrt{3} \approx -1.464 \in [-4, 0]\)（分离点，保留）</li><li>\(d_2 = 2 + 2\sqrt{3} \approx 5.464 \in [2, +\infty)\)（会合点，保留）</li></ul>
+<p>由幅值条件 \(K^* = \left|\dfrac{d(d+4)}{2-d}\right|\) 得：</p>
+<div class="formula">\[
+K_1^* = \frac{1.4641 \times 2.5359}{3.4641} = 8 - 4\sqrt{3} \approx \mathbf{1.072}, \qquad K_2^* = \frac{5.4641 \times 9.4641}{3.4641} = 8 + 4\sqrt{3} \approx \mathbf{14.93}
+\]</div>
+<ol class="steps"><li><strong>虚轴交点与稳定范围</strong>：闭环特征方程 \(D(s) = s^2 + (4-K^*)s + 2K^* = 0\)。系数全正得稳定范围 <mark>\(0 &lt; K^* &lt; 4\)</mark>；令 \(s = \mathrm{j}\omega\) 得 \(-\omega^2 + 2K^* = 0\) 且 \((4-K^*)\omega = 0\)，故 \(K_{\mathrm{cr}}^* = 4,\; \omega = \pm\sqrt{8} = \pm 2\sqrt{2} \approx \pm 2.828\)。</li><li><strong>圆心与半径</strong>：设复根 \(s = x \pm \mathrm{j}y\)，由韦达定理 \(2x = -(4-K^*) \implies K^* = 2x + 4\)，代入 \(x^2 + y^2 = 2K^* = 4x + 8\) 得：</li></ol>
+<div class="formula">\[
+(x - 2)^2 + y^2 = 12
+\]</div>
+<p>故圆心为 <strong>\((2, 0)\)</strong>，半径为 <strong>\(\sqrt{12} = 2\sqrt{3} \approx 3.464\)</strong>。</p>
+<p><strong>易错提醒：</strong>验证 \((0, 2\sqrt{2})\) 在圆上：\((0-2)^2 + (2\sqrt{2})^2 = 4 + 8 = 12 = R^2\)，且恰好是母题 <code>4-14</code> 的精确 2 倍缩放图！答题时别忘了标出 \(d_2\) 之后一支奔向 <code>+2</code>、一支奔向 <code>+∞</code> 的双箭头。</p>
+</div>
+</details>
+<p>---</p>
+</section>
+<section id="sec-7">
+<h2><span class="sec">SECTION 07</span>重点复习与速记</h2>
+<h3 id="kp-7-1">7.1 必背公式与结论速记表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">标记</th>
+<th>知识点</th>
+<th>核心公式 / 结论</th>
+<th>适用场景</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">★</td>
+<td>出射角（\(180^\circ\)）</td>
+<td>\(\theta_{p_i} = 180^\circ + \sum\varphi_{z_j p_i} - \sum\theta_{p_j p_i}\)</td>
+<td>含共轭复极点（DEG 模式）</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>入射角（\(180^\circ\)）</td>
+<td>\(\varphi_{z_i} = 180^\circ + \sum\theta_{p_j z_i} - \sum\varphi_{z_j z_i}\)</td>
+<td>含共轭复零点（DEG 模式）</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>广义参数等效传函</td>
+<td>\(D(s)=P(s)+aQ(s)=0 \implies G_{\mathrm{eq}}(s)=\dfrac{aQ(s)}{P(s)}\)</td>
+<td>非 \(K^*\) 参数从 \(0\to\infty\) 变化</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>一零两极圆弧定理</td>
+<td>圆心在实零点 \((z_1, 0)\)，半径 \(R = \mid z_1 - p_1 \mid\)</td>
+<td>如 <code>4-4(1)</code>、<code>4-12(1)</code>、<code>4-14</code></td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>零度 vs \(180^\circ\)：相角</td>
+<td>\(0^\circ\)：<mark>\(2k\pi\)</mark> ｜ \(180^\circ\)：\((2k+1)\pi\)</td>
+<td>正反馈或分子含 <code>(1-s)</code> 负号</td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>零度 vs \(180^\circ\)：实轴</td>
+<td>\(0^\circ\)：右侧零极点之和为<mark>偶数（含 0）</mark> ｜ \(180^\circ\)：奇数</td>
+<td>最右到 \(+\infty\) 是零度特征</td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>零度 vs \(180^\circ\)：渐近角</td>
+<td>\(0^\circ\)：<mark>\(\dfrac{2k\pi}{n-m}\)</mark> ｜ \(180^\circ\)：\(\dfrac{(2k+1)\pi}{n-m}\)</td>
+<td>\(\sigma_a\) 公式两者完全相同</td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>零度 vs \(180^\circ\)：出射角</td>
+<td>\(0^\circ\)：基准角改 <mark>\(0^\circ\)</mark> ｜ \(180^\circ\)：基准角 \(180^\circ\)</td>
+<td>其余 5 条法则一字不改</td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-7-2">7.2 口诀</h3>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>猜想三步口诀</strong>：先点分支去哪边，从右往左奇涂偶空，两极相撞出圆弧。</p></div></div>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>出射/入射角口诀</strong>：出射<strong>加零去余极</strong>，入射<strong>加极去余零</strong>，向量永远<strong>终点减起点</strong>。</p></div></div>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>广义根轨迹口诀</strong>：闭环拆两半，没参放下面，有参提最前，伪装新 \(K^*\) 全套照搬。</p></div></div>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>零度三变口诀</strong>：偶数实轴、偶倍渐近、零度基准；分离、虚轴、根之和统统不动。</p></div></div>
+<h3 id="kp-7-3">7.3 最易错 4 条</h3>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>隐藏负号漏识别</strong>：看到 \((1-s)\)、\((2-s)\) 不化首一就套 \(180^\circ\)，整题零分——动手前必数负号奇偶！</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>向量角画反方向</strong>：算 \(\varphi_{z_1 p_2}\) 写成 \(z_1 - p_2\) 导致差 \(180^\circ\)——务必用 \(p_2 - z_1\)！</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>忘记 \(K^*\) 与 \(K\) 换算</strong>：\(K^* = 10K\) 求完临界值忘记除回 10，白丢 2 分！</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>有右极点漏下界</strong>：直接套 \(0 &lt; K^* &lt; K_{\mathrm{cr}}^*\)，忘记由劳斯表 \(s^0 &gt; 0\) 求出下界！</p></div></div>
+<h3 id="kp-7-4">7.4 考前 30 秒自问自答</h3>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：\(G(s) = \dfrac{K^*(1-s)}{s(s+2)}\) 是负反馈，为什么却画零度根轨迹？</strong></p></div></div>
+<p>答：因为首一化后变成 \(-\dfrac{K^*(s-1)}{s(s+2)}\)，负号移项得到 \(\dfrac{K^*(s-1)}{s(s+2)} = +1 = 1\angle 0^\circ\)，相角条件为 <mark>\(2k\pi\)</mark>。</p>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：怎么用 1 秒钟判断刚算出的出射角 \(\theta_{p_2}\) 对不对？</strong></p></div></div>
+<p>答：一零两极构型检查<mark>切线⊥半径</mark>；所有含共轭复极点构型检查 \(\theta_{p_1} = -\theta_{p_2}\) 是否对称。</p>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：分离点方程解出两个实数怎么办？</strong></p></div></div>
+<p>答：逐个代回<mark>实轴涂粗区间</mark>，不在区间内的实根（如 <code>4-3(1)</code> 的 <code>-3.786</code>）果断舍去！</p>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：渐近线 \(\sigma_a = 0, \varphi_a = \pm 90^\circ\) 就一定穿过虚轴吗？</strong></p></div></div>
+<p>答：不一定！如 <code>4-11(1)</code> 和练习 4 的劳斯表 \(s^1\) 行恒为正，它们只是在左半平面无限逼近虚轴，<mark>永不穿越</mark>。</p>
+</section>
+<div class="footer-note">《自动控制原理》7 天 21 小时零基础冲 90 分离线讲义 · Day 5 ｜ 全部渐近线、分离点、出射角、虚轴交点、圆心半径及稳定范围均已通过 Python 独立复算并与《自动控制原理习题解析（第三版）》核对 ｜ 零外部 CDN，支持手机、平板与 A4 打印展开答案。</div>
+  </article>
+
+  <aside aria-label="本日速记">
+    <div class="side-card">
+      <h4>TODAY AT A GLANCE</h4>
+      <div class="side-title">Day 5 根轨迹实战卡</div>
+      <p>今天打通题型④全部变体：先<strong>猜轮廓</strong>再精算（4-2）、用“终点减起点”算准<strong>出射/入射角</strong>、把非 <em>K</em>* 参数改写成<strong>等效开环传函</strong>，并吃透<strong>零度根轨迹三处差异</strong>。</p>
+      <div class="side-rule"></div>
+      <p class="side-note">建议节奏：回炉 15 min → 精讲 90 min → Q7/Q8 20 min → 练习 40 min → 复盘 15 min。</p>
+    </div>
+    <div class="side-card">
+      <h4>DEPARTURE ANGLE</h4>
+      <div class="side-formula">\(\theta_{p_i}=180^\circ+\sum\varphi_{z_jp_i}-\sum\theta_{p_jp_i}\)</div>
+      <table class="mini-table">
+        <thead><tr><th>类型</th><th>口诀</th><th>计算器</th></tr></thead>
+        <tbody>
+          <tr><td>出射角 \(\theta_{p_i}\)</td><td>加零去余极</td><td>DEG 模式</td></tr>
+          <tr><td>入射角 \(\varphi_{z_i}\)</td><td>加极去余零</td><td>DEG 模式</td></tr>
+          <tr><td>零度版本</td><td>\(180^\circ\to 0^\circ\)</td><td>DEG 模式</td></tr>
+        </tbody>
+      </table>
+      <p class="side-note">向量一律<strong>终点减起点</strong>（指向待求点）。</p>
+    </div>
+    <div class="side-card">
+      <h4>0° VS 180° DIFFS</h4>
+      <div class="side-formula">\(\angle G(s)H(s)=2k\pi\;(0^\circ)\)</div>
+      <p><strong>① 实轴：</strong>右侧零极点之和为<strong>偶数</strong>。</p>
+      <p><strong>② 渐近角：</strong>\(\varphi_a=\dfrac{2k\pi}{n-m}\)</p>
+      <p><strong>③ 出/入射角：</strong>基准角由 \(180^\circ\) 改 \(0^\circ\)。</p>
+      <p class="side-note">其余法则（起终点、分离点、虚轴交点、根之和）不变。</p>
+    </div>
+    <div class="side-card">
+      <h4>QUICK JUMP</h4>
+      <div class="side-title">考前 30 秒速记</div>
+      <p>含 0°/180° 对照表、广义构造三步法、最易错 4 条与闭卷自问自答。</p>
+      <p><a href="#sec-7">→ 直达第 7 节 重点复习与速记</a></p>
+    </div>
+  </aside>
+</div>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "\\[", right: "\\]", display: true},
+    {left: "$$", right: "$$", display: true},
+    {left: "\\(", right: "\\)", display: false}
+  ],
+  throwOnError: false,
+  strict: false
+});
+</script>
+</body>
+</html>

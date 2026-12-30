@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冲刺讲义 Day 1｜零基础数学电路通关 + 第 1 章 + 题型① RLC/运放建模</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234E5739'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='16' fill='%23FCFBF7' font-family='serif'%3E%E6%8E%A7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+:root{
+  --c-bg:#F2F1EA;
+  --c-surface:#FCFBF7;
+  --c-surface-alt:#F7F6EF;
+  --c-text:#2C3027;
+  --c-muted:#6D7161;
+  --c-border:#DADBCB;
+  --c-primary:#747C5A;
+  --c-primary-strong:#4E5739;
+  --c-primary-soft:#E3E7D7;
+  --c-primary-tint:#F0F2E8;
+  --c-point:#5C6545;
+  --c-pitfall:#A36552;
+  --c-memo:#4E623F;
+  --c-example:#7B6843;
+  --c-quiz:#6A705D;
+  --c-highlight:#E6DFA8;
+  --c-table-head:#E1E5D5;
+  --c-table-stripe:#F8F7F1;
+  --shadow:0 8px 22px rgba(71,76,55,.06);
+  --radius:8px;
+  --font-serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",Georgia,serif;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"SFMono-Regular","Cascadia Code",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:var(--font-sans);font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--c-primary-strong);text-decoration:none}
+a:hover{text-decoration:underline}
+.katex{overflow-wrap:normal;word-break:normal;font-size:1.03em}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:6px 2px;margin:.35em 0}
+.katex-display>.katex{white-space:nowrap}
+.masthead{border-bottom:1px solid var(--c-border);background:var(--c-surface)}
+.masthead-inner{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.12em;font-weight:700;color:var(--c-primary-strong)}
+.brand-seal{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--c-primary-strong);border-radius:50%;font-family:var(--font-serif);font-size:15px;letter-spacing:0}
+.issue{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-muted)}
+.hero-wrap{max-width:1180px;margin:0 auto;padding:38px 28px 30px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:34px;align-items:center}
+.hero-num{font-family:var(--font-serif);font-size:132px;line-height:.85;color:var(--c-primary);letter-spacing:-.06em;border-right:1px solid var(--c-border);padding-right:24px}
+.hero-num span{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--c-muted);margin-top:14px;padding-left:6px}
+.hero-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;color:var(--c-muted);margin:0 0 10px}
+h1{font-family:var(--font-serif);font-size:clamp(28px,3.8vw,44px);line-height:1.25;margin:0 0 12px;color:#252C1F;font-weight:700}
+.lede{font-size:15.5px;color:var(--c-muted);margin:0 0 16px;max-width:680px}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px}
+.meta{font-size:12.5px;color:#49513A;background:rgba(255,255,255,.55);border:1px solid var(--c-border);padding:4px 10px;border-radius:4px}
+.navbar{position:sticky;top:0;z-index:25;background:rgba(242,241,234,.95);backdrop-filter:blur(10px);border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border)}
+.navbar-inner{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.navbar-inner::-webkit-scrollbar{display:none}
+.navbar a{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--c-muted);padding:13px 14px;white-space:nowrap;border-bottom:2px solid transparent}
+.navbar a:hover{color:var(--c-primary-strong);text-decoration:none;background:rgba(255,255,255,.35)}
+.navbar a.active{color:var(--c-primary-strong);border-bottom-color:var(--c-primary)}
+.navbar a.recap-link{color:var(--c-example);font-weight:700}
+.layout{max-width:1180px;margin:0 auto;padding:36px 28px 84px;display:grid;grid-template-columns:minmax(0,780px) 292px;gap:42px;align-items:start;justify-content:center}
+article{min-width:0}
+section{scroll-margin-top:74px;margin-bottom:48px}
+h2{font-family:var(--font-serif);font-size:27px;line-height:1.3;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid var(--c-primary-strong);color:#252E1F;display:flex;align-items:baseline;gap:12px;scroll-margin-top:74px}
+h2 .sec{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-primary);font-weight:500}
+h3{font-size:18.5px;margin:34px 0 10px;color:#303A27;line-height:1.45;font-weight:700;scroll-margin-top:74px}
+h3:first-of-type{margin-top:4px}
+h4{font-size:16.5px;margin:20px 0 8px;color:#3A442F;line-height:1.5}
+p{margin:0 0 13px}
+.callout{margin:16px 0 20px;padding:13px 16px 13px 18px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);border-radius:0 4px 4px 0;min-width:0;max-width:100%}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin-bottom:0}
+.callout .callout-label{display:inline-block;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--c-point);padding:2px 7px;margin-right:8px;border-radius:2px;vertical-align:1px}
+.callout.pitfall{background:#FBF3EF;border-left-color:var(--c-pitfall)}
+.callout.pitfall .callout-label{background:var(--c-pitfall)}
+.callout.memo{background:#F3F7EF;border-left-color:var(--c-memo)}
+.callout.memo .callout-label{background:var(--c-memo)}
+.formula{margin:14px 0;padding:10px 14px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-primary);text-align:center;color:#303C27;overflow-x:auto;overflow-y:hidden;white-space:normal;max-width:100%;line-height:1.6}
+.mother{margin:22px 0 26px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-example);border-radius:4px;padding:0 0 2px;box-shadow:var(--shadow);min-width:0;max-width:100%}
+.mother-head{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 18px 10px;border-bottom:1px dashed var(--c-border);background:#FBF9F2}
+.tag{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;background:var(--c-example);color:#fff;padding:3px 8px;border-radius:2px}
+.source{font-family:var(--font-mono);font-size:11.5px;color:var(--c-muted);letter-spacing:.02em}
+.mother-body{padding:16px 18px 18px;min-width:0}
+.mother-body p{margin:0 0 9px}
+.field-label{margin:0 0 4px!important}
+.steps{margin:8px 0 14px;padding-left:22px}
+.steps li{margin:8px 0;min-width:0}
+.answer-final{margin:14px 0;padding:11px 14px;border-left:3px solid var(--c-memo);background:var(--c-primary-soft);color:#2E3D28;font-weight:700;overflow-x:auto}
+.self-check{margin:10px 0 0!important;padding:9px 11px;background:var(--c-surface-alt);border:1px dashed var(--c-border);font-size:13.5px;color:var(--c-muted)}
+.score-point{margin:8px 0 6px!important;padding:8px 11px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);font-size:14.5px}
+.figure{margin:20px 0 24px;padding:16px 12px 12px;background:var(--c-surface);border:1px solid var(--c-border);text-align:center;overflow-x:auto;max-width:100%}
+.figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.figcaption,figcaption{font-size:12.5px;color:var(--c-muted);margin-top:8px;line-height:1.6}
+figcaption strong{color:var(--c-primary-strong)}
+.table-caption{font-size:13px;color:var(--c-muted);margin:18px 0 -8px;font-family:var(--font-mono);letter-spacing:.02em}
+.table-wrap{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--c-border);border-radius:4px;background:var(--c-surface);max-width:100%}
+table.striped{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55}
+table.striped th{background:var(--c-table-head);color:#313B26;text-align:left;font-size:13px;letter-spacing:.03em;padding:10px 13px;border-bottom:2px solid #BFC6AE;white-space:nowrap}
+table.striped td{padding:9px 13px;border-bottom:1px solid #E7E7DA;vertical-align:top}
+table.striped tbody tr:nth-child(even){background:var(--c-table-stripe)}
+table.striped tbody tr:last-child td{border-bottom:0}
+.num{text-align:right!important;font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.time-table td:first-child,.time-table th:first-child{white-space:nowrap}
+.list-tight{margin:4px 0 14px;padding-left:20px}
+.list-tight li{margin:5px 0}
+.quiz{margin:14px 0;padding:14px 16px;background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-quiz);border-radius:2px;min-width:0;max-width:100%}
+.quiz-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.qno{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#fff;background:var(--c-quiz);padding:2px 6px;border-radius:2px}
+.qtag{font-family:var(--font-mono);font-size:11px;color:var(--c-muted);border:1px solid var(--c-border);padding:1px 7px;border-radius:2px;background:var(--c-surface-alt)}
+.qtag.bonus{color:#fff;background:var(--c-example);border-color:var(--c-example);font-weight:700}
+.quiz p{margin:0 0 5px}
+.quiz-options{font-size:14.5px}
+.hint{font-size:12.5px;color:var(--c-muted)}
+details{margin:11px 0;background:var(--c-surface);border:1px solid var(--c-border);border-radius:3px;min-width:0;max-width:100%}
+details summary{cursor:pointer;list-style:none;padding:12px 15px;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c-primary-strong);font-size:14.5px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--c-primary);font-size:12px}
+details[open] summary::before{content:"▾"}
+.details-body{padding:13px 16px;border-top:1px dashed var(--c-border);min-width:0}
+.details-body p:last-child{margin-bottom:0}
+.check-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--c-border)}
+.check-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--c-border)}
+.check-list input{margin-top:6px;accent-color:var(--c-primary);width:16px;height:16px;flex:0 0 auto}
+#sec-7 h2{border-bottom-color:var(--c-example)}
+#sec-7 h2 .sec{color:var(--c-example)}
+.recap-item{position:relative;margin:14px 0;padding:13px 16px 13px 50px;background:var(--c-surface);border:1px solid var(--c-border);border-left:4px solid var(--c-memo);border-radius:4px 8px 8px 4px;min-width:0;max-width:100%}
+.recap-item p{margin:0 0 6px}
+.recap-item p:last-child{margin-bottom:0}
+.recap-sym{position:absolute;left:14px;top:12px;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;background:var(--c-memo);line-height:1}
+.recap-item.recap-must{border-left-color:var(--c-memo);background:#F3F7EF}
+.recap-item.recap-must .recap-sym{background:var(--c-memo)}
+.recap-item.recap-confuse{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-confuse .recap-sym{background:var(--c-pitfall)}
+.recap-item.recap-mnemonic{border-left-color:var(--c-example);background:#FBF9F2}
+.recap-item.recap-mnemonic .recap-sym{background:var(--c-example)}
+.recap-item.recap-qa{border-left-color:var(--c-point);background:var(--c-primary-tint)}
+.recap-item.recap-qa .recap-sym{background:var(--c-point)}
+.recap-item.recap-pitfall{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-pitfall .recap-sym{background:var(--c-pitfall)}
+#sec-7 .table-wrap table.striped td:first-child{font-weight:700;color:var(--c-memo);white-space:nowrap}
+#sec-7 .recap-item strong{color:#2E3D28}
+code{font-family:var(--font-mono);font-size:.9em;background:#EEEEDF;padding:1px 4px;border-radius:2px}
+mark{background:var(--c-highlight);padding:0 2px;border-radius:2px}
+aside{position:sticky;top:74px;display:flex;flex-direction:column;gap:16px}
+.side-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:5px;padding:16px 16px 15px;box-shadow:var(--shadow)}
+.side-card h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;color:var(--c-primary);margin:0 0 10px;text-transform:uppercase}
+.side-title{font-family:var(--font-serif);font-size:18px;line-height:1.35;color:#2B3524;margin:0 0 10px}
+.side-formula{font-size:14.5px;text-align:center;padding:10px 6px;background:var(--c-primary-tint);border:1px dashed #CDD3BD;margin:8px 0 10px;overflow-x:auto}
+.side-card p{font-size:13.5px;line-height:1.7;margin:0 0 8px}
+.side-card p:last-child{margin-bottom:0}
+.mini-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.mini-table th,.mini-table td{padding:6px 4px;border-bottom:1px solid #E5E6D8;text-align:left}
+.mini-table th{font-weight:700;color:#4C563E;background:transparent}
+.mini-table td:last-child,.mini-table th:last-child{text-align:right;font-family:var(--font-mono)}
+.side-rule{height:1px;background:var(--c-border);margin:10px 0}
+.side-note{font-size:12.5px;color:var(--c-muted)}
+.footer-note{margin-top:40px;padding:15px 17px;border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);font-size:12.5px;color:var(--c-muted)}
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:26px 22px 64px}
+  aside{position:static;order:-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .side-card:first-child{grid-column:1/-1}
+  .hero-wrap{grid-template-columns:120px minmax(0,1fr);gap:22px;padding:28px 22px 24px}
+  .hero-num{font-size:92px;padding-right:16px}
+  .masthead-inner,.navbar-inner{padding-left:22px;padding-right:22px}
+}
+@media (max-width:720px){
+  body{font-size:15.5px;line-height:1.8;overflow-x:clip}
+  .layout,article,aside,.side-card,.table-wrap,.mother,.quiz,.callout,.recap-item{min-width:0;max-width:100%}
+  code{overflow-wrap:anywhere;word-break:break-word}
+  .katex{overflow-wrap:normal;word-break:normal;font-size:.98em}
+  h1,.lede{max-width:100%;overflow-wrap:anywhere}
+  .hero-wrap{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 16px 20px}
+  .hero-num{font-size:64px;border-right:0;border-bottom:1px solid var(--c-border);padding:0 0 8px;width:100%}
+  .hero-num span{display:inline;font-size:13px;font-family:var(--font-mono);letter-spacing:.1em;margin:0 0 0 10px;padding-left:0;vertical-align:middle}
+  .masthead-inner{padding:10px 16px}.issue{display:none}
+  .navbar-inner{padding:0 12px}
+  .navbar a{padding:11px 10px;font-size:11px}
+  .layout{padding:20px 16px 52px}
+  aside{grid-template-columns:1fr}
+  h2{font-size:22px;flex-direction:column;gap:4px}
+  h3{font-size:17px}
+  .mother-body{padding:14px 14px 16px}
+  table.striped{font-size:13.5px}
+  table.striped th,table.striped td{padding:8px 9px}
+  .formula{padding:9px 8px}
+  .recap-item{padding:12px 12px 12px 46px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.55}
+  .masthead,.navbar,aside{display:none!important}
+  .hero-wrap{display:block;padding:0 0 14px;max-width:none}
+  .hero-num{display:none}
+  .layout{display:block;max-width:none;padding:0}
+  section{margin-bottom:20px;break-inside:auto}
+  .mother,.formula,.figure,.table-wrap,.quiz,.side-card,.recap-item{box-shadow:none}
+  details{display:block!important;break-inside:auto}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  details>*:not(summary){display:block!important}
+  details summary{display:none!important}
+  .details-body{display:block!important;border-top:0;padding:8px 12px}
+  h2,h3{break-after:avoid}
+  tr,.figure,.formula,.recap-item{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+.home-back{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--c-primary-strong);border:1px solid var(--c-border);background:var(--c-primary-tint);padding:4px 10px;border-radius:4px;white-space:nowrap;text-decoration:none}.home-back:hover{background:var(--c-primary-soft);text-decoration:none}@media print{.home-back{display:none!important}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="brand-seal">控</span><span>自动控制原理 · 7 天 90 分冲刺讲义</span></div>
+    <a class="home-back" href="../index.html">← 返回目录</a>
+    <div class="issue">VOL. 01 / 2026-12-29 / 橄榄手册</div>
+  </div>
+</header>
+
+<div class="hero-wrap">
+  <div class="hero-num">01<span>DAY / 07</span></div>
+  <div>
+    <p class="hero-kicker">DAY 1 / 7 · 橄榄手册 · 90 分冲刺</p>
+    <h1>零基础数学电路通关 + 第 1 章 + 题型① RLC/运放建模</h1>
+    <p class="lede">面向复数、拉氏变换与电路零基础读者：从 10 个常用拉氏变换对与部分分式出发，打通第 1 章控制方式与稳准快，并完整攻克 RLC 无源网络与理想运放传递函数建模。</p>
+    <div class="meta-row">
+      <span class="meta">日期：2026-12-29</span>
+      <span class="meta">范围：补丁 + 第 1～2 章</span>
+      <span class="meta">用时：180 min</span>
+      <span class="meta">练习：8 题（概念 3 + 计算 5）</span>
+      <span class="meta">简答：Q1 / Q2</span>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="章节导航">
+  <div class="navbar-inner">
+    <a href="#sec-0" class="active">00 / 本日导航</a>
+    <a href="#sec-1">01 / 核心考点与母题</a>
+    <a href="#sec-2">02 / 简答必背</a>
+    <a href="#sec-3">03 / 易错与技巧</a>
+    <a href="#sec-4">04 / 限时练习</a>
+    <a href="#sec-5">05 / 闭卷复盘</a>
+    <a href="#sec-6">06 / 答案与解析</a>
+    <a href="#sec-7" class="recap-link">07 / 重点复习速记</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <article>
+<section id="sec-0">
+<h2><span class="sec">SECTION 00</span>本日导航</h2>
+<p>欢迎来到 7 天 90 分冲刺的第一天。你不需要提前会复数、拉氏变换或电路分析——今天我们用“一对一家教”的方式，把这三个前置补丁和第 1 章、第 2 章建模题型①一次性讲透。全部内容严格限定在课程第 1～5 章范围内，每一步代数变形都会拆细展开。</p>
+<h3 id="kp-0-1">0.1 时间分配与回炉小测</h3>
+<div class="table-wrap"><table class="striped time-table">
+<thead><tr>
+<th>时段</th>
+<th class="num">用时</th>
+<th>学习任务</th>
+<th>达标动作</th>
+</tr></thead><tbody>
+<tr>
+<td>0–15 min</td>
+<td class="num">15 min</td>
+<td>数学与电路零基础诊断小测</td>
+<td>完成下面 5 道快问，标记不熟项</td>
+</tr>
+<tr>
+<td>15–105 min</td>
+<td class="num">90 min</td>
+<td>精讲考点 <code>1.1</code>～<code>1.4</code> 及 4 道母题</td>
+<td>每讲完一题，盖住答案重算关键步</td>
+</tr>
+<tr>
+<td>105–125 min</td>
+<td class="num">20 min</td>
+<td>简答模板 Q1、Q2 背诵与复述</td>
+<td>闭卷写出全部加粗采分关键词</td>
+</tr>
+<tr>
+<td>125–165 min</td>
+<td class="num">40 min</td>
+<td>闭卷限时练习（共 8 题）</td>
+<td>不翻前文，按计算器模式标记作答</td>
+</tr>
+<tr>
+<td>165–180 min</td>
+<td class="num">15 min</td>
+<td>核对第 6 节解析 + 速览第 7 节</td>
+<td>订正错因，勾选第 5 节复盘清单</td>
+</tr>
+</tbody></table></div>
+<p><strong>诊断小测（5 分钟自检，不计分）</strong>：</p>
+<ol class="list-tight"><li>对 \(f(t) = e^{-3t}\) 求导 \(\dfrac{\mathrm{d}f}{\mathrm{d}t}\) 和积分 \(\int_0^t e^{-3\tau}\,\mathrm{d}\tau\)（参考：\(-3e^{-3t}\) 与 \(\frac{1}{3}(1-e^{-3t})\)）。</li><li>解一元二次方程 \(s^2 + 3s + 2 = 0\)（参考：\(s_1 = -1,\; s_2 = -2\)）。</li><li>已知 \(\mathrm{j}^2 = -1\)，算 \((1+2\mathrm{j})(1-2\mathrm{j})\)（参考：\(1^2 + 2^2 = 5\)）。</li><li>两个电阻 \(R_1 = 2\,\Omega,\; R_2 = 6\,\Omega\) 串联接 \(8\,\mathrm{V}\) 电源，求 \(R_2\) 两端电压（参考：分压公式 \(8 \times \frac{6}{2+6} = 6\,\mathrm{V}\)）。</li><li>两个 \(4\,\Omega\) 电阻并联后的等效电阻是多少（参考：\(\frac{4\times 4}{4+4} = 2\,\Omega\)）。</li></ol>
+<h3 id="kp-0-2">0.2 今日必会题型</h3>
+<ul class="list-tight"><li><strong>数学地基</strong>：10 个常用拉氏变换对、微分/积分/终值定理、单实根与重实根部分分式展开、复数模与幅角四象限计算。</li><li><strong>第 1 章概念</strong>：人工与自动控制、开环/闭环/复合控制方式对比、闭环系统 7 大组成元件、按输入分类及“稳、准、快”基本要求。</li><li><strong>题型①（核心计算，12 分大题主力）</strong>：RLC 无源网络列写微分方程与求传递函数（KVL/KCL 时域法 + \(s\) 域复数阻抗法双路径）、有源运放网络（虚短/虚断）求传递函数。</li><li><strong>输入输出反求与响应</strong>：已知一组输入输出求传递函数 \(G(s)\) 与新输入下的响应（含脉冲响应拆出 \(\delta(t)\) 与非零初始条件求响应）。</li></ul>
+<h3 id="kp-0-3">0.3 验收标准</h3>
+<ul class="list-tight"><li>闭卷默写 10 个常用拉氏变换对，准确率 <strong>≥8/10</strong>。</li><li>闭卷说出“虚短”“虚断”两个等式，并默写电阻/电感/电容的 \(s\) 域复数阻抗。</li><li>独立用 KVL/KCL 与 \(s\) 域阻抗两种方法写出例 2-8 传递函数，且独立完成课后题 <code>2-9</code>、<code>2-12</code> 同型推导。</li><li>限时练习 8 题得分率 <strong>≥80%</strong>；简答 Q1、Q2 核心采分关键词命中率 <strong>≥80%</strong>。</li></ul>
+<h3 id="kp-0-4">0.4 术语与符号约定表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th>符号/术语</th>
+<th>含义</th>
+<th>本讲义写法说明</th>
+</tr></thead><tbody>
+<tr>
+<td>\(r(t),\; R(s)\)</td>
+<td>系统给定输入（参考输入）及拉氏变换</td>
+<td>小写时域，大写复频域</td>
+</tr>
+<tr>
+<td>\(c(t),\; C(s)\)</td>
+<td>系统输出量（被控量）及拉氏变换</td>
+<td>电路题中常用 \(u_i(t), u_o(t)\)</td>
+</tr>
+<tr>
+<td>\(e(t),\; b(t)\)</td>
+<td>偏差信号与主反馈信号</td>
+<td>负反馈时 \(e(t) = r(t) - b(t)\)</td>
+</tr>
+<tr>
+<td>\(s = \sigma + \mathrm{j}\omega\)</td>
+<td>拉氏变换复变量</td>
+<td>虚数单位统一用直立体 \(\mathrm{j}\)，避免与电流 \(i\) 混淆</td>
+</tr>
+<tr>
+<td>\(\mathscr{L}[\cdot],\; \mathscr{L}^{-1}[\cdot]\)</td>
+<td>拉氏正变换与拉氏反变换</td>
+<td>默认针对 \(t \ge 0\) 的因果信号</td>
+</tr>
+<tr>
+<td>\(1(t),\; \delta(t)\)</td>
+<td>单位阶跃函数与单位脉冲（冲激）函数</td>
+<td>\(1(t)\) 当 \(t \ge 0\) 时为 1，当 \(t &lt; 0\) 时为 0</td>
+</tr>
+<tr>
+<td>\(\dot{x},\; \ddot{x}\)</td>
+<td>一阶与二阶时间导数</td>
+<td>\(\dot{x} = \dfrac{\mathrm{d}x}{\mathrm{d}t}\)，\(\ddot{x} = \dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}\)</td>
+</tr>
+<tr>
+<td><code>DEG</code> / <code>RAD</code></td>
+<td>科学计算器角度/弧度模式</td>
+<td>算 \(\arctan\) 得度数时必须切到 <code>DEG</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-0-5">0.5 素材依据清单</h3>
+<ul class="list-tight"><li>教材：《自动控制原理》（胡寿松，第 7 版）第 1 章（含图 1-5 炉温/液位闭环思路）、第 2 章（例 2-1、例 2-8、课后题 <code>2-4</code>、<code>2-9</code>、<code>2-10</code>、<code>2-12</code>）。</li><li>课程 PPT：<code>md版本资料/上课的md/第一章.md</code>（人工/自动控制、开环/闭环/复合、稳准快与典型外作用）。</li><li>课堂重点图 OCR：<code>15d59f1ffc7c981dc479c731cd4a117c.md</code>（例 2-1 RLC 微分方程）、<code>e169f2134dd18c9ba3ff95625be3b634.md</code>（例 2-8 RLC 传递函数）。</li><li>答案核对：<code>md版本资料/答案md/答案1.md</code>（<code>2-4</code>、<code>2-9</code>、<code>2-10</code>、<code>2-12</code>，已对照《自动控制原理习题解析（第三版）》逐项复算）。</li></ul>
+<p>---</p>
+</section>
+<section id="sec-1">
+<h2><span class="sec">SECTION 01</span>核心考点与母题</h2>
+<h3 id="kp-1-1">1.1 拉氏变换、部分分式展开与复数基础</h3>
+<p><strong>一句话</strong>：拉氏变换就是把头疼的“微积分方程”，翻译成初中都会解的“加减乘除代数方程”。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>为什么需要拉氏变换？</strong> 描述电路或机械系统的方程里充满了导数 \(\frac{\mathrm{d}u}{\mathrm{d}t}\) 和积分 \(\int u\,\mathrm{d}t\)，直接解非常麻烦。拉氏变换把时间函数 \(f(t)\)（\(t \ge 0\)）映射到复变量 \(s\) 的函数 \(F(s)\)：</li></ol>
+<div class="formula">\[
+F(s) = \mathscr{L}[f(t)] = \int_{0^-}^{\infty} f(t) e^{-st}\,\mathrm{d}t
+\]</div>
+<p>考试从不要求你死算这个积分，而是让你像背乘法口诀一样直接查下面这 <strong>10 个常用变换对</strong>。每一条都能用高数分部积分验证，今天先记牢规律，后面 6 天天天都在用：</p>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">序号</th>
+<th>时域函数 \(f(t)\)（\(t \ge 0\)）</th>
+<th>象函数 \(F(s)\)</th>
+<th>零基础记忆钩子</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">1</td>
+<td>单位脉冲 \(\delta(t)\)</td>
+<td>\(1\)</td>
+<td>面积为 1 的瞬时冲击，变换最简单就是 1</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td>单位阶跃 \(1(t)\)</td>
+<td>\(\dfrac{1}{s}\)</td>
+<td>常数的拉氏变换除以一个 \(s\)</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td>单位斜坡 \(t\)</td>
+<td>\(\dfrac{1}{s^2}\)</td>
+<td>\(t\) 的 1 次方对应 \(s\) 的 \(1+1=2\) 次方</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td>幂函数 \(t^n\)（\(n=0,1,2,\dots\)）</td>
+<td>\(\dfrac{n!}{s^{n+1}}\)</td>
+<td>分子是阶乘 \(n!\)，分母次方比 \(n\) 多 1</td>
+</tr>
+<tr>
+<td class="num">5</td>
+<td>指数函数 \(e^{-at}\)</td>
+<td>\(\dfrac{1}{s+a}\)</td>
+<td>指数上负 \(a\)，分母变加 \(a\)（符号相反！）</td>
+</tr>
+<tr>
+<td class="num">6</td>
+<td>带指数斜坡 \(t e^{-at}\)</td>
+<td>\(\dfrac{1}{(s+a)^2}\)</td>
+<td>重根 \((s+a)^2\) 逆变换一定要乘上 \(t\)</td>
+</tr>
+<tr>
+<td class="num">7</td>
+<td>正弦 \(\sin(\omega t)\)</td>
+<td>\(\dfrac{\omega}{s^2 + \omega^2}\)</td>
+<td>\(\sin\) 对常数 \(\omega\)（想成 <strong>s</strong>in = <strong>s</strong>mall 常数）</td>
+</tr>
+<tr>
+<td class="num">8</td>
+<td>余弦 \(\cos(\omega t)\)</td>
+<td>\(\dfrac{s}{s^2 + \omega^2}\)</td>
+<td>\(\cos\) 对 \(s\)（想成 <strong>c</strong>os 与 \(s\) 押韵带 \(s\)）</td>
+</tr>
+<tr>
+<td class="num">9</td>
+<td>衰减正弦 \(e^{-at}\sin(\omega t)\)</td>
+<td>\(\dfrac{\omega}{(s+a)^2 + \omega^2}\)</td>
+<td>把第 7 条的 \(s\) 全部换成 \((s+a)\)</td>
+</tr>
+<tr>
+<td class="num">10</td>
+<td>衰减余弦 \(e^{-at}\cos(\omega t)\)</td>
+<td>\(\dfrac{s+a}{(s+a)^2 + \omega^2}\)</td>
+<td>把第 8 条的 \(s\) 全部换成 \((s+a)\)</td>
+</tr>
+</tbody></table></div>
+<ol class="list-tight"><li><strong>三大核心性质（把微分/积分变成代数，并检验最终值）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>线性性质</strong>：\(\mathscr{L}[af_1(t) + bf_2(t)] = aF_1(s) + bF_2(s)\)。常数直接提到外面，加减可以拆开。</li><li><strong>微分定理（必须盯紧初始条件！）</strong>：</li></ul>
+<div class="formula">\[
+\begin{aligned}
+\mathscr{L}\!\left[\frac{\mathrm{d}f(t)}{\mathrm{d}t}\right] &amp;= sF(s) - f(0^-) \\
+\mathscr{L}\!\left[\frac{\mathrm{d}^2f(t)}{\mathrm{d}t^2}\right] &amp;= s^2F(s) - s f(0^-) - \dot{f}(0^-)
+\end{aligned}
+\]</div>
+<p>如果题目写明“<strong>零初始条件</strong>”，即 \(f(0^-)=0,\; \dot{f}(0^-)=0\)，那么一阶求导就等同于“乘一个 \(s\)”，二阶求导等同于“乘一个 \(s^2\)”。一旦题目给了非零初始值，必须把后面减掉的两项补回去。</p>
+<ul class="list-tight"><li><strong>积分定理</strong>（零初始条件下）：\(\mathscr{L}\!\left[\int_0^t f(\tau)\,\mathrm{d}\tau\right] = \dfrac{F(s)}{s}\)。积分等同于“除以一个 \(s\)”。</li><li><strong>终值定理</strong>（算最终稳态值的神器）：</li></ul>
+<div class="formula">\[
+\lim_{t \to \infty} f(t) = \lim_{s \to 0} sF(s)
+\]</div>
+<aside class="callout pitfall">
+<p><span class="callout-label">易错</span>使用终值定理有<strong>硬前提</strong>：<mark>\(sF(s)\) 的全部极点必须严格位于 \(s\) 左半平面（实部 \(&lt; 0\)）</mark>。如果 \(sF(s)\) 还有虚轴上的极点（比如 \(\frac{s}{s^2+\omega^2}\) 对应一直振荡的 \(\cos\omega t\)）或右半平面极点（发散），套终值定理会得出假答案！考场自查时一定要先看一眼分母的根。</p>
+</aside>
+<p>顺带记住<strong>初值定理</strong>用于反验：\(\lim_{t\to 0^+} f(t) = \lim_{s\to\infty} sF(s)\)（要求 \(F(s)\) 为真分式，即分子次数严格小于分母次数）。</p>
+<ol class="list-tight"><li><strong>部分分式展开法（把陌生大分式拆成上面表格里的简单小分式）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>第 0 步：先看分子分母最高次</strong>。如果分子次数 ≥ 分母次数（假分式），先做多项式长除法拆成“多项式 + 真分式”。</li><li><strong>情况 A：分母全是互不相同的实根</strong>，如 \(F(s) = \dfrac{N(s)}{(s+p_1)(s+p_2)}\)，设</li></ul>
+<div class="formula">\[
+F(s) = \frac{A_1}{s+p_1} + \frac{A_2}{s+p_2}
+\]</div>
+<p>用<strong>遮挡法（留数法）</strong>秒求系数：求谁的分子，就在原式里<strong>用手挡住谁的分母</strong>，再把令它为零的 \(s\) 值代进去。例如：</p>
+<div class="formula">\[
+A_1 = \left.(s+p_1)F(s)\right|_{s=-p_1}, \qquad A_2 = \left.(s+p_2)F(s)\right|_{s=-p_2}
+\]</div>
+<ul class="list-tight"><li><strong>情况 B：分母有重实根</strong>，如出现 \((s+p)^2\)，<strong>必须从 1 次到 2 次逐层写全</strong>：</li></ul>
+<div class="formula">\[
+F(s) = \frac{B_2}{(s+p)^2} + \frac{B_1}{s+p} + \cdots
+\]</div>
+<p>最高次系数 \(B_2 = \left.(s+p)^2 F(s)\right|_{s=-p}\) 可以直接遮挡；低次系数 \(B_1\) 既可以用求导公式 \(\left.\frac{\mathrm{d}}{\mathrm{d}s}\bigl[(s+p)^2 F(s)\bigr]\right|_{s=-p}\)，也可以<strong>通分后比较分子系数</strong>或代入 \(s=0\) 解方程（零基础推荐通分比系数，更不易求导算错）。</p>
+<ol class="list-tight"><li><strong>复数四则与模、幅角（计算器保命区）</strong>： 电路与后面第 5 章频率特性都要用到复数 \(Z = a + b\mathrm{j}\)（\(a\) 叫实部，\(b\) 叫虚部，\(\mathrm{j}^2 = -1\)）。</li></ol>
+<ul class="list-tight"><li><strong>分母去虚数（有理化）</strong>：分子分母同乘分母的<strong>共轭复数</strong> \((c - d\mathrm{j})\)，因为 \((c+d\mathrm{j})(c-d\mathrm{j}) = c^2 + d^2\) 是纯实数！</li><li><strong>模（复数箭头长度）</strong>：\(|Z| = \sqrt{a^2 + b^2}\)。相除的模等于模相除：\(\left|\dfrac{Z_1}{Z_2}\right| = \dfrac{|Z_1|}{|Z_2|}\)。</li><li><strong>幅角（箭头相对正实轴的逆时针角度）</strong>：相除的幅角等于<strong>分子幅角减分母幅角</strong>：\(\angle\!\left(\dfrac{Z_1}{Z_2}\right) = \angle Z_1 - \angle Z_2\)。确定单个数 \(a+b\mathrm{j}\) 的幅角时，<strong>必须先画草图看象限</strong>：</li></ul>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">所在象限</th>
+<th class="num">实部 \(a\) 与虚部 \(b\) 符号</th>
+<th>幅角 \(\theta\)（【计算器 DEG 模式】）</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">第一象限</td>
+<td class="num">\(a &gt; 0,\; b &gt; 0\)</td>
+<td>\(\theta = \arctan(b/a) \in (0^\circ, 90^\circ)\)</td>
+</tr>
+<tr>
+<td class="num">第四象限</td>
+<td class="num">\(a &gt; 0,\; b &lt; 0\)</td>
+<td>\(\theta = \arctan(b/a) \in (-90^\circ, 0^\circ)\)</td>
+</tr>
+<tr>
+<td class="num">第二象限</td>
+<td class="num">\(a &lt; 0,\; b &gt; 0\)</td>
+<td>\(\theta = 180^\circ + \arctan(b/a) \in (90^\circ, 180^\circ)\)</td>
+</tr>
+<tr>
+<td class="num">第三象限</td>
+<td class="num">\(a &lt; 0,\; b &lt; 0\)</td>
+<td>\(\theta = -180^\circ + \arctan(b/a) \in (-180^\circ, -90^\circ)\)</td>
+</tr>
+</tbody></table></div>
+<aside class="callout kp">
+<p><span class="callout-label">考点</span>考试算复数角度时，<strong>永远先看实部正负</strong>：实部 \(a &lt; 0\) 时不能直接抄计算器 \(\arctan(b/a)\) 的结果（计算器只会吐出 \((-90^\circ, 90^\circ)\) 的数！），必须手动补 \(\pm 180^\circ\)。</p>
+</aside>
+<p><strong>考法与得分点</strong>：单独出题常在填空/选择中考查变换对与终值定理条件；大题中则作为 RLC 响应、根轨迹与频率特性的必经步骤。按步给分：拆分形式正确（1–2 分）、留数或有理化过程正确（2–3 分）、最终 \(f(t)\) 注明 \(t \ge 0\) 与模/幅角四位有效数字正确（1–2 分）。</p>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：自编（3 合 1 数学通关母题）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>完成以下三项计算：</p>
+<p>（1）将象函数 \(F(s) = \dfrac{3s+5}{(s+1)(s+3)}\) 作部分分式展开，并求其拉氏反变换 \(f(t)\)（\(t \ge 0\)）； （2）用终值定理求 \(\lim_{t \to \infty} f(t)\)（先检验使用条件），并补充检验当输入为单位阶跃导致输出为 \(C(s) = \dfrac{F(s)}{s}\) 时的终值； （3）求复数 \(Z = \dfrac{1}{1+2\mathrm{j}}\) 的代数式（实部与虚部）、模 \(|Z|\) 与幅角 \(\angle Z\)（要求写出计算器按键提示，保留 4 位有效数字）。</p>
+<p><strong>思路：</strong>第一眼逐问拆解——第（1）问分母两个不同负实根 \(-1,-3\)，分子 1 次小于分母 2 次（真分式），直接用遮挡法拆成两项再查指数变换表；第（2）问先列出 \(sF(s)\) 与 \(sC(s)\) 的极点位置，确认全部严格在左半平面后再令 \(s \to 0\)；第（3）问用两种方法互验：先分子分母同乘共轭复数 \(1-2\mathrm{j}\) 化代数式，再用模与幅角定义求解。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li><strong>部分分式展开与反变换</strong>：分母有两个互不相同的实根 \(s_1 = -1,\; s_2 = -3\)，设为
+<div class="formula">\[
+F(s) = \frac{3s+5}{(s+1)(s+3)} = \frac{A_1}{s+1} + \frac{A_2}{s+3}
+\]</div> 用遮挡法求 \(A_1\)：盖住 \((s+1)\)，令 \(s = -1\) 代入其余部分，
+<div class="formula">\[
+A_1 = \left.\frac{3s+5}{s+3}\right|_{s=-1} = \frac{3\times(-1)+5}{-1+3} = \frac{-3+5}{2} = \frac{2}{2} = 1
+\]</div> 用遮挡法求 \(A_2\)：盖住 \((s+3)\)，令 \(s = -3\) 代入其余部分，
+<div class="formula">\[
+A_2 = \left.\frac{3s+5}{s+1}\right|_{s=-3} = \frac{3\times(-3)+5}{-3+1} = \frac{-9+5}{-2} = \frac{-4}{-2} = 2
+\]</div> 因此 \(F(s) = \dfrac{1}{s+1} + \dfrac{2}{s+3}\)。对照常用变换表第 5 条 \(\mathscr{L}^{-1}\!\left[\frac{1}{s+a}\right] = e^{-at}\)，得
+<div class="formula">\[
+f(t) = e^{-t} + 2e^{-3t} \quad (t \ge 0)
+\]</div></li><li><strong>终值定理检验</strong>： 对于 \(F(s)\)，计算 \(sF(s) = \dfrac{s(3s+5)}{(s+1)(s+3)}\)，其分母极点为 \(s = -1\) 和 \(s = -3\)，实部均严格小于 0，满足终值定理条件：
+<div class="formula">\[
+\lim_{t \to \infty} f(t) = \lim_{s \to 0} sF(s) = \lim_{s \to 0} \frac{s(3s+5)}{(s+1)(s+3)} = \frac{0 \times 5}{1 \times 3} = 0
+\]</div> 与时域结果核对：当 \(t \to \infty\) 时 \(e^{-t} \to 0\)、\(2e^{-3t} \to 0\)，两者完全一致。 对于阶跃加权后的 \(C(s) = \dfrac{F(s)}{s} = \dfrac{3s+5}{s(s+1)(s+3)}\)，计算 \(sC(s) = \dfrac{3s+5}{(s+1)(s+3)}\)，\(s\) 与分母约去后极点仍仅为 \(-1,-3\)（均在左半平面），故满足终值定理条件：
+<div class="formula">\[
+\lim_{t \to \infty} c(t) = \lim_{s \to 0} sC(s) = \frac{3\times 0 + 5}{(0+1)(0+3)} = \frac{5}{3} \approx 1.667
+\]</div></li><li><strong>复数代数式、模与幅角</strong>： 分子分母同乘分母共轭复数 \(1 - 2\mathrm{j}\)：
+<div class="formula">\[
+Z = \frac{1}{1+2\mathrm{j}} = \frac{1 \times (1-2\mathrm{j})}{(1+2\mathrm{j})(1-2\mathrm{j})} = \frac{1-2\mathrm{j}}{1^2 + 2^2} = \frac{1-2\mathrm{j}}{5} = 0.2 - 0.4\mathrm{j}
+\]</div> 实部为 \(0.2\)，虚部为 \(-0.4\)。 求模（【计算器 DEG 模式】下计算开方不受模式影响，按 <code>√(5)</code> 得 <code>2.2361</code>）：
+<div class="formula">\[
+|Z| = \frac{|1|}{|1+2\mathrm{j}|} = \frac{1}{\sqrt{1^2 + 2^2}} = \frac{1}{\sqrt{5}} \approx \frac{1}{2.2361} \approx 0.4472
+\]</div> 求幅角（<code>Z = 0.2 - 0.4j</code> 实部为正、虚部为负，位于第四象限，【计算器 DEG 模式】按 <code>tan⁻¹(-2)</code> 得 <code>-63.4349°</code>）：
+<div class="formula">\[
+\angle Z = \angle 1 - \angle(1+2\mathrm{j}) = 0^\circ - \arctan\!\left(\frac{2}{1}\right) \approx -63.43^\circ
+\]</div></li></ol>
+<p class="score-point"><strong>得分点：</strong>部分分式设形与留数过程各 2 分；\(f(t)\) 写对并注明 \(t \ge 0\) 得 2 分；先判定极点位置再套终值定理得 2 分；复数有理化、模与第四象限负幅角各 1 分。</p>
+<p class="self-check"><strong>自查：</strong>把 \(\frac{1}{s+1} + \frac{2}{s+3}\) 通分验算：\(\frac{(s+3)+2(s+1)}{(s+1)(s+3)} = \frac{3s+5}{(s+1)(s+3)}\)，与原式分毫不差；再用初值定理检查：\(f(0^+) = e^0 + 2e^0 = 3\)，而 \(\lim_{s\to\infty} sF(s) = \lim_{s\to\infty} \frac{3s^2+5s}{s^2+4s+3} = 3\)，一致！复数模反验：\(\sqrt{0.2^2+(-0.4)^2} = \sqrt{0.04+0.16} = \sqrt{0.2} \approx 0.4472\)，一致。</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：若分母变成重根（如 \(\frac{4s}{(s+2)^2}\)）或出现 \(s\) 因子，记得按情况 B 展开或先拆出 \(\frac{A}{s}\)；若复数变成 \(\frac{1}{-1-2\mathrm{j}}\)（实部为负、虚部为负，第三象限），幅角就不再是 \(\arctan(2) = 63.43^\circ\)，而是 \(-180^\circ + 63.43^\circ = -116.6^\circ\)！</p>
+<h3 id="kp-1-2">1.2 自动控制一般概念、控制方式与系统组成框图</h3>
+<p><strong>一句话</strong>：闭环控制就像人开车盯路面——眼睛测位置、大脑算偏差、手打方向盘，直到车回到车道中心。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>什么是自动控制？</strong> 在<strong>没有人直接参与</strong>的情况下，利用控制装置，使被控对象的某个物理量（<strong>被控量</strong>）自动按照预定规律运行的过程。如果由人眼观测、人脑比较、人手调节（如人工看水池水位拧阀门），就是人工控制。</li><li><strong>三种基本控制方式（选择题常考！）</strong>：</li></ol>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th>控制方式</th>
+<th class="num">有无反馈回路</th>
+<th>工作原理</th>
+<th>核心优点</th>
+<th>核心缺点 / 适用场景</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>开环控制</strong></td>
+<td class="num">无</td>
+<td>输出量不返回输入端，单向控制</td>
+<td>结构简单、稳定性好、成本低</td>
+<td>抗扰动差、对元件精度要求高；适用于扰动小且规律固定的场合（如定时器、简单步进装置）</td>
+</tr>
+<tr>
+<td><strong>闭环控制</strong></td>
+<td class="num">有（<strong>负反馈</strong>）</td>
+<td>检测输出量，反馈回来与给定值<strong>相减</strong>得偏差，靠偏差纠偏</td>
+<td>抑制扰动能力强、对参数变化不敏感、精度高</td>
+<td>结构复杂，参数选不好会<strong>振荡甚至失稳</strong>（本课程主攻对象）</td>
+</tr>
+<tr>
+<td><strong>复合控制</strong></td>
+<td class="num">有 + 前馈</td>
+<td><strong>按偏差负反馈</strong>＋<strong>按扰动（或输入）前馈补偿</strong></td>
+<td>兼顾高精度与快速抗扰</td>
+<td>需能测量主要扰动，设计更复杂</td>
+</tr>
+</tbody></table></div>
+<aside class="callout memo">
+<p><span class="callout-label">必背</span>闭环控制必须是<strong><mark>负反馈</mark></strong>（偏差 \(e = r - b\)）。如果错接成正反馈（\(r + b\)），输出偏高时控制作用反而继续加码，偏差只会越滚越大，系统无法完成控制。</p>
+</aside>
+<ol class="list-tight"><li><strong>闭环控制系统标准组成与术语</strong>： 看图记忆最牢——把下面这张框图里的 <strong>7 类元件名称</strong> 和 <strong>两个关键信号公式</strong> 记下来：</li></ol>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" role="img" aria-labelledby="t1 d1">
+  <title id="t1">闭环控制系统标准组成框图</title>
+  <desc id="d1">展示参考输入经过比较元件产生偏差信号，依次经过控制器、执行元件和被控对象得到输出量，扰动进入被控对象，输出经测量反馈元件返回比较元件负端形成负反馈回路。</desc>
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+  </defs>
+  <rect x="6" y="6" width="708" height="253" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <!-- Forward path boxes -->
+  <rect x="18" y="88" width="68" height="44" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="52" y="106" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">给定元件</text>
+  <text x="52" y="123" text-anchor="middle" font-size="12" fill="#6D7161">期望值</text>
+
+  <!-- Summing junction -->
+  <circle cx="144" cy="110" r="16" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="144" y="115" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">Σ</text>
+  <text x="122" y="101" font-size="13" fill="#4E5739" font-weight="700">+</text>
+  <text x="151" y="138" font-size="15" fill="#A36552" font-weight="700">−</text>
+  <text x="144" y="82" text-anchor="middle" font-size="12" fill="#6D7161">比较元件</text>
+
+  <!-- Controller/Amplifier -->
+  <rect x="206" y="86" width="114" height="48" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="263" y="107" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">控制与放大元件</text>
+  <text x="263" y="125" text-anchor="middle" font-size="12" fill="#6D7161">控制器 / 放大器</text>
+
+  <!-- Actuator -->
+  <rect x="356" y="86" width="96" height="48" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="404" y="107" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">执行元件</text>
+  <text x="404" y="125" text-anchor="middle" font-size="12" fill="#6D7161">电机 / 调压器</text>
+
+  <!-- Plant -->
+  <rect x="488" y="84" width="112" height="52" rx="4" fill="#F0F2E8" stroke="#7B6843" stroke-width="2"/>
+  <text x="544" y="107" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">被控对象</text>
+  <text x="544" y="125" text-anchor="middle" font-size="12" fill="#7B6843">炉子 / 水池 / 负载</text>
+
+  <!-- Disturbance arrow -->
+  <line x1="544" y1="30" x2="544" y2="81" stroke="#A36552" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr1r)"/>
+  <text x="544" y="23" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">外部/内部扰动 n(t)</text>
+
+  <!-- Forward arrows -->
+  <line x1="86" y1="110" x2="126" y2="110" stroke="#4E5739" stroke-width="1.8" marker-end="url(#arr1)"/>
+  <text x="106" y="101" text-anchor="middle" font-size="12" fill="#2C3027">r(t)</text>
+
+  <line x1="160" y1="110" x2="203" y2="110" stroke="#4E5739" stroke-width="1.8" marker-end="url(#arr1)"/>
+  <text x="182" y="101" text-anchor="middle" font-size="12" fill="#2C3027">e(t)</text>
+
+  <line x1="320" y1="110" x2="353" y2="110" stroke="#4E5739" stroke-width="1.8" marker-end="url(#arr1)"/>
+  <line x1="452" y1="110" x2="485" y2="110" stroke="#4E5739" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+  <!-- Output line -->
+  <line x1="600" y1="110" x2="682" y2="110" stroke="#4E5739" stroke-width="1.8" marker-end="url(#arr1)"/>
+  <circle cx="638" cy="110" r="3.5" fill="#4E5739"/>
+  <text x="668" y="99" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">输出 c(t)</text>
+  <text x="668" y="128" text-anchor="middle" font-size="12" fill="#6D7161">被控量</text>
+
+  <!-- Feedback path -->
+  <line x1="638" y1="110" x2="638" y2="202" stroke="#4E5739" stroke-width="1.8"/>
+  <line x1="638" y1="202" x2="444" y2="202" stroke="#4E5739" stroke-width="1.8" marker-end="url(#arr1)"/>
+  <rect x="308" y="180" width="134" height="44" rx="4" fill="#FCFBF7" stroke="#A36552" stroke-width="1.6"/>
+  <text x="375" y="199" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">测量反馈元件</text>
+  <text x="375" y="216" text-anchor="middle" font-size="12" fill="#A36552">传感器 / 热电偶 / 浮子</text>
+
+  <line x1="308" y1="202" x2="144" y2="202" stroke="#4E5739" stroke-width="1.8"/>
+  <line x1="144" y1="202" x2="144" y2="128" stroke="#4E5739" stroke-width="1.8" marker-end="url(#arr1)"/>
+  <text x="225" y="193" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">主反馈信号 b(t)</text>
+  <text x="375" y="247" text-anchor="middle" font-size="12" fill="#6D7161">负反馈核心公式：e(t) = r(t) − b(t)　（当反馈系数 H = 1 时，偏差等于误差）</text>
+</svg>
+<figcaption><strong>图 1｜闭环控制系统组成框图</strong> 前向通道由给定经比较、控制放大、执行到被控对象；主反馈通道把被控量变成同物理量信号返回比较点负端。</figcaption>
+</figure>
+<p>注意区分两个容易混的名词：</p>
+<ul class="list-tight"><li><strong>偏差信号</strong>：参考输入与主反馈信号之差（\(e(t) = r(t) - b(t)\)）。</li><li><strong>误差信号</strong>：输出量的期望值与实际值之差。只有在<strong>单位反馈</strong>（\(b(t) = c(t)\)）时，偏差才等于误差！</li></ul>
+<ol class="list-tight"><li><strong>按参考输入信号特征分类（高频选择题）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>恒值调节系统</strong>：给定输入是<strong>常数</strong>（如恒温炉、水位控制、转速稳定系统）。</li><li><strong>程序控制系统</strong>：给定输入是<strong>已知的时间函数</strong>（如数控机床按预定轨迹加工）。</li><li><strong>随动系统（伺服系统）</strong>：给定输入是<strong>未知的时间函数</strong>，要求输出快速准确地跟随变化（如雷达/火炮自动瞄准）。</li></ul>
+<ol class="list-tight"><li><strong>对自动控制系统的三大基本要求——“稳、准、快”</strong>：</li></ol>
+<ul class="list-tight"><li><strong>稳（稳定性 + 平稳性）</strong>：稳定性是系统正常工作的<strong><mark>首要前提（先决条件）</mark></strong>，指受扰后能否重新恢复平衡；平稳性指过渡过程振荡幅度小、摆动次数少。</li><li><strong>快（快速性）</strong>：过渡过程持续时间越短，响应越快。</li><li><strong>准（准确性）</strong>：过渡过程结束后稳态误差越小，最终值越贴近期望值。</li><li><strong>矛盾关系</strong>：三者往往相互制约——比如放大倍数调太大，虽然稳态更准、反应更快，但容易剧烈振荡甚至失稳。</li></ul>
+<p><strong>考法与得分点</strong>：常考选择/填空（识别系统属于开环/闭环/复合、恒值/程序/随动、稳准快对应含义）及简答题 <strong>Q2</strong>。得分关键在于：术语准确（如“热电偶属于测量反馈元件”）、因果链箭头清晰写出“下降 → 测量减小 → 偏差增大 → 输出回升”。</p>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：改编自教材图 1-5 与课堂第 1 章炉温控制系统实例</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>某电炉炉温自动控制系统工作原理如下：期望炉温由给定电压 \(u_r\) 设定；炉内热电偶测量实际炉温 \(T_c\) 并输出反馈电压 \(u_f\)；比较环节产生偏差电压 \(u_e = u_r - u_f\)；经电压与功率放大器放大为 \(u_a\) 后驱动电机减速器转动调压器滑片，从而改变电炉加热电压，实现炉温恒定。炉门突然打开导致冷风吹入（扰动）时炉温下降。请回答：</p>
+<p>（1）分别指出被控对象、被控量、给定输入、测量反馈元件、执行元件与扰动； （2）按因果箭头写出炉温 \(T_c\) 突然下降后的自动纠偏过程； （3）该系统按有无反馈分属于什么系统？按输入信号特征分属于什么系统？ （4）为什么该系统必须接成负反馈，而不能接成正反馈？</p>
+<p><strong>思路：</strong>按“先找控制目标（对象和被控量），再顺着信号箭头找测量/比较/执行”的顺序读题；写纠偏过程时盯紧 \(u_e = u_r - u_f\) 中 \(u_f\) 减小时 \(u_e\) 怎么变；分类题对照表格两条维度作答。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li><strong>核心组成识别</strong>：</li></ol>
+<ul class="list-tight"><li>被控对象：<strong>电炉</strong>；</li><li>被控量（输出量）：<strong>实际炉温 \(T_c\)</strong>；</li><li>给定输入：<strong>期望炉温 \(T_r\)（对应的给定电压 \(u_r\)）</strong>；</li><li>测量反馈元件：<strong>热电偶</strong>（把温度信号转换为反馈电压 \(u_f\)）；</li><li>执行元件：<strong>电机减速器与调压器</strong>（根据控制信号改变电炉供电电压）；</li><li>扰动：<strong>炉门打开吹入冷风</strong>（以及电网电压波动等外部干扰）。</li></ul>
+<ol class="steps"><li><strong>负反馈纠偏因果链</strong>：当扰动使实际炉温突然下降时，
+<div class="formula">\[
+T_c \downarrow \;\longrightarrow\; u_f \downarrow \;\longrightarrow\; u_e = u_r - u_f \uparrow \;\longrightarrow\; u_a \uparrow \;\longrightarrow\; \text{电机带动调压器升压} \;\longrightarrow\; T_c \uparrow \;\longrightarrow\; u_f \uparrow
+\]</div> 直到 \(T_c\) 重新回到期望值 \(T_r\) 附近，偏差电压 \(u_e = 0\)，电机停转，系统恢复平衡。</li><li><strong>系统分类</strong>：</li></ol>
+<ul class="list-tight"><li>按有无反馈分：系统将输出 \(T_c\) 经热电偶测出并送回输入端与 \(u_r\) 相减，存在主反馈回路，故属于<strong>闭环控制系统（反馈控制系统）</strong>；</li><li>按输入信号特征分：期望炉温为恒定常数，故属于<strong>恒值调节系统</strong>。</li></ul>
+<ol class="steps"><li><strong>不能接正反馈的原因</strong>：若接成正反馈，偏差变为 \(u_e = u_r + u_f\)。炉温一旦高于设定值，\(u_f\) 增大反而导致 \(u_e\) 增大、调压器继续升压、炉温更高，偏差持续放大，系统失去调节能力甚至烧毁设备。</li></ol>
+<p class="score-point"><strong>得分点：</strong>第（1）问 6 个角色各 0.5 分（共 3 分）；第（2）问箭头方向与偏差变化正确（3 分）；第（3）问两类归属各 1 分（共 2 分）；第（4）问说清“正反馈放大偏差、无法纠偏”（2 分）。</p>
+<p class="self-check"><strong>自查：</strong>检查反馈闭环是否“首尾相连”——从被控量 \(T_c\) 出发，能沿着热电偶回到比较点，再经放大、调压器回到 \(T_c\)；确认纠偏方向与扰动方向<strong>相反</strong>（扰动降温，控制升温）。</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：换成“水池液位控制（浮子 = 测量、电位计+连杆 = 比较、电机阀门 = 执行）”或“直流电机转速闭环（测速发电机 = 测量）”，只需把角色名按功能对号入座，纠偏链和分类结论完全一样。</p>
+<h3 id="kp-1-3">1.3 RLC 无源网络：KVL/KCL 微分方程与 s 域复数阻抗法</h3>
+<p><strong>一句话</strong>：零初始条件下，电感就是“电阻 \(Ls\)”，电容就是“电阻 \(\dfrac{1}{Cs}\)”，中学串联分压直接通吃。</p>
+<p><strong>定义与公式</strong>：</p>
+<p>仅由电阻 \(R\)、电感 \(L\)、电容 \(C\)（不含放大器等有源器件）组成的电路叫<strong>无源网络</strong>。求它的微分方程与传递函数有两条黄金路径：</p>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">元件</th>
+<th>物理意义（零基础画面）</th>
+<th>时域伏安关系</th>
+<th>\(s\) 域复数阻抗 \(Z(s) = U(s)/I(s)\)（零初始条件）</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">电阻 \(R\)</td>
+<td>消耗电能，电流与电压同步</td>
+<td>\(u_R(t) = R\,i(t)\)</td>
+<td>\(Z_R(s) = R\)</td>
+</tr>
+<tr>
+<td class="num">电感 \(L\)</td>
+<td>阻碍电流<strong>突变</strong>（“怕变”）</td>
+<td>\(u_L(t) = L\dfrac{\mathrm{d}i(t)}{\mathrm{d}t}\)</td>
+<td>\(Z_L(s) = Ls\)</td>
+</tr>
+<tr>
+<td class="num">电容 \(C\)</td>
+<td>阻碍电压<strong>突变</strong>（“蓄水池”）</td>
+<td>\(u_C(t) = \dfrac{1}{C}\displaystyle\int_0^t i(\tau)\,\mathrm{d}\tau\) 或 \(i_C(t) = C\dfrac{\mathrm{d}u_C(t)}{\mathrm{d}t}\)</td>
+<td>\(Z_C(s) = \dfrac{1}{Cs}\)</td>
+</tr>
+</tbody></table></div>
+<ol class="list-tight"><li><strong>电路两条基本定律（只要会这俩就能列任何网孔方程）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>KVL（基尔霍夫电压定律）</strong>：沿任意闭合回路走一圈，电源电压升高等于各元件电压降之和（串联回路最常用）。</li><li><strong>KCL（基尔霍夫电流定律）</strong>：流入任意节点的总电流等于流出该节点的总电流（并联支路最常用）。</li></ul>
+<ol class="list-tight"><li><strong>什么是传递函数 \(G(s)\)？</strong> <strong>零初始条件下</strong>，系统<strong>输出量的拉氏变换</strong>与<strong>输入量的拉氏变换</strong>之比：</li></ol>
+<div class="formula">\[
+G(s) = \frac{U_o(s)}{U_i(s)} = \frac{b_m s^m + b_{m-1} s^{m-1} + \cdots + b_0}{a_n s^n + a_{n-1} s^{n-1} + \cdots + a_0}
+\]</div>
+<p>看清例 2-1 与例 2-8 的经典 RLC 串联电路在时域与 \(s\) 域的一一对应：</p>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" role="img" aria-labelledby="t2 d2">
+  <title id="t2">RLC 串联无源网络与 s 域等效阻抗对比图</title>
+  <desc id="d2">左侧为时域 RLC 串联电路，含电阻 R、电感 L、电容 C 与输入输出电压；右侧为对应的 s 域等效复数阻抗电路，标出阻抗 R、Ls 和 1/(Cs)，中间以零初始条件拉氏变换箭头连接。</desc>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B6843"/>
+    </marker>
+    <marker id="arr2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+  </defs>
+  <rect x="6" y="6" width="708" height="238" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <!-- Left Card: Time domain -->
+  <rect x="18" y="18" width="308" height="214" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+  <text x="172" y="40" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">时域电路（KVL 列微分方程）</text>
+  <!-- Left terminals -->
+  <circle cx="52" cy="84" r="3.5" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.6"/>
+  <circle cx="52" cy="186" r="3.5" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.6"/>
+  <text x="36" y="92" font-size="12" fill="#A36552" font-weight="700">+</text>
+  <text x="36" y="186" font-size="14" fill="#4E5739" font-weight="700">−</text>
+  <text x="38" y="140" text-anchor="middle" font-size="13" fill="#2C3027">u<tspan dy="4" font-size="12">i</tspan><tspan dy="-4">(t)</tspan></text>
+  <!-- Top wire to R -->
+  <line x1="56" y1="84" x2="88" y2="84" stroke="#2C3027" stroke-width="1.8"/>
+  <rect x="88" y="72" width="56" height="24" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="116" y="64" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">R</text>
+  <!-- Wire R to L -->
+  <line x1="144" y1="84" x2="170" y2="84" stroke="#2C3027" stroke-width="1.8"/>
+  <!-- Inductor L arcs -->
+  <path d="M 170 84 C 170 67, 184 67, 184 84 C 184 67, 198 67, 198 84 C 198 67, 212 67, 212 84 C 212 67, 226 67, 226 84" fill="none" stroke="#4E5739" stroke-width="2"/>
+  <text x="198" y="64" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">L</text>
+  <!-- Current arrow -->
+  <line x1="146" y1="104" x2="188" y2="104" stroke="#A36552" stroke-width="1.4" marker-end="url(#arr2g)"/>
+  <text x="167" y="121" text-anchor="middle" font-size="12" fill="#A36552">i(t)</text>
+  <!-- Wire L to C node and output -->
+  <line x1="226" y1="84" x2="292" y2="84" stroke="#2C3027" stroke-width="1.8"/>
+  <circle cx="256" cy="84" r="3" fill="#2C3027"/>
+  <!-- Capacitor C -->
+  <line x1="256" y1="84" x2="256" y2="128" stroke="#2C3027" stroke-width="1.8"/>
+  <line x1="238" y1="128" x2="274" y2="128" stroke="#4E5739" stroke-width="2.4"/>
+  <line x1="238" y1="140" x2="274" y2="140" stroke="#4E5739" stroke-width="2.4"/>
+  <line x1="256" y1="140" x2="256" y2="186" stroke="#2C3027" stroke-width="1.8"/>
+  <circle cx="256" cy="186" r="3" fill="#2C3027"/>
+  <text x="230" y="139" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">C</text>
+  <!-- Bottom wire -->
+  <line x1="56" y1="186" x2="292" y2="186" stroke="#2C3027" stroke-width="1.8"/>
+  <!-- Output terminals -->
+  <circle cx="295" cy="84" r="3.5" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.6"/>
+  <circle cx="295" cy="186" r="3.5" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.6"/>
+  <text x="307" y="92" font-size="12" fill="#A36552" font-weight="700">+</text>
+  <text x="307" y="186" font-size="14" fill="#4E5739" font-weight="700">−</text>
+  <text x="295" y="140" text-anchor="middle" font-size="13" fill="#2C3027">u<tspan dy="4" font-size="12">o</tspan><tspan dy="-4">(t)</tspan></text>
+  <text x="172" y="216" text-anchor="middle" font-size="12" fill="#6D7161">LC uₒ″ + RC uₒ′ + uₒ = uᵢ</text>
+
+  <!-- Middle arrow -->
+  <line x1="334" y1="125" x2="386" y2="125" stroke="#7B6843" stroke-width="2.4" marker-end="url(#arr2)"/>
+  <text x="360" y="106" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">零初始条件</text>
+  <text x="360" y="146" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">拉氏变换</text>
+
+  <!-- Right Card: s-domain -->
+  <rect x="394" y="18" width="308" height="214" rx="5" fill="#F0F2E8" stroke="#7B6843" stroke-width="1.3"/>
+  <text x="548" y="40" text-anchor="middle" font-size="13" fill="#7B6843" font-weight="700">s 域等效阻抗图（直接分压）</text>
+  <!-- Right terminals -->
+  <circle cx="428" cy="84" r="3.5" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.6"/>
+  <circle cx="428" cy="186" r="3.5" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.6"/>
+  <text x="412" y="92" font-size="12" fill="#A36552" font-weight="700">+</text>
+  <text x="412" y="186" font-size="14" fill="#4E5739" font-weight="700">−</text>
+  <text x="416" y="140" text-anchor="middle" font-size="12" fill="#2C3027">U<tspan dy="4" font-size="12">i</tspan><tspan dy="-4">(s)</tspan></text>
+  <!-- Top wire to Z_R -->
+  <line x1="432" y1="84" x2="462" y2="84" stroke="#2C3027" stroke-width="1.8"/>
+  <rect x="462" y="70" width="52" height="28" rx="3" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.8"/>
+  <text x="488" y="89" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">R</text>
+  <!-- Wire to Z_L -->
+  <line x1="514" y1="84" x2="544" y2="84" stroke="#2C3027" stroke-width="1.8"/>
+  <rect x="544" y="70" width="54" height="28" rx="3" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.8"/>
+  <text x="571" y="89" text-anchor="middle" font-size="13" fill="#7B6843" font-weight="700">Ls</text>
+  <!-- Current I(s) -->
+  <line x1="518" y1="112" x2="562" y2="112" stroke="#A36552" stroke-width="1.4" marker-end="url(#arr2g)"/>
+  <text x="540" y="128" text-anchor="middle" font-size="12" fill="#A36552">I(s)</text>
+  <!-- Wire to Z_C node and output -->
+  <line x1="598" y1="84" x2="668" y2="84" stroke="#2C3027" stroke-width="1.8"/>
+  <circle cx="632" cy="84" r="3" fill="#2C3027"/>
+  <!-- Z_C box -->
+  <line x1="632" y1="84" x2="632" y2="108" stroke="#2C3027" stroke-width="1.8"/>
+  <rect x="602" y="108" width="60" height="44" rx="3" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.8"/>
+  <text x="632" y="128" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">1</text>
+  <line x1="616" y1="132" x2="648" y2="132" stroke="#7B6843" stroke-width="1.4"/>
+  <text x="632" y="146" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">Cs</text>
+  <line x1="632" y1="152" x2="632" y2="186" stroke="#2C3027" stroke-width="1.8"/>
+  <circle cx="632" cy="186" r="3" fill="#2C3027"/>
+  <!-- Bottom wire -->
+  <line x1="432" y1="186" x2="668" y2="186" stroke="#2C3027" stroke-width="1.8"/>
+  <!-- Output terminals -->
+  <circle cx="671" cy="84" r="3.5" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.6"/>
+  <circle cx="671" cy="186" r="3.5" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.6"/>
+  <text x="683" y="92" font-size="12" fill="#A36552" font-weight="700">+</text>
+  <text x="683" y="186" font-size="14" fill="#4E5739" font-weight="700">−</text>
+  <text x="679" y="140" text-anchor="middle" font-size="12" fill="#2C3027">U<tspan dy="4" font-size="12">o</tspan><tspan dy="-4">(s)</tspan></text>
+  <text x="548" y="216" text-anchor="middle" font-size="12" fill="#6D7161">Uₒ/Uᵢ = (1/Cs) ÷ (R + Ls + 1/Cs)</text>
+</svg>
+<figcaption><strong>图 2｜RLC 串联无源网络与 s 域等效阻抗对比图</strong> 零初始条件下把 L 换成 Ls、C 换成 1/(Cs)，再用分压比秒验 KVL 结果。</figcaption>
+</figure>
+<p><strong>考法与得分点</strong>：大题第 1 题（12 分）主力考法有两种问法：① “列写微分方程”——必须从 KVL/KCL 写起、消去中间电流 \(i\)，输出 \(u_o\) 放左边、输入 \(u_i\) 放右边并按导数阶数降序排列；② “求传递函数 \(U_o(s)/U_i(s)\)”——零初始条件拉氏变换，或者直接用 \(s\) 域阻抗分压，化简为标准有理分式（分母常数项或最高次首系数归一清晰）。<strong>双路径互验习惯</strong>能把这一题 12 分稳稳锁死！</p>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：课堂重点图 例 2-1 / 例 2-8，并补充教材课后题 2-4(a)（已对照习题解析第三版）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong></p>
+<p>（A）如图 2 所示的 RLC 串联无源网络，输入电压为 \(u_i(t)\)，电容两端输出电压为 \(u_o(t)\)。分别用<strong>时域 KVL/KCL 法</strong>列写微分方程并求传递函数 \(G(s) = U_o(s)/U_i(s)\)，再用 <strong>\(s\) 域复数阻抗法</strong>验算； （B）（教材课后题 <code>2-4(a)</code>）某无源网络结构为：左端输入 \(u_i(t)\) 经“电阻 \(R_1\) 与电容 \(C\) <strong>并联</strong>”组成的支路后，再与接地的电阻 \(R_2\) <strong>串联</strong>，输出电压 \(u_o(t)\) 取自电阻 \(R_2\) 两端。列写该网络的微分方程并写出其传递函数。</p>
+<p><strong>思路：</strong>（A）中串联回路只有一个电流 \(i(t)\)，抓住电容关系 \(i = C\dot{u}_o\) 把所有 \(i\) 替换掉，方程瞬间只剩 \(u_o\) 和 \(u_i\)！（B）中有并联支路，先给三条支路标出电流 \(i_1\)（过 \(R_1\)）、\(i_2\)（过 \(C\)）、\(i = i_1 + i_2\)（过 \(R_2\)），先写出 3 条电压/电流关系，再消去 \(i_1, i_2, i\)；最后用 \(s\) 域阻抗 \(Z_1 = R_1 \parallel \frac{1}{Cs}\) 分压秒验！</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<p><strong>第（A）部分（例 2-1 / 例 2-8）</strong>：</p>
+<ol class="steps"><li><strong>时域 KVL 列方程</strong>：设回路电流为 \(i(t)\)（顺时针）。根据 KVL，输入电压等于电阻、电感、电容电压降之和：
+<div class="formula">\[
+R\,i(t) + L\frac{\mathrm{d}i(t)}{\mathrm{d}t} + \frac{1}{C}\int_0^t i(\tau)\,\mathrm{d}\tau = u_i(t)
+\]</div> 输出电压取在电容两端，即 \(u_o(t) = \dfrac{1}{C}\displaystyle\int_0^t i(\tau)\,\mathrm{d}\tau\)。两边对 \(t\) 求导得电容电流：
+<div class="formula">\[
+i(t) = C\frac{\mathrm{d}u_o(t)}{\mathrm{d}t}, \qquad \frac{\mathrm{d}i(t)}{\mathrm{d}t} = C\frac{\mathrm{d}^2 u_o(t)}{\mathrm{d}t^2}
+\]</div></li><li><strong>消去中间变量 \(i(t)\) 并整理</strong>：把上述两式及电容电压 \(u_o(t)\) 代入 KVL 方程，输出放左边降序排列：
+<div class="formula">\[
+LC\frac{\mathrm{d}^2 u_o(t)}{\mathrm{d}t^2} + RC\frac{\mathrm{d}u_o(t)}{\mathrm{d}t} + u_o(t) = u_i(t)
+\]</div></li><li><strong>零初始条件求拉氏变换与传递函数</strong>：设 \(u_o(0^-) = 0,\; \dot{u}_o(0^-) = 0,\; u_i(0^-) = 0\)，逐项变换（一阶导数乘 \(s\)，二阶导数乘 \(s^2\)）：
+<div class="formula">\[
+LC s^2 U_o(s) + RC s U_o(s) + U_o(s) = U_i(s) \implies (LC s^2 + RC s + 1)U_o(s) = U_i(s)
+\]</div> 两边同除 \(U_i(s)\) 与括号项，得传递函数：
+<div class="formula">\[
+G(s) = \frac{U_o(s)}{U_i(s)} = \frac{1}{LC s^2 + RC s + 1}
+\]</div></li><li><strong>\(s\) 域复数阻抗法验算</strong>：串联总阻抗 \(Z_{\text{总}} = R + Ls + \dfrac{1}{Cs}\)，输出取在 \(Z_C = \dfrac{1}{Cs}\) 上，按串联分压公式分子分母同乘 \(Cs\)：
+<div class="formula">\[
+G(s) = \frac{U_o(s)}{U_i(s)} = \frac{\dfrac{1}{Cs}}{R + Ls + \dfrac{1}{Cs}} = \frac{\dfrac{1}{Cs} \cdot Cs}{\left(R + Ls + \dfrac{1}{Cs}\right) \cdot Cs} = \frac{1}{LC s^2 + RC s + 1}
+\]</div> 与时域法结果完全一致。</li></ol>
+<p><strong>第（B）部分（课后题 <code>2-4(a)</code>）</strong>：</p>
+<ol class="steps"><li><strong>列写三条基本关系</strong>：设流过 \(R_1\) 的电流为 \(i_1\)（左向右），流过 \(C\) 的电流为 \(i_2\)（左向右），流过 \(R_2\) 的电流为 \(i = i_1 + i_2\)（上向下）。</li></ol>
+<ul class="list-tight"><li>\(R_1\) 与 \(C\) 并联，两端电压相等：\(R_1 i_1 = \dfrac{1}{C}\displaystyle\int i_2\,\mathrm{d}t\)（等价于 \(i_2 = C\dfrac{\mathrm{d}(R_1 i_1)}{\mathrm{d}t} = R_1 C\dfrac{\mathrm{d}i_1}{\mathrm{d}t}\)）；</li><li>输出电压：\(u_o = R_2 i = R_2(i_1 + i_2)\)；</li><li>总电压：\(u_i = R_1 i_1 + u_o\)。</li></ul>
+<ol class="steps"><li><strong>用 \(u_i\) 与 \(u_o\) 表示 \(i_1\) 和 \(i_2\)</strong>：由第三式得 \(i_1 = \dfrac{u_i - u_o}{R_1}\)；代入第一式求导得
+<div class="formula">\[
+i_2 = R_1 C \frac{\mathrm{d}i_1}{\mathrm{d}t} = R_1 C \cdot \frac{1}{R_1}\frac{\mathrm{d}(u_i - u_o)}{\mathrm{d}t} = C\frac{\mathrm{d}(u_i - u_o)}{\mathrm{d}t}
+\]</div></li><li><strong>代入输出方程并整理</strong>：
+<div class="formula">\[
+u_o = R_2\left[\frac{u_i - u_o}{R_1} + C\frac{\mathrm{d}(u_i - u_o)}{\mathrm{d}t}\right]
+\]</div> 两边同乘 \(R_1\) 去分母：
+<div class="formula">\[
+R_1 u_o = R_2(u_i - u_o) + R_1 R_2 C\frac{\mathrm{d}u_i}{\mathrm{d}t} - R_1 R_2 C\frac{\mathrm{d}u_o}{\mathrm{d}t}
+\]</div> 把所有含 \(u_o\) 的项移到左边、含 \(u_i\) 的项留在右边并降序排列：
+<div class="formula">\[
+R_1 R_2 C\frac{\mathrm{d}u_o}{\mathrm{d}t} + (R_1 + R_2)u_o = R_1 R_2 C\frac{\mathrm{d}u_i}{\mathrm{d}t} + R_2 u_i
+\]</div></li><li><strong>\(s\) 域阻抗法写出并反验传递函数</strong>：并联支路阻抗为
+<div class="formula">\[
+Z_1(s) = R_1 \parallel \frac{1}{Cs} = \frac{R_1 \cdot \frac{1}{Cs}}{R_1 + \frac{1}{Cs}} = \frac{R_1}{R_1 C s + 1}
+\]</div> 按分压公式得：
+<div class="formula">\[
+\frac{U_o(s)}{U_i(s)} = \frac{R_2}{\dfrac{R_1}{R_1 C s + 1} + R_2} = \frac{R_2(R_1 C s + 1)}{R_1 + R_2(R_1 C s + 1)} = \frac{R_1 R_2 C s + R_2}{R_1 R_2 C s + R_1 + R_2}
+\]</div> 交叉相乘即回到第 3 步微分方程，100% 吻合！</li></ol>
+<p class="score-point"><strong>得分点：</strong>（A）列对 KVL 方程 2 分、消去电流得微分方程 2 分、零初始条件表述与传函 2 分；（B）列对三条支路方程 2 分、消元去分母整理成标准降序微分方程 3 分、传递函数一致 1 分。</p>
+<p class="self-check"><strong>自查：</strong>做<strong>直流极限（\(s = 0\)）</strong>物理检验！（A）直流时电容断开、电感短路，所以 \(u_o = u_i \Rightarrow G(0) = 1\)，代入公式得 \(\frac{1}{0+0+1}=1\)，正确！（B）直流时电容断开，只剩 \(R_1\) 与 \(R_2\) 串联分压，所以 \(G(0) = \frac{R_2}{R_1+R_2}\)，代入公式得 \(\frac{R_2}{R_1+R_2}\)，正确！</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果例 2-8 改成输出取在<strong>电阻 \(R\) 两端</strong>（见第 4 节练习 5），分子就不再是 \(\frac{1}{Cs}\)，而是 \(R\)，化简后会多出一个 \(s\)；如果是桥 T 双支路网络（<code>2-4(b)</code> 同型，见练习 6），可以先在 \(s\) 域列出两个节点 KCL 方程反推出微分方程，再对照时域法书写！</p>
+<h3 id="kp-1-4">1.4 运放“虚短/虚断”与“已知输入输出求传函及新响应”</h3>
+<p><strong>一句话</strong>：理想运放抓住“两脚同压、脚不进流”，反相电路传递函数永远是“负的反馈阻抗除以输入阻抗”。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>有源网络与理想运算放大器（运放）的两条铁律</strong>： 电路中只要含运放就叫<strong>有源网络</strong>。分析理想运放只需要背死 4 个字——<strong>虚短、虚断</strong>：</li></ol>
+<ul class="list-tight"><li><strong>虚短</strong>：同相端电压 \(u_+\) 等于反相端电压 \(u_-\)，即 <mark>\(u_+ = u_-\)</mark>（在反相放大接法中，因为 \(u_+\) 直接接地，所以 \(u_- = 0\)，叫“虚地”）。</li><li><strong>虚断</strong>：没有电流流入运放的两个输入端，即 <mark>\(i_+ = i_- = 0\)</mark>（意味着从输入支路流过来的电流 \(I_1(s)\)，一点也不会漏进运放，<strong>全部拐弯流进反馈支路 \(I_f(s)\)</strong>）。</li></ul>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="t3 d3">
+  <title id="t3">理想运放虚短与虚断标注电路图</title>
+  <desc id="d3">反相放大器通用阻抗网络，输入阻抗 Z1(s) 与反馈阻抗 Zf(s) 连接于运放反相端，同相端接地，标注虚短 u− = u+ = 0 与虚断 i− = i+ = 0。</desc>
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+  </defs>
+  <rect x="6" y="6" width="708" height="248" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <!-- Input terminal -->
+  <circle cx="64" cy="118" r="4" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.8"/>
+  <text x="64" y="102" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">U<tspan dy="4" font-size="12">i</tspan><tspan dy="-4">(s)</tspan></text>
+  <line x1="68" y1="118" x2="122" y2="118" stroke="#2C3027" stroke-width="2"/>
+  <!-- Z1 box -->
+  <rect x="122" y="99" width="96" height="38" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="170" y="123" text-anchor="middle" font-size="14" fill="#2C3027" font-weight="700">Z<tspan dy="4" font-size="12">1</tspan><tspan dy="-4">(s)</tspan></text>
+  <line x1="218" y1="118" x2="364" y2="118" stroke="#2C3027" stroke-width="2"/>
+  <!-- Current I1 -->
+  <line x1="234" y1="104" x2="278" y2="104" stroke="#A36552" stroke-width="1.7" marker-end="url(#arr3)"/>
+  <text x="256" y="95" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">I₁(s)</text>
+  <!-- Virtual ground node A -->
+  <circle cx="300" cy="118" r="4.5" fill="#A36552"/>
+  <text x="322" y="139" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">u₋ = 0</text>
+  <!-- Feedback path -->
+  <line x1="300" y1="118" x2="300" y2="54" stroke="#2C3027" stroke-width="2"/>
+  <line x1="300" y1="54" x2="368" y2="54" stroke="#2C3027" stroke-width="2"/>
+  <rect x="368" y="34" width="110" height="40" rx="4" fill="#F0F2E8" stroke="#7B6843" stroke-width="1.8"/>
+  <text x="423" y="59" text-anchor="middle" font-size="14" fill="#7B6843" font-weight="700">Z<tspan dy="4" font-size="12">f</tspan><tspan dy="-4">(s)</tspan></text>
+  <line x1="478" y1="54" x2="554" y2="54" stroke="#2C3027" stroke-width="2"/>
+  <line x1="554" y1="54" x2="554" y2="136" stroke="#2C3027" stroke-width="2"/>
+  <!-- Current If -->
+  <line x1="318" y1="41" x2="360" y2="41" stroke="#A36552" stroke-width="1.7" marker-end="url(#arr3)"/>
+  <text x="339" y="32" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">If(s)</text>
+  <!-- Op-amp triangle -->
+  <polygon points="364,96 364,176 476,136" fill="#FCFBF7" stroke="#4E5739" stroke-width="2.2"/>
+  <text x="382" y="123" font-size="17" fill="#A36552" font-weight="700">−</text>
+  <text x="381" y="160" font-size="15" fill="#4E5739" font-weight="700">+</text>
+  <text x="415" y="141" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">运放</text>
+  <!-- Non-inverting to ground -->
+  <line x1="364" y1="154" x2="300" y2="154" stroke="#2C3027" stroke-width="2"/>
+  <line x1="300" y1="154" x2="300" y2="188" stroke="#2C3027" stroke-width="2"/>
+  <line x1="286" y1="188" x2="314" y2="188" stroke="#2C3027" stroke-width="2"/>
+  <line x1="291" y1="194" x2="309" y2="194" stroke="#2C3027" stroke-width="2"/>
+  <line x1="296" y1="200" x2="304" y2="200" stroke="#2C3027" stroke-width="2"/>
+  <text x="332" y="172" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">u₊ = 0</text>
+  <!-- Output line -->
+  <line x1="476" y1="136" x2="616" y2="136" stroke="#2C3027" stroke-width="2"/>
+  <circle cx="554" cy="136" r="3.5" fill="#2C3027"/>
+  <circle cx="620" cy="136" r="4" fill="#FCFBF7" stroke="#2C3027" stroke-width="1.8"/>
+  <text x="620" y="118" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">U<tspan dy="4" font-size="12">o</tspan><tspan dy="-4">(s)</tspan></text>
+  <!-- Annotation badges -->
+  <rect x="34" y="156" width="212" height="58" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.3"/>
+  <text x="48" y="179" font-size="12" fill="#4E5739" font-weight="700">虚短：u₋ = u₊ = 0（虚地）</text>
+  <text x="48" y="201" font-size="12" fill="#A36552" font-weight="700">虚断：i₋ = i₊ = 0 ⇒ I₁ = If</text>
+  <!-- Right summary -->
+  <rect x="498" y="176" width="198" height="44" rx="4" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.5"/>
+  <text x="597" y="196" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">反相传递函数通用公式</text>
+  <text x="597" y="213" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">Uₒ(s)/Uᵢ(s) = − Zf(s) / Z₁(s)</text>
+  <text x="360" y="238" text-anchor="middle" font-size="12" fill="#6D7161">把节点电压写出来：(Uᵢ − 0)/Z₁ = (0 − Uₒ)/Zf，移项立刻得到负号。</text>
+</svg>
+<figcaption><strong>图 3｜理想运放虚短与虚断标注电路图</strong> 抓住反相端 u₋=0 且无电流进入运放，复杂有源网络也只需算好 Z₁(s) 与 Zf(s) 两团阻抗。</figcaption>
+</figure>
+<p>把“虚短、虚断”写成三行公式，你就再也不会漏负号：</p>
+<div class="formula">\[
+I_1(s) = \frac{U_i(s) - u_-}{Z_1(s)} = \frac{U_i(s)}{Z_1(s)}, \qquad I_f(s) = \frac{u_- - U_o(s)}{Z_f(s)} = \frac{-U_o(s)}{Z_f(s)}
+\]</div>
+<p>由虚断 \(I_1(s) = I_f(s)\) 得：</p>
+<div class="formula">\[
+\frac{U_i(s)}{Z_1(s)} = -\frac{U_o(s)}{Z_f(s)} \implies G(s) = \frac{U_o(s)}{U_i(s)} = -\frac{Z_f(s)}{Z_1(s)}
+\]</div>
+<ol class="list-tight"><li><strong>另一大高频母题：“已知一组输入输出，求 \(G(s)\) 和新响应”</strong>： 解题只有固定 4 步，完全是流水线：</li></ol>
+<ul class="list-tight"><li>① 把已知输入 \(r_1(t)\) 和输出 \(c_1(t)\) <strong>各自</strong>做拉氏变换，得到 \(R_1(s)\) 与 \(C_1(s)\)；</li><li>② 相除得到传递函数：\(G(s) = \dfrac{C_1(s)}{R_1(s)}\)（记住：传递函数只与系统本身有关，换输入它<strong>不变</strong>！）；</li><li>③ 乘上新输入 \(R_2(s)\)：\(C_2(s) = G(s)\,R_2(s)\)。若新输入是单位脉冲 \(\delta(t)\)，则 \(R_2(s) = 1\)，所以<strong>单位脉冲响应就是 \(G(s)\) 的拉氏反变换</strong> \(g(t) = \mathscr{L}^{-1}[G(s)]\)；</li><li>④ 做部分分式展开后反变换回 \(c_2(t)\)。<strong>如果 \(C_2(s)\) 是假分式（分子次数 ≥ 分母次数），必须先长除出常数 \(k\)</strong>，因为 \(\mathscr{L}^{-1}[k] = k\,\delta(t)\)！</li></ul>
+<p><strong>考法与得分点</strong>：课后题 <code>2-9</code>、<code>2-10</code>（含非零初始条件，见练习 7）和 <code>2-12</code> 是建模部分最容易出 10–12 分计算题的原型。得分点：① 运放题必须先写明“由理想运放虚短、虚断”，否则直接甩公式易扣 2 分；② 反相公式负号；③ <code>2-9</code> 型拆出常数项对应的 \(\delta(t)\)。</p>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：教材课后题 <code>2-9</code> 与 <code>2-12(a)(c)</code>（已对照习题解析第三版）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong></p>
+<p>（A）（课后题 <code>2-9</code>）某系统在单位阶跃输入 \(r(t) = 1(t)\) 时，零初始条件下的输出响应为 \(c(t) = 1 - e^{-2t} + e^{-t}\)（\(t \ge 0\)）。试求系统的传递函数 \(G(s)\) 和单位脉冲响应 \(g(t)\)； （B）（课后题 <code>2-12(a)(c)</code>）反相理想运放有源网络（接法同图 3）： ①（2-12a）输入支路 \(Z_1\) 为电阻 \(R_0\) 与电容 \(C_0\) <strong>并联</strong>，反馈支路 \(Z_f\) 为单个电阻 \(R_1\)，求 \(U_o(s)/U_i(s)\)； ②（2-12c）输入支路 \(Z_1\) 为单个电阻 \(R_0\)，反馈支路 \(Z_f\) 为“电阻 \(R_1\)”与“电阻 \(R_2\)、电容 \(C_2\) 串联支路”<strong>并联</strong>，求 \(U_o(s)/U_i(s)\)。</p>
+<p><strong>思路：</strong>（A）按 4 步流水线走：先各自拉氏变换并<strong>通分</strong>成单个分式，再乘 \(s\) 得 \(G(s)\)；算脉冲响应时一眼盯住分子分母都是 \(s^2\) 次，先拆常数 <code>1</code>！（B）写明虚短虚断后套 \(-\frac{Z_f}{Z_1}\)，并记住并联公式 \(Z_A \parallel Z_B = \frac{Z_A Z_B}{Z_A + Z_B}\)，最后上下同乘 \(Cs\) 消除多层繁分式。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<p><strong>第（A）部分（课后题 <code>2-9</code>）</strong>：</p>
+<ol class="steps"><li><strong>各自做拉氏变换</strong>：输入 \(r(t) = 1(t) \implies R(s) = \dfrac{1}{s}\)。输出逐项查表：
+<div class="formula">\[
+C(s) = \frac{1}{s} - \frac{1}{s+2} + \frac{1}{s+1}
+\]</div></li><li><strong>通分合并（每一步展开分子）</strong>：公分母为 \(s(s+2)(s+1)\)，
+<div class="formula">\[
+\begin{aligned}
+\text{分子} &amp;= (s+2)(s+1) - s(s+1) + s(s+2) \\
+&amp;= (s^2 + 3s + 2) - (s^2 + s) + (s^2 + 2s) \\
+&amp;= (1 - 1 + 1)s^2 + (3 - 1 + 2)s + 2 = s^2 + 4s + 2
+\end{aligned}
+\]</div> 所以 \(C(s) = \dfrac{s^2 + 4s + 2}{s(s+2)(s+1)}\)。</li><li><strong>求传递函数</strong>：
+<div class="formula">\[
+G(s) = \frac{C(s)}{R(s)} = \frac{s^2 + 4s + 2}{s(s+2)(s+1)} \cdot s = \frac{s^2 + 4s + 2}{(s+2)(s+1)}
+\]</div></li><li><strong>求单位脉冲响应 \(g(t)\)</strong>：脉冲输入 \(R_\delta(s) = 1\)，故 \(C_\delta(s) = G(s)\)。观察到分子 \(s^2+4s+2\) 与分母 \(s^2+3s+2\) 同为二次，是<strong>假分式</strong>，先长除拆出常数 <code>1</code>：
+<div class="formula">\[
+G(s) = \frac{(s^2 + 3s + 2) + s}{(s+2)(s+1)} = 1 + \frac{s}{(s+2)(s+1)}
+\]</div> 对后面真分式用遮挡法拆开：\(\dfrac{s}{(s+1)(s+2)} = \dfrac{A}{s+1} + \dfrac{B}{s+2}\)，其中
+<div class="formula">\[
+A = \left.\frac{s}{s+2}\right|_{s=-1} = \frac{-1}{1} = -1, \qquad B = \left.\frac{s}{s+1}\right|_{s=-2} = \frac{-2}{-1} = 2
+\]</div> 故 \(G(s) = 1 - \dfrac{1}{s+1} + \dfrac{2}{s+2}\)。查常用变换表第 1、5 条得单位脉冲响应：
+<div class="formula">\[
+g(t) = \delta(t) - e^{-t} + 2e^{-2t} \quad (t \ge 0)
+\]</div> （小贴士：也能直接对阶跃响应 \(c(t)\) 求导验证！因为脉冲函数是阶跃函数的导数，且 \(c(0^+) = 1-1+1 = 1 \neq 0\)，在 \(t=0\) 处的跳变导数正是 \(1\cdot\delta(t)\)，加上常规导数 \(2e^{-2t}-e^{-t}\)，结果分毫不差！）</li></ol>
+<p><strong>第（B）部分（课后题 <code>2-12(a)(c)</code>）</strong>： 两题均满足理想运放“虚短”\(u_- = u_+ = 0\) 与“虚断”\(i_- = i_+ = 0\)，故均满足 \(G(s) = \dfrac{U_o(s)}{U_i(s)} = -\dfrac{Z_f(s)}{Z_1(s)}\)。</p>
+<ol class="steps"><li><strong>（2-12a）</strong>：输入阻抗为 \(R_0\) 与 \(\dfrac{1}{C_0 s}\) 并联：
+<div class="formula">\[
+Z_1(s) = \frac{R_0 \cdot \dfrac{1}{C_0 s}}{R_0 + \dfrac{1}{C_0 s}} = \frac{R_0}{R_0 C_0 s + 1}, \qquad Z_f(s) = R_1
+\]</div> 代入反相公式（除以一个分式等于乘它的倒数）：
+<div class="formula">\[
+\frac{U_o(s)}{U_i(s)} = -\frac{R_1}{\dfrac{R_0}{R_0 C_0 s + 1}} = -\frac{R_1}{R_0}(R_0 C_0 s + 1)
+\]</div></li><li><strong>（2-12c）</strong>：输入阻抗 \(Z_1(s) = R_0\)。反馈支路是 \(R_1\) 与 \(\left(R_2 + \dfrac{1}{C_2 s}\right)\) 并联，先通分括号项得 \(\dfrac{R_2 C_2 s + 1}{C_2 s}\)，再代入并联公式：
+<div class="formula">\[
+Z_f(s) = \frac{R_1 \cdot \left(R_2 + \dfrac{1}{C_2 s}\right)}{R_1 + R_2 + \dfrac{1}{C_2 s}}
+\]</div> 分子分母同乘 \(C_2 s\) 去繁分式：
+<div class="formula">\[
+Z_f(s) = \frac{R_1(R_2 C_2 s + 1)}{(R_1 + R_2)C_2 s + 1}
+\]</div> 再代入 \(-\dfrac{Z_f(s)}{R_0}\)：
+<div class="formula">\[
+\frac{U_o(s)}{U_i(s)} = -\frac{R_1}{R_0}\cdot\frac{R_2 C_2 s + 1}{(R_1 + R_2)C_2 s + 1}
+\]</div></li></ol>
+<p class="score-point"><strong>得分点：</strong>（A）\(C(s)\) 变换与通分 2 分、\(G(s)\) 2 分、长除拆出 <code>1</code> 得 \(\delta(t)\) 与最终 \(g(t)\) 2 分；（B）写出虚短虚断 2 分、正确化简 <code>2-12(a)</code> 与 <code>2-12(c)</code> 各 2 分。</p>
+<p class="self-check"><strong>自查：</strong>（A）把 \(g(t)\) 从 \(0^-\) 积分到 \(t\)：\(\int_{0^-}^t \delta(\tau)\,\mathrm{d}\tau + \left[e^{-\tau} - e^{-2\tau}\right]_0^t = 1 + (e^{-t}-e^{-2t}) - (1-1) = 1 - e^{-2t} + e^{-t} = c(t)\)，完美还原！（B）直流检查（令 \(s=0\)）：电容断路，2-12(a) 只剩 \(R_0\) 和 \(R_1\) 得 \(-R_1/R_0\)；2-12(c) 电容断路后 \(R_2\) 支路开路，只剩 \(R_0\) 和 \(R_1\) 也得 \(-R_1/R_0\)，完全吻合！</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：课后题 <code>2-12(b)</code> 只是把 <code>2-12(a)</code> 的反馈支路换成 \(R_1\) 与 \(C_1\) 串联（完整推导见第 4 节练习 8）；如果遇到带<strong>非零初始条件</strong>的 <code>2-10</code> 型题（见练习 7），记住千万不能直接乘 \(G(s)R(s)\)，必须先还原回微分方程，再套带初始值的微分定理！</p>
+<p>---</p>
+</section>
+<section id="sec-2">
+<h2><span class="sec">SECTION 02</span>简答必背</h2>
+<p>每天只背 1～2 道高频简答。不要死背整段话，先背<strong>加粗采分关键词</strong>，再尝试 30 秒内用自己的完整句子口头复述出来。</p>
+<h3 id="kp-2-1">2.1 Q1 传递函数的定义、零初始条件两层含义与基本性质</h3>
+<ul class="list-tight"><li><strong>标准采分答题模板（10 分结构）</strong>：</li></ul>
+<ol class="list-tight"><li><strong>定义（3 分）</strong>：在<mark>零初始条件</mark>下，线性定常系统<mark>输出量的拉氏变换与输入量的拉氏变换之比</mark>，称为系统的传递函数，记为 \(G(s) = \dfrac{C(s)}{R(s)}\)。</li><li><strong>“零初始条件”的两层含义（3 分）</strong>：</li></ol>
+<ul class="list-tight"><li>① 输入量及其各阶导数在 \(t = 0^-\) 时均为零，即 \(r(0^-) = \dot{r}(0^-) = \cdots = 0\)；</li><li>② 输出量及其各阶导数在 \(t = 0^-\) 时均为零，即 \(c(0^-) = \dot{c}(0^-) = \cdots = 0\)（系统在加入输入前处于<mark>稳态静止状态</mark>）。</li></ul>
+<ol class="list-tight"><li><strong>基本性质（4 分，写出任意 4 条即稳拿满分）</strong>：</li></ol>
+<ul class="list-tight"><li>① 仅适用于<mark>线性定常系统</mark>；</li><li>② 是复变量 \(s\) 的有理分式，通常物理可实现系统的分子阶次 \(m\) 不大于分母阶次 \(n\)（即 \(m \le n\)，真分式或常真分式）；</li><li>③ <mark>只与系统本身的结构和参数有关</mark>，与输入信号的形式和大小无关；</li><li>④ 具有量纲（由输出量与输入量量纲之比决定），例如电压比电压为无量纲；</li><li>⑤ 与系统的微分方程、单位脉冲响应一一对应（\(g(t) = \mathscr{L}^{-1}[G(s)]\)）。</li><li><strong>30 秒闭卷复述口诀</strong>：“零初始，输出比输入（各自拉氏）；两层零，输与出在 \(0^-\) 全静止；四性质，线性定常、\(m \le n\)、只看结构参数、等于脉冲响应变换。”</li></ul>
+<h3 id="kp-2-2">2.2 Q2 自动控制系统的分类（开环/闭环/复合）与基本要求（稳准快）</h3>
+<ul class="list-tight"><li><strong>标准采分答题模板（10 分结构）</strong>：</li></ul>
+<ol class="list-tight"><li><strong>按控制方式（有无反馈）分类（5 分）</strong>：</li></ol>
+<ul class="list-tight"><li>① <strong>开环控制系统</strong>：<mark>无反馈回路</mark>，输出量不返回影响输入端。优点是结构简单、稳定性好、成本低；缺点是<mark>抗扰动能力差</mark>、控制精度受元件参数变化影响大。</li><li>② <strong>闭环控制系统（反馈控制系统）</strong>：将输出量检测后反馈到输入端与给定值相减得偏差，利用偏差进行<mark>负反馈纠偏</mark>。优点是抑制扰动能力强、精度高、对参数变化不敏感；缺点是结构复杂，参数不当可能<mark>振荡甚至失稳</mark>。</li><li>③ <strong>复合控制系统</strong>：把<mark>按偏差的闭环负反馈</mark>与<mark>按扰动（或输入）的前馈补偿</mark>结合起来，兼顾高精度与快速抗扰。</li></ul>
+<ol class="list-tight"><li><strong>对自动控制系统的基本要求——“稳、准、快”（5 分）</strong>：</li></ol>
+<ul class="list-tight"><li>① <strong>稳定性（稳）</strong>：系统受扰后重新恢复平衡状态的能力，是系统正常工作的<mark>首要前提（先决条件）</mark>；同时要求<strong>平稳性</strong>好（过渡过程振荡幅度小、次数少）。</li><li>② <strong>准确性（准）</strong>：过渡过程结束后，被控量最终值与期望值的偏差（<mark>稳态误差</mark>）尽可能小，反映系统的稳态精度。</li><li>③ <strong>快速性（快）</strong>：过渡过程持续时间尽可能短，系统能迅速响应指令并平息扰动。</li><li>④ 补一句加分：“稳、准、快三者往往相互制约，工程设计必须在三者之间折中兼顾。”</li><li><strong>30 秒闭卷复述口诀</strong>：“开环没反馈简单抗扰差；闭环负反馈抗扰强怕失稳；复合是闭环加前馈。基本要求稳准快：稳是前提含平稳，准看稳态误差小，快看过渡时间短，三者互相制约。”</li></ul>
+<p>---</p>
+</section>
+<section id="sec-3">
+<h2><span class="sec">SECTION 03</span>易错点与考场技巧</h2>
+<h3 id="kp-3-1">3.1 易错点</h3>
+<ol class="list-tight"><li><strong>把“各自变换再相除”写成“先相除再变换”</strong>：拉氏变换不满足 \(\mathscr{L}[c/r] = \mathscr{L}[c]/\mathscr{L}[r]\)，求传函一定是分别算出 \(C(s)\) 和 \(R(s)\) 再相除。</li><li><strong>电容阻抗写反</strong>：死记 <mark>\(Z_L = Ls,\; Z_C = \dfrac{1}{Cs}\)</mark>！最傻瓜的验证法：直流（\(s=0\)）时电容断路阻抗为无穷大（\(1/0=\infty\)），电感相当于导线阻抗为零（\(L\cdot 0 = 0\)）。</li><li><strong>假分式忘了先拆常数</strong>：做 <code>2-9</code> 型脉冲响应时，分子分母同为 \(s^2\) 次，直接遮挡法展开会丢掉 \(\delta(t)\)！永远先比最高次。</li><li><strong>非零初始条件硬套 \(C(s) = G(s)R(s)\)</strong>：题目一旦给了 \(c(0)\) 或 \(\dot{c}(0)\) 不为零，必须先还原回微分方程，再套带初始值的微分定理。</li><li><strong>反相运放漏掉负号或搞反分子分母</strong>：记住口诀“<strong>反相负、反馈上、输入下</strong>”，即 \(-\dfrac{Z_f(s)}{Z_1(s)}\)。</li><li><strong>单位没统一就代入数值</strong>：电路计算里常见 \(\mathrm{k}\Omega\) 与 \(\mu\mathrm{F}\)，一定要先换成国际单位或记住秒杀换算：<mark>\(1\,\mathrm{k}\Omega \times 1\,\mu\mathrm{F} = 10^3 \times 10^{-6}\,\mathrm{s} = 10^{-3}\,\mathrm{s}\)</mark>。</li></ol>
+<h3 id="kp-3-2">3.2 得分技巧</h3>
+<ol class="list-tight"><li><strong>无源网络用“双路径互验”</strong>：先用时域 KVL/KCL 写规范步骤拿满过程分，再花 20 秒在草稿纸用 \(s\) 域阻抗分压验算一遍结果，错误率几乎归零。</li><li><strong>直流（\(s=0\)）与高频（\(s\to\infty\)）物理秒查</strong>：算完任何电路传递函数，令 \(s=0\)（电容断路、电感短路）看电路分压比，再令 \(s\to\infty\)（电容短路、电感断路）看极限值，3 秒钟就能揪出系数漏乘。</li><li><strong>复数题先画“迷你十字坐标”</strong>：算出实部和虚部正负后先打点看第几象限，再按【计算器 DEG 模式】求 \(\arctan\)，彻底杜绝第二、三象限漏加/减 \(180^\circ\)。</li><li><strong>部分分式“代 \(s=0\)”验算</strong>：拆完分式后不用全通分，挑一个简单数（如 \(s=0\) 或 \(s=1\)）代回左右两边，数值相等基本就对了。</li><li><strong>时间轴注明 \(t \ge 0\)</strong>：所有拉氏反变换结果末尾顺手写上 \((t \ge 0)\)，规范严谨不丢细节分。</li><li><strong>步骤拆细给足过程分</strong>：哪怕最后一步按计算器失误，前面写清“零初始条件”“理想运放虚短虚断”“微分定理公式”都能保住大部分步骤分。</li></ol>
+<p>---</p>
+</section>
+<section id="sec-4">
+<h2><span class="sec">SECTION 04</span>限时练习（8 题）</h2>
+<blockquote><p>建议闭卷计时 <strong>40 分钟</strong>（概念题 6 min + 必做计算 34 min）。本节不含答案，全部做完后再翻到第 6 节逐题核对与订正。</p></blockquote>
+<h3 id="kp-4-1">4.1 概念选择/填空</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q1</span><span class="qtag">选择</span><span class="qtag">2 分</span><span class="qtag">来源：改编自教材第 1 章概念</span></div>
+<p>下列关于自动控制系统控制方式与偏差、误差的说法中，<strong>正确</strong>的是（　）。</p>
+<p class="quiz-options">A. 开环控制系统抗扰动能力强，因此对元器件精度要求较低</p>
+<p class="quiz-options">B. 恒温箱温度控制中，若将负反馈改为正反馈，仍可依靠增大放大倍数实现恒温</p>
+<p class="quiz-options">C. 只有当系统处于单位反馈（主反馈信号等于输出量）时，偏差信号才等于误差信号</p>
+<p class="quiz-options">D. 数控机床按预定程序轨迹切削工件，属于典型的随动（伺服）控制系统</p>
+<p class="hint">建议用时：2 min</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q2</span><span class="qtag">选择</span><span class="qtag">2 分</span><span class="qtag">来源：改编自教材第 2 章概念</span></div>
+<p>关于线性定常系统的传递函数 \(G(s) = \dfrac{C(s)}{R(s)}\)，下列说法中<strong>错误</strong>的是（　）。</p>
+<p class="quiz-options">A. 传递函数定义为零初始条件下输出量的拉氏变换与输入量的拉氏变换之比</p>
+<p class="quiz-options">B. 零初始条件仅指输入量在 \(t=0^-\) 时为零，不限制系统此前的状态</p>
+<p class="quiz-options">C. 同一线性定常系统的传递函数只与其结构和参数有关，不随输入信号改变</p>
+<p class="quiz-options">D. 传递函数的拉氏反变换等于系统的单位脉冲响应 \(g(t)\)</p>
+<p class="hint">建议用时：2 min</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q3</span><span class="qtag">填空</span><span class="qtag">2 分</span><span class="qtag">来源：自编</span></div>
+<p>请填写下列两空：</p>
+<p>（1）正弦信号 \(\sin(3t)\) 的拉氏变换为________；</p>
+<p>（2）使用终值定理 \(\lim_{t \to \infty} f(t) = \lim_{s \to 0} sF(s)\) 的前提条件是：\(sF(s)\) 的全部极点均位于________。</p>
+<p class="hint">建议用时：2 min</p>
+</div>
+<h3 id="kp-4-2">4.2 必做计算</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q4</span><span class="qtag">计算</span><span class="qtag">10 分</span><span class="qtag">来源：自编</span><span class="qtag">部分分式与复数综合</span></div>
+<p>（1）求象函数 \(F(s) = \dfrac{4s + 10}{s(s+2)(s+5)}\) 的部分分式展开及拉氏反变换 \(f(t)\)（\(t \ge 0\)）；</p>
+<p>（2）先检验条件，再用终值定理求 \(\lim_{t \to \infty} f(t)\)，并用初值定理核对 \(f(0^+)\)；</p>
+<p>（3）求复数 \(W = \dfrac{2 + \mathrm{j}}{1 - \mathrm{j}}\) 的代数式、模 \(|W|\) 与幅角 \(\angle W\)（请注明计算器模式，保留 4 位有效数字）。</p>
+<p class="hint">建议用时：6 min</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q5</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自课堂重点图 例 2-1 / 例 2-8</span><span class="qtag">RLC 变式</span></div>
+<p>某 RLC 串联无源网络中，\(R = 4\,\Omega\)，\(L = 1\,\mathrm{H}\)，\(C = 0.25\,\mathrm{F}\)。输入电压 \(u_i(t)\) 加在整个串联回路上，但<strong>输出电压 \(u_o(t)\) 改取在电阻 \(R\) 两端</strong>。</p>
+<p>（1）利用零初始条件下的 \(s\) 域等效阻抗法，求传递函数 \(G(s) = \dfrac{U_o(s)}{U_i(s)}\)；</p>
+<p>（2）由此写出输入输出之间的微分方程；</p>
+<p>（3）当输入为单位阶跃 \(u_i(t) = 1(t)\)（零初始条件）时，求电阻两端输出电压 \(u_o(t)\)（\(t \ge 0\)），并求其最大值发生的时刻及峰值电压（保留 4 位有效数字）。</p>
+<p class="hint">建议用时：7 min</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q6</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 2-4(b</span></div>
+<p>变式，已对照习题解析第三版）考虑如下桥 T 型无源网络：输入节点 \(A\)（电压 \(u_i\)）与输出节点 \(B\)（电压 \(u_o\)）之间跨接电容 \(C_1\)；节点 \(A\) 经左侧电阻 \(R\) 连至中间节点 \(M\)；节点 \(M\) 经右侧电阻 \(R\) 连至节点 \(B\)，同时节点 \(M\) 经电容 \(C_2\) 接地。</p>
+<p>（1）设左侧电阻 \(R\) 电流为 \(i_1\)（\(A \to M\)），电容 \(C_1\) 电流为 \(i_2\)（\(A \to B\)，且从 \(B\) 经右侧 \(R\) 流向 \(M\)），电容 \(C_2\) 电流为 \(i = i_1 + i_2\)（\(M\) 向下至地），列写该网络的时域电压关系并推导出微分方程；</p>
+<p>（2）写出传递函数 \(G(s) = \dfrac{U_o(s)}{U_i(s)}\)，并代入 \(R = 1\,\Omega,\; C_1 = 1\,\mathrm{F},\; C_2 = 2\,\mathrm{F}\) 化简，再检查 \(s = 0\) 与 \(s \to \infty\) 时的极限增益。</p>
+<p class="hint">建议用时：8 min</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q7</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 2-10</span><span class="qtag">已对照习题解析第三版</span></div>
+<p>设某系统的传递函数为</p>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{6}{s^2 + 5s + 6}
+\]</div>
+<p>已知初始条件为 \(c(0^-) = 1,\; \dot{c}(0^-) = -1\)，输入为单位阶跃信号 \(r(t) = 1(t)\)。试求系统的输出响应 \(c(t)\)（\(t \ge 0\)），并检验 \(c(0^+)\)、\(\dot{c}(0^+)\) 与 \(c(\infty)\)。</p>
+<p class="hint">建议用时：6 min</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q8</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 2-12(b</span></div>
+<p>，已对照习题解析第三版）某反相理想运放有源网络（接线框架同图 3），其中输入支路 \(Z_1\) 为电阻 \(R_0\) 与电容 \(C_0\) <strong>并联</strong>，反馈支路 \(Z_f\) 为电阻 \(R_1\) 与电容 \(C_1\) <strong>串联</strong>。</p>
+<p>（1）用“虚短、虚断”原理推导符号传递函数 \(G(s) = \dfrac{U_o(s)}{U_i(s)}\)；</p>
+<p>（2）代入元件参数 \(R_0 = 10\,\mathrm{k}\Omega,\; C_0 = 100\,\mu\mathrm{F},\; R_1 = 20\,\mathrm{k}\Omega,\; C_1 = 100\,\mu\mathrm{F}\)，计算并化简数值传递函数（注意单位换算）。</p>
+<p class="hint">建议用时：7 min</p>
+</div>
+<p>---</p>
+</section>
+<section id="sec-5">
+<h2><span class="sec">SECTION 05</span>闭卷复盘清单</h2>
+<p>完成第 4 节练习并对完第 6 节答案后，逐项勾选确认：</p>
+<ul class="check-list"><li><input type="checkbox"><span>能闭卷默写 10 个常用拉氏变换对中的至少 8 个，且不混淆 \(\sin\) 与 \(\cos\) 的分子。</span></li><li><input type="checkbox"><span>能独立说出微分定理中的初始值减项，并能说出终值定理“极点全在左半平面”的硬前提。</span></li><li><input type="checkbox"><span>能独立用遮挡法拆解互异单实根分式，并知道重根 \((s+p)^2\) 必须写全两项。</span></li><li><input type="checkbox"><span>复数计算能先判断象限，并在【计算器 DEG 模式】下正确修正第二、三象限的 \(\pm 180^\circ\)。</span></li><li><input type="checkbox"><span>能闭卷画出闭环控制系统组成框图，正确标出给定、比较、控制放大、执行、被控对象、测量反馈及扰动。</span></li><li><input type="checkbox"><span>能闭卷默写 <strong>Q1</strong>（传递函数定义、零初始条件两层含义、性质）与 <strong>Q2</strong>（开环/闭环/复合、稳准快）的核心关键词。</span></li><li><input type="checkbox"><span>能独立用 KVL/KCL 与 \(s\) 域阻抗分压两种方法求例 2-8 RLC 传递函数，并用 \(s=0\) 直流状态秒验。</span></li><li><input type="checkbox"><span>能独立写出理想运放“虚短、虚断”等式并推导出 \(U_o(s)/U_i(s) = -Z_f(s)/Z_1(s)\)。</span></li><li><input type="checkbox"><span>遇到假分式求脉冲响应时，已养成先长除拆常数项对应 \(\delta(t)\) 的习惯。</span></li><li><input type="checkbox"><span>今日 8 道练习正确率达 <strong>≥80%</strong>，且已将错题的“卡壳第一步”记录在错题本上。</span></li></ul>
+<p>---</p>
+</section>
+<section id="sec-6">
+<h2><span class="sec">SECTION 06</span>参考答案与解析</h2>
+<h3 id="kp-6-1">6.1 概念题答案</h3>
+<details>
+<summary>第 1 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>1. <strong>C</strong></p>
+<p><strong>解析：</strong></p>
+<ul class="list-tight"><li>A 错：开环控制没有反馈回路，<strong>抗扰动能力差</strong>，因此对元器件精度要求<strong>高</strong>。</li><li>B 错：正反馈会不断放大偏差，无论怎么调放大倍数都无法恢复恒温。</li><li>C 对：偏差定义为 \(e = r - b\)，误差定义为期望输出减去实际输出；只有单位反馈（\(b = c\)）时两者才相等。</li><li>D 错：数控机床输入是<strong>已知</strong>时间函数（加工程序），属于<strong>程序控制系统</strong>；随动系统的输入才是未知时间函数。</li></ul>
+<p><strong>关键步骤：</strong>逐项对照第 1 章“控制方式对比表”与“按输入信号分类”排除干扰项。</p>
+<p><strong>易错提醒：</strong>最易把程序控制系统和随动系统混淆，记住“已知曲线走程序，未知追踪叫随动”。</p>
+</div>
+</details>
+<details>
+<summary>第 2 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>2. <strong>B</strong></p>
+<p><strong>解析：</strong>零初始条件有两层缺一不可的含义：① 输入量及其各阶导数在 \(t=0^-\) 时为零；② <strong>输出量及其各阶导数在 \(t=0^-\) 时也为零</strong>（即系统加信号前处于稳态静止）。因此 B 的说法错误。其余 A、C、D 均为传递函数标准定义与性质。</p>
+<p><strong>关键步骤：</strong>抓住选项 B 中的“仅指”“不限制”，核对 Q1 中的“两层含义”。</p>
+<p><strong>易错提醒：</strong>以后做拉氏变换建模题，写“零初始条件”时默认输入与输出两端在 \(t=0^-\) 的值及各阶导数全为 0。</p>
+</div>
+</details>
+<details>
+<summary>第 3 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>3. （1）\(\dfrac{3}{s^2 + 9}\)；（2）<strong>\(s\) 左半平面（即实部严格小于 0）</strong></p>
+<p><strong>解析：</strong></p>
+<ul class="list-tight"><li>（1）对照常用拉氏变换表第 7 条 \(\mathscr{L}[\sin(\omega t)] = \dfrac{\omega}{s^2 + \omega^2}\)，此处 \(\omega = 3\)，故 \(\omega^2 = 9\)，得 \(\dfrac{3}{s^2 + 9}\)。</li><li>（2）终值定理要求 \(sF(s)\) 的所有极点都严格位于左半平面（\(\mathrm{Re}(s_i) &lt; 0\)），这样对应时域分量才会全部衰减到零，不存在等幅振荡或发散项。</li></ul>
+<p><strong>关键步骤：</strong>正弦分子取角频率 \(\omega\) 而非 \(s\)；终值定理条件对象写清是 \(sF(s)\) 而非仅 \(F(s)\)。</p>
+<p><strong>易错提醒：</strong>例如 \(F(s) = \dfrac{1}{s}\) 在原点有极点，但 \(sF(s) = 1\) 已经消掉了原点极点，所以仍适用终值定理得 \(1\)；而 \(\dfrac{s}{s^2+9}\) 的极点在虚轴 \(\pm 3\mathrm{j}\)，绝对不能套终值定理。</p>
+</div>
+</details>
+<h3 id="kp-6-2">6.2 必做计算答案</h3>
+<details>
+<summary>第 4 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>4. （1）\(f(t) = 1 - \dfrac{1}{3}e^{-2t} - \dfrac{2}{3}e^{-5t}\;\;(t \ge 0)\)；（2）\(f(\infty) = 1,\; f(0^+) = 0\)；（3）\(W = 0.5 + 1.5\mathrm{j},\; |W| \approx 1.581,\; \angle W \approx 71.57^\circ\)</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>部分分式展开与反变换</strong>：分母为三个互异实根 \(0,\; -2,\; -5\)，设为
+<div class="formula">\[
+F(s) = \frac{4s+10}{s(s+2)(s+5)} = \frac{A}{s} + \frac{B}{s+2} + \frac{C}{s+5}
+\]</div> 逐个使用遮挡法：
+<div class="formula">\[
+\begin{aligned}
+A &amp;= \left.\frac{4s+10}{(s+2)(s+5)}\right|_{s=0} = \frac{10}{2 \times 5} = 1 \\
+B &amp;= \left.\frac{4s+10}{s(s+5)}\right|_{s=-2} = \frac{4\times(-2)+10}{(-2)(-2+5)} = \frac{2}{-6} = -\frac{1}{3} \\
+C &amp;= \left.\frac{4s+10}{s(s+2)}\right|_{s=-5} = \frac{4\times(-5)+10}{(-5)(-5+2)} = \frac{-10}{15} = -\frac{2}{3}
+\end{aligned}
+\]</div> 查常用表第 2、5 条，得
+<div class="formula">\[
+f(t) = 1 - \frac{1}{3}e^{-2t} - \frac{2}{3}e^{-5t} \quad (t \ge 0)
+\]</div></li><li><strong>终值与初值定理检验</strong>： \(sF(s) = \dfrac{4s+10}{(s+2)(s+5)}\)，其极点为 \(-2\) 和 \(-5\)，均严格在左半平面，满足终值定理条件：
+<div class="formula">\[
+\lim_{t\to\infty} f(t) = \lim_{s\to 0} \frac{4s+10}{(s+2)(s+5)} = \frac{10}{2 \times 5} = 1
+\]</div> 与时域极限 \(1 - 0 - 0 = 1\) 一致。初值定理（分子 1 次小于分母 3 次，是真分式）：
+<div class="formula">\[
+f(0^+) = \lim_{s\to\infty} sF(s) = \lim_{s\to\infty} \frac{4s+10}{s^2+7s+10} = 0
+\]</div> 与时域代入 \(1 - \frac{1}{3} - \frac{2}{3} = 0\) 一致。</li><li><strong>复数计算</strong>：分子分母同乘共轭复数 \((1+\mathrm{j})\)：
+<div class="formula">\[
+W = \frac{(2+\mathrm{j})(1+\mathrm{j})}{(1-\mathrm{j})(1+\mathrm{j})} = \frac{2 + 2\mathrm{j} + \mathrm{j} + \mathrm{j}^2}{1^2 + 1^2} = \frac{1 + 3\mathrm{j}}{2} = 0.5 + 1.5\mathrm{j}
+\]</div> 求模：\(|W| = \sqrt{0.5^2 + 1.5^2} = \sqrt{0.25 + 2.25} = \sqrt{2.5} \approx 1.581\)（【计算器 DEG 模式】开方与模式无关，<code>√(2.5) = 1.5811</code>）。 求幅角：\(W\) 实部 <code>0.5 &gt; 0</code>、虚部 <code>1.5 &gt; 0</code>，在第一象限，【计算器 DEG 模式】按 <code>tan⁻¹(1.5 / 0.5) = tan⁻¹(3) = 71.5651°</code>：
+<div class="formula">\[
+\angle W = \arctan\!\left(\frac{1.5}{0.5}\right) = \arctan(3) \approx 71.57^\circ
+\]</div></li></ol>
+<p><strong>关键步骤：</strong>留数逐项代负根求得 \(1, -\frac{1}{3}, -\frac{2}{3}\)；复数用共轭有理化化出 \(0.5+1.5\mathrm{j}\)。</p>
+<p><strong>易错提醒：</strong>算 \(B\) 和 \(C\) 时分子分母同时出现负号，最容易漏掉一个负号导致 \(f(0^+) \neq 0\)——养成用 \(f(0^+) = A+B+C\) 秒验的习惯。</p>
+</div>
+</details>
+<details>
+<summary>第 5 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>5. （1）\(G(s) = \dfrac{4s}{(s+2)^2}\)；（2）\(\ddot{u}_o + 4\dot{u}_o + 4u_o = 4\dot{u}_i\)；（3）\(u_o(t) = 4te^{-2t}\;\;(t \ge 0)\)，在 \(t = 0.5\,\mathrm{s}\) 处取最大值 \(u_{o,\max} \approx 0.7358\,\mathrm{V}\)</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>\(s\) 域阻抗分压求传函</strong>：各元件阻抗为 \(Z_R = R = 4\)，\(Z_L = Ls = s\)，\(Z_C = \dfrac{1}{Cs} = \dfrac{1}{0.25s} = \dfrac{4}{s}\)。输出取在电阻 \(R\) 上，串联分压得
+<div class="formula">\[
+G(s) = \frac{U_o(s)}{U_i(s)} = \frac{Z_R}{Z_R + Z_L + Z_C} = \frac{4}{4 + s + \dfrac{4}{s}}
+\]</div> 分子分母同乘 \(s\) 去分母：
+<div class="formula">\[
+G(s) = \frac{4s}{s^2 + 4s + 4} = \frac{4s}{(s+2)^2}
+\]</div></li><li><strong>还原为微分方程</strong>：交叉相乘 \((s^2 + 4s + 4)U_o(s) = 4s\,U_i(s)\)，零初始条件下把 \(s^2\) 还原为二阶导数、\(s\) 还原为一阶导数：
+<div class="formula">\[
+\frac{\mathrm{d}^2 u_o(t)}{\mathrm{d}t^2} + 4\frac{\mathrm{d}u_o(t)}{\mathrm{d}t} + 4u_o(t) = 4\frac{\mathrm{d}u_i(t)}{\mathrm{d}t}
+\]</div></li><li><strong>单位阶跃响应与峰值</strong>：\(U_i(s) = \dfrac{1}{s}\)，故
+<div class="formula">\[
+U_o(s) = G(s)U_i(s) = \frac{4s}{(s+2)^2} \cdot \frac{1}{s} = \frac{4}{(s+2)^2}
+\]</div> 对照常用变换表第 6 条 \(\mathscr{L}^{-1}\!\left[\dfrac{1}{(s+a)^2}\right] = t e^{-at}\)，得
+<div class="formula">\[
+u_o(t) = 4t e^{-2t} \quad (t \ge 0)
+\]</div> 求最大值：对 \(u_o(t)\) 用乘积求导法则并令导数为 0：
+<div class="formula">\[
+\frac{\mathrm{d}u_o}{\mathrm{d}t} = 4e^{-2t} + 4t(-2)e^{-2t} = 4(1 - 2t)e^{-2t} = 0
+\]</div> 因 \(e^{-2t} &gt; 0\)，解得 \(t = 0.5\,\mathrm{s}\)（且 \(t&lt;0.5\) 时导数为正、\(t&gt;0.5\) 时为负，确为最大值）。代入原式（【计算器 DEG 模式】指数运算与角度模式无关，按 <code>2 * e^(-1)</code> 得 <code>0.735759</code>）：
+<div class="formula">\[
+u_{o,\max} = u_o(0.5) = 4 \times 0.5 \times e^{-1} = \frac{2}{e} \approx 0.7358\,\mathrm{V}
+\]</div></li></ol>
+<p><strong>关键步骤：</strong>输出取 \(R\) 导致分子含 \(s\)，阶跃输入 \(\frac{1}{s}\) 与之约去后正好得到重根项 \(\frac{4}{(s+2)^2}\)，逆变换必须乘 \(t\)。</p>
+<p><strong>易错提醒：</strong>重根 \(\frac{4}{(s+2)^2}\) 绝不是 \(4e^{-2t}\)，而是 \(4te^{-2t}\)；直流检查：\(t \to \infty\) 时电容被充满断路、电流归零，所以电阻电压 \(u_o(\infty) = 0\)，与 \(4te^{-2t} \to 0\) 物理意义完全吻合！</p>
+</div>
+</details>
+<details>
+<summary>第 6 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>6. （1）\(R^2 C_1 C_2 \ddot{u}_o + R(2C_1+C_2)\dot{u}_o + u_o = R^2 C_1 C_2 \ddot{u}_i + 2RC_1\dot{u}_i + u_i\)；（2）\(G(s) = \dfrac{R^2 C_1 C_2 s^2 + 2RC_1 s + 1}{R^2 C_1 C_2 s^2 + R(2C_1+C_2)s + 1}\)，代入数值为 \(\dfrac{2s^2+2s+1}{2s^2+4s+1}\)，\(G(0)=1,\; G(\infty)=1\)</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>列写桥 T 网络三组电压关系</strong>（严格对照教材课后题 <code>2-4(b)</code>）：</li></ol>
+<ul class="list-tight"><li>节点 \(A \to M\) 与 \(A \to B \to M\) 电压差相等：\(R i_1 = R i_2 + \dfrac{1}{C_1}\displaystyle\int i_2\,\mathrm{d}t\)；</li><li>输入到输出沿电容 \(C_1\)：\(u_i = \dfrac{1}{C_1}\displaystyle\int i_2\,\mathrm{d}t + u_o\)；</li><li>输出经右侧电阻 \(R\) 与电容 \(C_2\) 到地：\(u_o = R i_2 + \dfrac{1}{C_2}\displaystyle\int i\,\mathrm{d}t\)，其中 \(i = i_1 + i_2\)。</li></ul>
+<ol class="steps"><li><strong>逐步消元</strong>： 由第一式除 \(R\) 得：\(i_1 = i_2 + \dfrac{1}{RC_1}\displaystyle\int i_2\,\mathrm{d}t\)； 由第二式求导得：\(\dfrac{1}{C_1}\displaystyle\int i_2\,\mathrm{d}t = u_i - u_o \implies i_2 = C_1\dfrac{\mathrm{d}(u_i - u_o)}{\mathrm{d}t}\)； 把第三式两边对 \(t\) 求导并代入 \(i = i_1 + i_2\)：
+<div class="formula">\[
+\frac{\mathrm{d}u_o}{\mathrm{d}t} = R\frac{\mathrm{d}i_2}{\mathrm{d}t} + \frac{1}{C_2}\left(2i_2 + \frac{1}{RC_1}\int i_2\,\mathrm{d}t\right)
+\]</div> 再把 \(i_2\) 和 \(\int i_2\,\mathrm{d}t\) 全部用 \((u_i - u_o)\) 替换：
+<div class="formula">\[
+\frac{\mathrm{d}u_o}{\mathrm{d}t} = RC_1\frac{\mathrm{d}^2(u_i - u_o)}{\mathrm{d}t^2} + \frac{2C_1}{C_2}\frac{\mathrm{d}(u_i - u_o)}{\mathrm{d}t} + \frac{u_i - u_o}{RC_2}
+\]</div> 两边同乘 \(RC_2\) 去分母：
+<div class="formula">\[
+RC_2\dot{u}_o = R^2 C_1 C_2(\ddot{u}_i - \ddot{u}_o) + 2RC_1(\dot{u}_i - \dot{u}_o) + (u_i - u_o)
+\]</div> 把含 \(u_o\) 的项全部移到左边、含 \(u_i\) 的项留在右边，合并同类项得：
+<div class="formula">\[
+R^2 C_1 C_2\frac{\mathrm{d}^2 u_o}{\mathrm{d}t^2} + R(2C_1 + C_2)\frac{\mathrm{d}u_o}{\mathrm{d}t} + u_o = R^2 C_1 C_2\frac{\mathrm{d}^2 u_i}{\mathrm{d}t^2} + 2RC_1\frac{\mathrm{d}u_i}{\mathrm{d}t} + u_i
+\]</div></li><li><strong>求传递函数与代入数值</strong>：零初始条件下直接按微分阶数写出
+<div class="formula">\[
+G(s) = \frac{U_o(s)}{U_i(s)} = \frac{R^2 C_1 C_2 s^2 + 2RC_1 s + 1}{R^2 C_1 C_2 s^2 + R(2C_1 + C_2)s + 1}
+\]</div> 代入 \(R=1,\; C_1=1,\; C_2=2\)：\(R^2 C_1 C_2 = 2\)，\(2RC_1 = 2\)，\(R(2C_1+C_2) = 1\times(2+2) = 4\)，故
+<div class="formula">\[
+G(s) = \frac{2s^2 + 2s + 1}{2s^2 + 4s + 1}
+\]</div> 极限检查：\(G(0) = \frac{1}{1} = 1\)（直流时两电容均开路，输入经两只串联电阻到无负载输出端，\(u_o=u_i\)）；\(G(\infty) = \frac{2}{2} = 1\)（高频时 \(C_1\) 短路，直接把 \(u_i\) 连到 \(u_o\)）。</li></ol>
+<p><strong>关键步骤：</strong>用中间差值 \((u_i - u_o)\) 整体代换 \(i_2\) 与 \(\int i_2\,\mathrm{d}t\)，可把消元步数压缩一半。</p>
+<p><strong>易错提醒：</strong>合并左边 \(\dot{u}_o\) 系数时，原左边已有 \(RC_2\dot{u}_o\)，右边移过来 \(+2RC_1\dot{u}_o\)，合起来是 \(R(2C_1+C_2)\)，最易漏掉原本就在左边的 \(RC_2\)！</p>
+</div>
+</details>
+<details>
+<summary>第 7 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>7. \(c(t) = 1 - e^{-2t} + e^{-3t}\;\;(t \ge 0)\)；检验 \(c(0^+) = 1,\; \dot{c}(0^+) = -1,\; c(\infty) = 1\)</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>还原微分方程</strong>：由 \(\dfrac{C(s)}{R(s)} = \dfrac{6}{s^2 + 5s + 6}\) 交叉相乘并还原为时域微分方程：
+<div class="formula">\[
+\frac{\mathrm{d}^2 c(t)}{\mathrm{d}t^2} + 5\frac{\mathrm{d}c(t)}{\mathrm{d}t} + 6c(t) = 6r(t)
+\]</div></li><li><strong>带非零初始条件做拉氏变换</strong>：套用微分定理完整版，
+<div class="formula">\[
+\bigl[s^2 C(s) - s c(0^-) - \dot{c}(0^-)\bigr] + 5\bigl[s C(s) - c(0^-)\bigr] + 6C(s) = 6R(s)
+\]</div> 代入 \(c(0^-) = 1,\; \dot{c}(0^-) = -1,\; R(s) = \dfrac{1}{s}\)：
+<div class="formula">\[
+(s^2 + 5s + 6)C(s) - s - (-1) - 5 = \frac{6}{s} \implies (s^2 + 5s + 6)C(s) = \frac{6}{s} + s + 4
+\]</div> 右边通分：\(\dfrac{6 + s^2 + 4s}{s} = \dfrac{s^2 + 4s + 6}{s}\)。分解分母 \(s^2 + 5s + 6 = (s+2)(s+3)\)，得
+<div class="formula">\[
+C(s) = \frac{s^2 + 4s + 6}{s(s+2)(s+3)}
+\]</div></li><li><strong>部分分式展开</strong>：设 \(C(s) = \dfrac{A}{s} + \dfrac{B}{s+2} + \dfrac{C}{s+3}\)，用遮挡法逐项计算：
+<div class="formula">\[
+\begin{aligned}
+A &amp;= \left.\frac{s^2+4s+6}{(s+2)(s+3)}\right|_{s=0} = \frac{6}{2\times 3} = 1 \\
+B &amp;= \left.\frac{s^2+4s+6}{s(s+3)}\right|_{s=-2} = \frac{4 - 8 + 6}{(-2)(1)} = \frac{2}{-2} = -1 \\
+C &amp;= \left.\frac{s^2+4s+6}{s(s+2)}\right|_{s=-3} = \frac{9 - 12 + 6}{(-3)(-1)} = \frac{3}{3} = 1
+\end{aligned}
+\]</div> 查常用变换表得输出响应：
+<div class="formula">\[
+c(t) = 1 - e^{-2t} + e^{-3t} \quad (t \ge 0)
+\]</div></li><li><strong>三项反验</strong>：</li></ol>
+<ul class="list-tight"><li>\(c(0^+) = 1 - e^0 + e^0 = 1 - 1 + 1 = 1 = c(0^-)\) ✓；</li><li>\(\dot{c}(t) = 2e^{-2t} - 3e^{-3t}\)，代入 \(t=0\) 得 \(\dot{c}(0^+) = 2 - 3 = -1 = \dot{c}(0^-)\) ✓；</li><li>\(c(\infty) = 1 - 0 + 0 = 1\)，与稳态方程 \(6c(\infty) = 6\times 1 \implies c(\infty)=1\) 完全吻合 ✓。</li></ul>
+<p><strong>关键步骤：</strong>带初值做变换时，移项把初始值放右边得到 \((s^2+4s+6)/s\)，再除以 \((s+2)(s+3)\)。</p>
+<p><strong>易错提醒：</strong>千万别忘 \(-s c(0^-) - \dot{c}(0^-)\) 里的双重负号：\(-(-1) = +1\)，与后面的 \(-5\) 合并成 \(-4\)，移到右边变 \(+4\)！</p>
+</div>
+</details>
+<details>
+<summary>第 8 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>8. （1）\(G(s) = -\dfrac{R_1 C_1 R_0 C_0 s^2 + (R_1 C_1 + R_0 C_0)s + 1}{R_0 C_1 s}\)；（2）\(G(s) = -\dfrac{2s^2 + 3s + 1}{s} = -\left(2s + 3 + \dfrac{1}{s}\right)\)</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>虚短虚断推导符号传函</strong>：理想运放反相端虚地（\(u_- = u_+ = 0\)），且 \(i_- = 0\)，故 \(G(s) = \dfrac{U_o(s)}{U_i(s)} = -\dfrac{Z_f(s)}{Z_1(s)}\)。 分别计算两团复数阻抗：
+<div class="formula">\[
+Z_1(s) = R_0 \parallel \frac{1}{C_0 s} = \frac{R_0 \cdot \dfrac{1}{C_0 s}}{R_0 + \dfrac{1}{C_0 s}} = \frac{R_0}{R_0 C_0 s + 1}
+\]</div>
+<div class="formula">\[
+Z_f(s) = R_1 + \frac{1}{C_1 s} = \frac{R_1 C_1 s + 1}{C_1 s}
+\]</div> 代入反相公式并展开分子乘积：
+<div class="formula">\[
+\begin{aligned}
+G(s) = -\frac{Z_f(s)}{Z_1(s)} &amp;= -\frac{R_1 C_1 s + 1}{C_1 s} \cdot \frac{R_0 C_0 s + 1}{R_0} \\
+&amp;= -\frac{R_1 C_1 R_0 C_0 s^2 + (R_1 C_1 + R_0 C_0)s + 1}{R_0 C_1 s}
+\end{aligned}
+\]</div></li><li><strong>单位换算与代入数值</strong>：牢记 \(1\,\mathrm{k}\Omega = 10^3\,\Omega\)，\(1\,\mu\mathrm{F} = 10^{-6}\,\mathrm{F}\)，所以相乘后单位正好是秒（\(\mathrm{s}\)）：
+<div class="formula">\[
+\begin{aligned}
+R_0 C_0 &amp;= (10 \times 10^3) \times (100 \times 10^{-6}) = 10^6 \times 10^{-6} = 1\,\mathrm{s} \\
+R_1 C_1 &amp;= (20 \times 10^3) \times (100 \times 10^{-6}) = 2 \times 10^6 \times 10^{-6} = 2\,\mathrm{s} \\
+R_0 C_1 &amp;= (10 \times 10^3) \times (100 \times 10^{-6}) = 1\,\mathrm{s}
+\end{aligned}
+\]</div> 代入符号公式：
+<div class="formula">\[
+G(s) = -\frac{(2 \times 1)s^2 + (2 + 1)s + 1}{1 \cdot s} = -\frac{2s^2 + 3s + 1}{s} = -\left(2s + 3 + \frac{1}{s}\right)
+\]</div> （可以看到该有源网络依次实现了微分 \(2s\)、比例 \(3\) 与积分 \(\frac{1}{s}\) 的线性组合输出。）</li></ol>
+<p><strong>关键步骤：</strong>先把 \(Z_1\) 与 \(Z_f\) 各自通分成单分式，再相除展开，最后统一单位算三个时间常数 \(R_0C_0, R_1C_1, R_0C_1\)。</p>
+<p><strong>易错提醒：</strong>最常错在两点——① 忘记最前面的负号；② 分母误写成 \(R_1 C_1 s\) 而非 \(R_0 C_1 s\)（注意 \(R_0\) 来自 \(Z_1\) 的分母反转，\(C_1\) 来自 \(Z_f\) 的分母）。</p>
+</div>
+</details>
+<p>---</p>
+</section>
+<section id="sec-7">
+<h2><span class="sec">SECTION 07</span>重点复习与速记</h2>
+<h3 id="kp-7-1">7.1 必背公式与结论速记表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">徽章</th>
+<th>考点项</th>
+<th>核心公式 / 结论</th>
+<th>适用前提 / 避坑</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">★</td>
+<td>常用变换对（阶跃/斜坡/指数）</td>
+<td>\(1(t) \leftrightarrow \frac{1}{s}\)；\(t \leftrightarrow \frac{1}{s^2}\)；\(e^{-at} \leftrightarrow \frac{1}{s+a}\)；\(te^{-at} \leftrightarrow \frac{1}{(s+a)^2}\)</td>
+<td>重根逆变换必乘 \(t\)</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>正弦 / 余弦变换对</td>
+<td>\(\sin\omega t \leftrightarrow \frac{\omega}{s^2+\omega^2}\)；\(\cos\omega t \leftrightarrow \frac{s}{s^2+\omega^2}\)</td>
+<td>分子是 \(\omega\) 还是 \(s\) 别写反</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>终值定理</td>
+<td>\(\lim_{t\to\infty} f(t) = \lim_{s\to 0} sF(s)\)</td>
+<td><mark>\(sF(s)\) 极点须全在左半平面</mark></td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>复数阻抗三兄弟</td>
+<td>\(Z_R = R,\; Z_L = Ls,\; Z_C = \frac{1}{Cs}\)</td>
+<td>零初始条件下直接成立</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>理想运放反相传函</td>
+<td>\(G(s) = \dfrac{U_o(s)}{U_i(s)} = -\dfrac{Z_f(s)}{Z_1(s)}\)</td>
+<td>前提：虚短 \(u_-=u_+\)、虚断 \(i_-=i_+=0\)</td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>偏差 vs 误差</td>
+<td>偏差 \(e = r - b\)；误差 = 期望输出 − 实际输出</td>
+<td>仅在<strong>单位反馈</strong>时相等</td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>零初始条件 vs 非零初值</td>
+<td>零初值直接乘 \(s^n\)；非零必减 \(s f(0^-)+\dot{f}(0^-)\)</td>
+<td>做 <code>2-10</code> 型题必须回微分方程</td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>实部 \(a&gt;0\) vs \(a&lt;0\) 幅角</td>
+<td>\(a&gt;0\) 直接 \(\arctan(b/a)\)；\(a&lt;0\) 必须补 \(\pm 180^\circ\)</td>
+<td>【计算器 DEG 模式】</td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-7-2">7.2 口诀</h3>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>变换对与阻抗口诀</strong>：脉冲是 1 阶跃 \(s\) 分一，指数正负反着记；sin 上常数 cos 上 \(s\)，重根别忘乘个 \(t\)；电阻是 \(R\) 电感 \(Ls\)，电容倒数 \(Cs\) 分一。</p></div></div>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>运放与反验口诀</strong>：虚短同压虚断零，反相负号挂头顶；反馈在上输入下，直流零频查一遍。</p></div></div>
+<h3 id="kp-7-3">7.3 最易错 4 条</h3>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>漏判终值定理前提</strong>：不检查 \(sF(s)\) 极点实部是否全小于 0 就令 \(s \to 0\)，遇到虚轴极点（等幅振荡）必算错。</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>假分式丢掉 \(\delta(t)\)</strong>：类似 <code>2-9</code> 求脉冲响应时，分子分母同次必须先拆常数 <code>1</code>，否则答案漏掉脉冲项 <mark>\(\delta(t)\)</mark>。</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>电容阻抗上下颠倒</strong>：考场紧张把 \(Z_C\) 写成 \(Cs\)——立刻默念“直流 \(s=0\) 电容断路无穷大，所以 \(s\) 在分母”。</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>单位换算少个 \(10^{-3}\)</strong>：遇到 \(\mathrm{k}\Omega\) 与 \(\mu\mathrm{F}\) 先核对 <mark>\(1\,\mathrm{k}\Omega \cdot 1\,\mu\mathrm{F} = 10^{-3}\,\mathrm{s}\)</mark>，不要直接拿 <code>10 × 100 = 1000</code>。</p></div></div>
+<h3 id="kp-7-4">7.4 考前 30 秒自问自答</h3>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：传递函数的“零初始条件”到底有哪两层？</strong> 答：加输入前 \(t=0^-\) 时，<strong>输入量及其各阶导数</strong>为零，且<strong>输出量及其各阶导数</strong>也为零（系统稳态静止）。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：自动控制系统三大基本要求是什么，谁排第一？</strong> 答：<strong>稳、准、快</strong>。<mark>稳定性是首要前提</mark>（含平稳性），准确性看稳态误差小，快速性看过渡时间短。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：闭环系统为什么不能接成正反馈？</strong> 答：正反馈会让偏差 \(r+b\) 越滚越大，控制作用顺着扰动方向火上浇油，无法纠偏。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：计算器算复数 \(Z = -1 - \mathrm{j}\) 的幅角该按出多少？</strong> 答：实部虚部皆负在第三象限，先算 \(\arctan(1) = 45^\circ\)【DEG】，再减 \(180^\circ\) 得 <mark>\(-135^\circ\)</mark>。</p></div></div>
+</section>
+<div class="footer-note">《自动控制原理》7 天 21 小时零基础冲 90 分离线讲义 · Day 1 ｜ 全部数学结果已通过 Python 独立复算并与《自动控制原理习题解析（第三版）》核对 ｜ 零外部 CDN，支持手机、平板与 A4 打印展开答案。</div>
+  </article>
+
+  <aside aria-label="本日速记">
+    <div class="side-card">
+      <h4>TODAY AT A GLANCE</h4>
+      <div class="side-title">Day 1 建模地基卡</div>
+      <p>今天只解决三件事：把微积分变成代数（拉氏变换）、看懂闭环负反馈（第 1 章）、用 KVL 与 <em>s</em> 域阻抗写出电路传函（题型①）。</p>
+      <div class="side-rule"></div>
+      <p class="side-note">建议节奏：小测 15 min → 精讲 90 min → Q1/Q2 20 min → 练习 40 min → 复盘 15 min。</p>
+    </div>
+    <div class="side-card">
+      <h4>S-DOMAIN IMPEDANCE</h4>
+      <div class="side-formula">\(Z_R = R,\; Z_L = Ls,\; Z_C = \dfrac{1}{Cs}\)</div>
+      <table class="mini-table">
+        <thead><tr><th>元件</th><th>时域伏安关系</th><th>s 域阻抗</th></tr></thead>
+        <tbody>
+          <tr><td>电阻 R</td><td>\(u = Ri\)</td><td>\(R\)</td></tr>
+          <tr><td>电感 L</td><td>\(u = L\,\mathrm{d}i/\mathrm{d}t\)</td><td>\(Ls\)</td></tr>
+          <tr><td>电容 C</td><td>\(i = C\,\mathrm{d}u/\mathrm{d}t\)</td><td>\(1/(Cs)\)</td></tr>
+        </tbody>
+      </table>
+      <p class="side-note">零初始条件下，串并联分压法则在 <em>s</em> 域直接成立。</p>
+    </div>
+    <div class="side-card">
+      <h4>IDEAL OP-AMP</h4>
+      <div class="side-formula">\(\dfrac{U_o(s)}{U_i(s)} = -\dfrac{Z_f(s)}{Z_1(s)}\)</div>
+      <p><strong>虚短：</strong>\(u_+ = u_-\)（反相接法中均等于 0）</p>
+      <p><strong>虚断：</strong>\(i_+ = i_- = 0\)（电流全走反馈支路）</p>
+      <p class="side-note">反相放大器别忘最前面的<strong>负号</strong>！</p>
+    </div>
+    <div class="side-card">
+      <h4>QUICK JUMP</h4>
+      <div class="side-title">考前 30 秒速记</div>
+      <p>含 10 对拉氏速查表、RLC/运放双口诀、最易错 4 条与闭卷自问自答。</p>
+      <p><a href="#sec-7">→ 直达第 7 节 重点复习与速记</a></p>
+    </div>
+  </aside>
+</div>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "\\[", right: "\\]", display: true},
+    {left: "$$", right: "$$", display: true},
+    {left: "\\(", right: "\\)", display: false}
+  ],
+  throwOnError: false,
+  strict: false
+});
+</script>
+</body>
+</html>

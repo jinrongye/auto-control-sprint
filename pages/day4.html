@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冲刺讲义 Day 4｜题型③ 劳斯稳定判据 + 根轨迹七条法则</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234E5739'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='16' fill='%23FCFBF7' font-family='serif'%3E%E6%8E%A7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+:root{
+  --c-bg:#F2F1EA;
+  --c-surface:#FCFBF7;
+  --c-surface-alt:#F7F6EF;
+  --c-text:#2C3027;
+  --c-muted:#6D7161;
+  --c-border:#DADBCB;
+  --c-primary:#747C5A;
+  --c-primary-strong:#4E5739;
+  --c-primary-soft:#E3E7D7;
+  --c-primary-tint:#F0F2E8;
+  --c-point:#5C6545;
+  --c-pitfall:#A36552;
+  --c-memo:#4E623F;
+  --c-example:#7B6843;
+  --c-quiz:#6A705D;
+  --c-highlight:#E6DFA8;
+  --c-table-head:#E1E5D5;
+  --c-table-stripe:#F8F7F1;
+  --shadow:0 8px 22px rgba(71,76,55,.06);
+  --radius:8px;
+  --font-serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",Georgia,serif;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"SFMono-Regular","Cascadia Code",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:var(--font-sans);font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--c-primary-strong);text-decoration:none}
+a:hover{text-decoration:underline}
+.katex{overflow-wrap:normal;word-break:normal;font-size:1.03em}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:6px 2px;margin:.35em 0}
+.katex-display>.katex{white-space:nowrap}
+.masthead{border-bottom:1px solid var(--c-border);background:var(--c-surface)}
+.masthead-inner{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.12em;font-weight:700;color:var(--c-primary-strong)}
+.brand-seal{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--c-primary-strong);border-radius:50%;font-family:var(--font-serif);font-size:15px;letter-spacing:0}
+.issue{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-muted)}
+.hero-wrap{max-width:1180px;margin:0 auto;padding:38px 28px 30px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:34px;align-items:center}
+.hero-num{font-family:var(--font-serif);font-size:132px;line-height:.85;color:var(--c-primary);letter-spacing:-.06em;border-right:1px solid var(--c-border);padding-right:24px}
+.hero-num span{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--c-muted);margin-top:14px;padding-left:6px}
+.hero-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;color:var(--c-muted);margin:0 0 10px}
+h1{font-family:var(--font-serif);font-size:clamp(28px,3.8vw,44px);line-height:1.25;margin:0 0 12px;color:#252C1F;font-weight:700}
+.lede{font-size:15.5px;color:var(--c-muted);margin:0 0 16px;max-width:680px}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px}
+.meta{font-size:12.5px;color:#49513A;background:rgba(255,255,255,.55);border:1px solid var(--c-border);padding:4px 10px;border-radius:4px}
+.navbar{position:sticky;top:0;z-index:25;background:rgba(242,241,234,.95);backdrop-filter:blur(10px);border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border)}
+.navbar-inner{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.navbar-inner::-webkit-scrollbar{display:none}
+.navbar a{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--c-muted);padding:13px 14px;white-space:nowrap;border-bottom:2px solid transparent}
+.navbar a:hover{color:var(--c-primary-strong);text-decoration:none;background:rgba(255,255,255,.35)}
+.navbar a.active{color:var(--c-primary-strong);border-bottom-color:var(--c-primary)}
+.navbar a.recap-link{color:var(--c-example);font-weight:700}
+.layout{max-width:1180px;margin:0 auto;padding:36px 28px 84px;display:grid;grid-template-columns:minmax(0,780px) 292px;gap:42px;align-items:start;justify-content:center}
+article{min-width:0}
+section{scroll-margin-top:74px;margin-bottom:48px}
+h2{font-family:var(--font-serif);font-size:27px;line-height:1.3;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid var(--c-primary-strong);color:#252E1F;display:flex;align-items:baseline;gap:12px;scroll-margin-top:74px}
+h2 .sec{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-primary);font-weight:500}
+h3{font-size:18.5px;margin:34px 0 10px;color:#303A27;line-height:1.45;font-weight:700;scroll-margin-top:74px}
+h3:first-of-type{margin-top:4px}
+h4{font-size:16.5px;margin:20px 0 8px;color:#3A442F;line-height:1.5}
+p{margin:0 0 13px}
+.callout{margin:16px 0 20px;padding:13px 16px 13px 18px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);border-radius:0 4px 4px 0;min-width:0;max-width:100%}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin-bottom:0}
+.callout .callout-label{display:inline-block;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--c-point);padding:2px 7px;margin-right:8px;border-radius:2px;vertical-align:1px}
+.callout.pitfall{background:#FBF3EF;border-left-color:var(--c-pitfall)}
+.callout.pitfall .callout-label{background:var(--c-pitfall)}
+.callout.memo{background:#F3F7EF;border-left-color:var(--c-memo)}
+.callout.memo .callout-label{background:var(--c-memo)}
+.formula{margin:14px 0;padding:10px 14px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-primary);text-align:center;color:#303C27;overflow-x:auto;overflow-y:hidden;white-space:normal;max-width:100%;line-height:1.6}
+.mother{margin:22px 0 26px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-example);border-radius:4px;padding:0 0 2px;box-shadow:var(--shadow);min-width:0;max-width:100%}
+.mother-head{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 18px 10px;border-bottom:1px dashed var(--c-border);background:#FBF9F2}
+.tag{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;background:var(--c-example);color:#fff;padding:3px 8px;border-radius:2px}
+.source{font-family:var(--font-mono);font-size:11.5px;color:var(--c-muted);letter-spacing:.02em}
+.mother-body{padding:16px 18px 18px;min-width:0}
+.mother-body p{margin:0 0 9px}
+.field-label{margin:0 0 4px!important}
+.steps{margin:8px 0 14px;padding-left:22px}
+.steps li{margin:8px 0;min-width:0}
+.answer-final{margin:14px 0;padding:11px 14px;border-left:3px solid var(--c-memo);background:var(--c-primary-soft);color:#2E3D28;font-weight:700;overflow-x:auto}
+.self-check{margin:10px 0 0!important;padding:9px 11px;background:var(--c-surface-alt);border:1px dashed var(--c-border);font-size:13.5px;color:var(--c-muted)}
+.score-point{margin:8px 0 6px!important;padding:8px 11px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);font-size:14.5px}
+.figure{margin:20px 0 24px;padding:16px 12px 12px;background:var(--c-surface);border:1px solid var(--c-border);text-align:center;overflow-x:auto;max-width:100%}
+.figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.figcaption,figcaption{font-size:12.5px;color:var(--c-muted);margin-top:8px;line-height:1.6}
+figcaption strong{color:var(--c-primary-strong)}
+.table-caption{font-size:13px;color:var(--c-muted);margin:18px 0 -8px;font-family:var(--font-mono);letter-spacing:.02em}
+.table-wrap{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--c-border);border-radius:4px;background:var(--c-surface);max-width:100%}
+table.striped{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55}
+table.striped th{background:var(--c-table-head);color:#313B26;text-align:left;font-size:13px;letter-spacing:.03em;padding:10px 13px;border-bottom:2px solid #BFC6AE;white-space:nowrap}
+table.striped td{padding:9px 13px;border-bottom:1px solid #E7E7DA;vertical-align:top}
+table.striped tbody tr:nth-child(even){background:var(--c-table-stripe)}
+table.striped tbody tr:last-child td{border-bottom:0}
+.num{text-align:right!important;font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.time-table td:first-child,.time-table th:first-child{white-space:nowrap}
+.list-tight{margin:4px 0 14px;padding-left:20px}
+.list-tight li{margin:5px 0}
+.quiz{margin:14px 0;padding:14px 16px;background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-quiz);border-radius:2px;min-width:0;max-width:100%}
+.quiz-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.qno{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#fff;background:var(--c-quiz);padding:2px 6px;border-radius:2px}
+.qtag{font-family:var(--font-mono);font-size:11px;color:var(--c-muted);border:1px solid var(--c-border);padding:1px 7px;border-radius:2px;background:var(--c-surface-alt)}
+.qtag.bonus{color:#fff;background:var(--c-example);border-color:var(--c-example);font-weight:700}
+.quiz p{margin:0 0 5px}
+.quiz-options{font-size:14.5px}
+.hint{font-size:12.5px;color:var(--c-muted)}
+details{margin:11px 0;background:var(--c-surface);border:1px solid var(--c-border);border-radius:3px;min-width:0;max-width:100%}
+details summary{cursor:pointer;list-style:none;padding:12px 15px;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c-primary-strong);font-size:14.5px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--c-primary);font-size:12px}
+details[open] summary::before{content:"▾"}
+.details-body{padding:13px 16px;border-top:1px dashed var(--c-border);min-width:0}
+.details-body p:last-child{margin-bottom:0}
+.check-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--c-border)}
+.check-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--c-border)}
+.check-list input{margin-top:6px;accent-color:var(--c-primary);width:16px;height:16px;flex:0 0 auto}
+#sec-7 h2{border-bottom-color:var(--c-example)}
+#sec-7 h2 .sec{color:var(--c-example)}
+.recap-item{position:relative;margin:14px 0;padding:13px 16px 13px 50px;background:var(--c-surface);border:1px solid var(--c-border);border-left:4px solid var(--c-memo);border-radius:4px 8px 8px 4px;min-width:0;max-width:100%}
+.recap-item p{margin:0 0 6px}
+.recap-item p:last-child{margin-bottom:0}
+.recap-sym{position:absolute;left:14px;top:12px;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;background:var(--c-memo);line-height:1}
+.recap-item.recap-must{border-left-color:var(--c-memo);background:#F3F7EF}
+.recap-item.recap-must .recap-sym{background:var(--c-memo)}
+.recap-item.recap-confuse{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-confuse .recap-sym{background:var(--c-pitfall)}
+.recap-item.recap-mnemonic{border-left-color:var(--c-example);background:#FBF9F2}
+.recap-item.recap-mnemonic .recap-sym{background:var(--c-example)}
+.recap-item.recap-qa{border-left-color:var(--c-point);background:var(--c-primary-tint)}
+.recap-item.recap-qa .recap-sym{background:var(--c-point)}
+.recap-item.recap-pitfall{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-pitfall .recap-sym{background:var(--c-pitfall)}
+#sec-7 .table-wrap table.striped td:first-child{font-weight:700;color:var(--c-memo);white-space:nowrap}
+#sec-7 .recap-item strong{color:#2E3D28}
+code{font-family:var(--font-mono);font-size:.9em;background:#EEEEDF;padding:1px 4px;border-radius:2px}
+mark{background:var(--c-highlight);padding:0 2px;border-radius:2px}
+aside{position:sticky;top:74px;display:flex;flex-direction:column;gap:16px}
+.side-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:5px;padding:16px 16px 15px;box-shadow:var(--shadow)}
+.side-card h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;color:var(--c-primary);margin:0 0 10px;text-transform:uppercase}
+.side-title{font-family:var(--font-serif);font-size:18px;line-height:1.35;color:#2B3524;margin:0 0 10px}
+.side-formula{font-size:14.5px;text-align:center;padding:10px 6px;background:var(--c-primary-tint);border:1px dashed #CDD3BD;margin:8px 0 10px;overflow-x:auto}
+.side-card p{font-size:13.5px;line-height:1.7;margin:0 0 8px}
+.side-card p:last-child{margin-bottom:0}
+.mini-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.mini-table th,.mini-table td{padding:6px 4px;border-bottom:1px solid #E5E6D8;text-align:left}
+.mini-table th{font-weight:700;color:#4C563E;background:transparent}
+.mini-table td:last-child,.mini-table th:last-child{text-align:right;font-family:var(--font-mono)}
+.side-rule{height:1px;background:var(--c-border);margin:10px 0}
+.side-note{font-size:12.5px;color:var(--c-muted)}
+.footer-note{margin-top:40px;padding:15px 17px;border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);font-size:12.5px;color:var(--c-muted)}
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:26px 22px 64px}
+  aside{position:static;order:-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .side-card:first-child{grid-column:1/-1}
+  .hero-wrap{grid-template-columns:120px minmax(0,1fr);gap:22px;padding:28px 22px 24px}
+  .hero-num{font-size:92px;padding-right:16px}
+  .masthead-inner,.navbar-inner{padding-left:22px;padding-right:22px}
+}
+@media (max-width:720px){
+  body{font-size:15.5px;line-height:1.8;overflow-x:clip}
+  .layout,article,aside,.side-card,.table-wrap,.mother,.quiz,.callout,.recap-item{min-width:0;max-width:100%}
+  code{overflow-wrap:anywhere;word-break:break-word}
+  .katex{overflow-wrap:normal;word-break:normal;font-size:.98em}
+  h1,.lede{max-width:100%;overflow-wrap:anywhere}
+  .hero-wrap{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 16px 20px}
+  .hero-num{font-size:64px;border-right:0;border-bottom:1px solid var(--c-border);padding:0 0 8px;width:100%}
+  .hero-num span{display:inline;font-size:13px;font-family:var(--font-mono);letter-spacing:.1em;margin:0 0 0 10px;padding-left:0;vertical-align:middle}
+  .masthead-inner{padding:10px 16px}.issue{display:none}
+  .navbar-inner{padding:0 12px}
+  .navbar a{padding:11px 10px;font-size:11px}
+  .layout{padding:20px 16px 52px}
+  aside{grid-template-columns:1fr}
+  h2{font-size:22px;flex-direction:column;gap:4px}
+  h3{font-size:17px}
+  .mother-body{padding:14px 14px 16px}
+  table.striped{font-size:13.5px}
+  table.striped th,table.striped td{padding:8px 9px}
+  .formula{padding:9px 8px}
+  .recap-item{padding:12px 12px 12px 46px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.55}
+  .masthead,.navbar,aside{display:none!important}
+  .hero-wrap{display:block;padding:0 0 14px;max-width:none}
+  .hero-num{display:none}
+  .layout{display:block;max-width:none;padding:0}
+  section{margin-bottom:20px;break-inside:auto}
+  .mother,.formula,.figure,.table-wrap,.quiz,.side-card,.recap-item{box-shadow:none}
+  details{display:block!important;break-inside:auto}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  details>*:not(summary){display:block!important}
+  details summary{display:none!important}
+  .details-body{display:block!important;border-top:0;padding:8px 12px}
+  h2,h3{break-after:avoid}
+  tr,.figure,.formula,.recap-item{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+.home-back{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--c-primary-strong);border:1px solid var(--c-border);background:var(--c-primary-tint);padding:4px 10px;border-radius:4px;white-space:nowrap;text-decoration:none}.home-back:hover{background:var(--c-primary-soft);text-decoration:none}@media print{.home-back{display:none!important}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="brand-seal">控</span><span>自动控制原理 · 7 天 90 分冲刺讲义</span></div>
+    <a class="home-back" href="../index.html">← 返回目录</a>
+    <div class="issue">VOL. 04 / 2027-01-01 / 橄榄手册</div>
+  </div>
+</header>
+
+<div class="hero-wrap">
+  <div class="hero-num">04<span>DAY / 07</span></div>
+  <div>
+    <p class="hero-kicker">DAY 4 / 7 · 橄榄手册 · 90 分冲刺</p>
+    <h1>题型③ 劳斯稳定判据 + 根轨迹七条法则</h1>
+    <p class="lede">攻克计算题主力题型③：用“十字交叉相乘”零失误列写劳斯表，吃透首列零与全零行两大特殊情形并逆求稳定参数与临界振荡频率；同时打通第 4 章根轨迹幅值/相角条件与七条绘制法则，完整演练例 4-1。</p>
+    <div class="meta-row">
+      <span class="meta">日期：2027-01-01</span>
+      <span class="meta">范围：第 3 章（下）+ 第 4 章（上）</span>
+      <span class="meta">用时：180 min</span>
+      <span class="meta">练习：8 题（概念 2 + 计算 6）</span>
+      <span class="meta">简答：Q6</span>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="章节导航">
+  <div class="navbar-inner">
+    <a href="#sec-0" class="active">00 / 本日导航</a>
+    <a href="#sec-1">01 / 核心考点与母题</a>
+    <a href="#sec-2">02 / 简答必背</a>
+    <a href="#sec-3">03 / 易错与技巧</a>
+    <a href="#sec-4">04 / 限时练习</a>
+    <a href="#sec-5">05 / 闭卷复盘</a>
+    <a href="#sec-6">06 / 答案与解析</a>
+    <a href="#sec-7" class="recap-link">07 / 重点复习速记</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <article>
+<section id="sec-0">
+<h2><span class="sec">SECTION 00</span>本日导航</h2>
+<p>今天我们攻克《自动控制原理》前半程最“划算”的两大块内容：一是<strong>劳斯稳定判据（题型③，12 分计算主力）</strong>，只要会小学加减乘除的“十字交叉相乘”就能拿满步骤分；二是<strong>根轨迹七条绘制法则</strong>，它把抽象的高阶特征方程变成 \(s\) 平面上看得见的曲线，为 Day 5 的实战做题法打下全部地基。</p>
+<h3 id="kp-0-1">0.1 时间分配与回炉小测</h3>
+<div class="table-wrap"><table class="striped time-table">
+<thead><tr>
+<th>时段</th>
+<th class="num">用时</th>
+<th>学习任务</th>
+<th>达标动作</th>
+</tr></thead><tbody>
+<tr>
+<td>0–15 min</td>
+<td class="num">15 min</td>
+<td>回炉小测（Day 3 二阶指标与稳态误差）</td>
+<td>闭卷答完 5 道快问，卡壳立刻翻 Day 3</td>
+</tr>
+<tr>
+<td>15–105 min</td>
+<td class="num">90 min</td>
+<td>精讲考点 <code>1.1</code>～<code>1.4</code> 及 5 道母题</td>
+<td>每讲完一题，盖住解答独立重排劳斯表/七步</td>
+</tr>
+<tr>
+<td>105–125 min</td>
+<td class="num">20 min</td>
+<td>简答模板 Q6 背诵与 30 秒复述</td>
+<td>完整背出末句与两类特殊情形处理法</td>
+</tr>
+<tr>
+<td>125–165 min</td>
+<td class="num">40 min</td>
+<td>闭卷限时练习（共 8 题）</td>
+<td>不翻前文，标明计算器模式逐题作答</td>
+</tr>
+<tr>
+<td>165–180 min</td>
+<td class="num">15 min</td>
+<td>核对第 6 节解析 + 速览第 7 节</td>
+<td>订正错因，勾选第 5 节复盘清单</td>
+</tr>
+</tbody></table></div>
+<p><strong>回炉小测（5 分钟自检，不计分）</strong>：</p>
+<ol class="list-tight"><li>标准欠阻尼二阶系统 \(\dfrac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}\) 的超调量 \(\sigma\%\) 公式是什么？只取决于哪个参数？（参考：\(\sigma\% = e^{-\pi\zeta/\sqrt{1-\zeta^2}} \times 100\%\)，只取决于阻尼比 \(\zeta\)。）</li><li>\(\pm 5\%\) 与 \(\pm 2\%\) 误差带下的调节时间 \(t_s\) 估算公式分别是什么？（参考：\(\frac{3.5}{\zeta\omega_n}\) 与 \(\frac{4.4}{\zeta\omega_n}\)，部分教材取 \(\frac{3}{\zeta\omega_n}\) 和 \(\frac{4}{\zeta\omega_n}\)，注意题目要求。）</li><li>单位负反馈系统求稳态误差 \(e_{ss}\) 前，<strong>第一步必须先做什么</strong>？（参考：先判断闭环系统是否稳定，不稳定不能套终值定理。）</li><li>0 型、I 型、II 型系统在单位阶跃输入 \(1(t)\) 下的稳态误差分别是多少？（参考：\(\frac{1}{1+K_p}\)、\(0\)、\(0\)。）</li><li>复数 \(s = -1 + \mathrm{j}\sqrt{3}\) 位于第几象限？它到原点连线与实轴正方向的夹角是多少度？（参考：第二象限，\(120^\circ\)，【计算器 DEG 模式】。）</li></ol>
+<h3 id="kp-0-2">0.2 今日必会题型</h3>
+<ul class="list-tight"><li><strong>劳斯表正用</strong>：会排奇数次/偶数次交错行，用“十字交叉相乘”零失误算到 \(s^0\) 行，并由第一列变号次数判断右半平面根数。</li><li><strong>劳斯两大特殊情形</strong>：首列元素为零（其余不全为零）时掌握 \(\varepsilon\) 法与乘 \((s+a)\) 法；全零行出现时掌握“上一行建辅助方程 \(F(s)=0\) → 求导替代 → 求解对称根/纯虚根”。</li><li><strong>劳斯判据逆用</strong>：从<strong>闭环特征方程</strong>出发，列不等式组求稳定参数 \(K\) 或 \(\tau\) 的范围，并求临界增益 \(K_{\mathrm{cr}}\) 与临界振荡频率 \(\omega_c\)。</li><li><strong>根轨迹七条法则</strong>：理解根轨迹方程的幅值条件与相角条件，逐条掌握七条绘制法则，并完整独立完成 <code>例 4-1</code> 的七步计算与作图。</li></ul>
+<h3 id="kp-0-3">0.3 验收标准</h3>
+<ul class="list-tight"><li>闭卷默写劳斯表 \(b_1, b_2, c_1\) 十字交叉相乘公式，并独立算对 <code>3-11</code> 与 <code>3-12</code> 全部小题。</li><li>闭卷背出简答 <strong>Q6</strong>（特别是最后一句：<mark>第一列变号次数等于特征根在 \(s\) 右半平面的个数</mark>）及两类特殊情形处理法。</li><li>能正确写出闭环特征方程并逆求 <code>3-13</code>、<code>3-14</code> 的稳定参数范围，以及由 \(s^2\) 行辅助方程算出临界振荡频率 \(\omega_c\)。</li><li>独立默写根轨迹七条法则关键公式，完整完成 <code>例 4-1</code> 七步推导与概略草图绘制。</li><li>限时练习 8 题得分率 <strong>≥80%</strong>。</li></ul>
+<h3 id="kp-0-4">0.4 术语与符号约定表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th>符号/术语</th>
+<th>含义</th>
+<th>本讲义写法说明</th>
+</tr></thead><tbody>
+<tr>
+<td>\(D(s) = 0\)</td>
+<td>闭环系统特征方程</td>
+<td>首项系数先整理为 \(a_0 &gt; 0\)</td>
+</tr>
+<tr>
+<td>\(\varepsilon \to 0^+\)</td>
+<td>极小正数（首列零替代法）</td>
+<td>只用来判断正负号，不代入实际工程取值</td>
+</tr>
+<tr>
+<td>\(F(s) = 0\)</td>
+<td>全零行上一行构成的辅助方程</td>
+<td>次数一般为偶数，解出对称根/纯虚根</td>
+</tr>
+<tr>
+<td>\(K^*\)</td>
+<td>开环根轨迹增益</td>
+<td>零极点首一标准形式分子前的总系数</td>
+</tr>
+<tr>
+<td>\(K\)</td>
+<td>开环增益（尾一标准型）</td>
+<td>与 \(K^*\) 的关系取决于时间常数乘积</td>
+</tr>
+<tr>
+<td>\(p_i,\; z_j\)</td>
+<td>开环极点（\(\times\)）与开环零点（\(\circ\)）</td>
+<td>共 \(n\) 个极点、\(m\) 个有限零点（通常 \(n \ge m\)）</td>
+</tr>
+<tr>
+<td>\(\sigma_a,\; \varphi_a\)</td>
+<td>渐近线与实轴交点及倾角</td>
+<td>\(\varphi_a\) 以实轴正方向逆时针量度</td>
+</tr>
+<tr>
+<td>\(d\)</td>
+<td>根轨迹在实轴上的分离点或会合点</td>
+<td>解出后必须回到实轴根轨迹区间内检验</td>
+</tr>
+<tr>
+<td>\(\omega_c\)</td>
+<td>临界等幅振荡角频率（虚轴交点纵坐标）</td>
+<td>单位 \(\mathrm{rad/s}\)，对应纯虚根 \(s = \pm \mathrm{j}\omega_c\)</td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-0-5">0.5 素材依据清单</h3>
+<ul class="list-tight"><li>教材：《自动控制原理》（胡寿松，第 7 版）第 3 章 3.5 节（劳斯稳定判据及特殊情形、例题）、第 4 章 4.1～4.2 节（根轨迹方程、七条基本法则与例 4-1）。</li><li>课堂重点图 OCR：<code>图片版本资料/课堂重点/df6d5002f7dc91ac7ed96c7209768c54_md/df6d5002f7dc91ac7ed96c7209768c54.md</code>（劳斯表与判据表述）、<code>2db23edc2a942230fc3fec1f7ed1940b_md/2db23edc2a942230fc3fec1f7ed1940b.md</code>（例 4-1 根轨迹）。</li><li>课程 PPT：<code>md版本资料/上课的md/10.md</code>（根轨迹法则 1～8 核对）。</li><li>答案核对：<code>md版本资料/答案md/答案1.md</code>（<code>3-11</code>、<code>3-12</code>、<code>3-13</code>、<code>3-14</code>，已对照《自动控制原理习题解析（第三版）》并用 Python 独立复算）。</li></ul>
+<p>---</p>
+</section>
+<section id="sec-1">
+<h2><span class="sec">SECTION 01</span>核心考点与母题</h2>
+<h3 id="kp-1-1">1.1 稳定性充要条件与标准劳斯表正用</h3>
+<p><strong>一句话</strong>：劳斯表就像“不解方程的体检表”，把系数排成三角形做十字交叉相乘，盯紧第一列有没有变号就知稳不稳。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>为什么不用直接求根？</strong> 线性定常系统稳定的<strong>充分必要条件</strong>是：<strong>闭环特征方程 \(D(s) = 0\) 的全部特征根都具有负实部</strong>（即全落在 \(s\) 左半平面）。一阶、二阶方程还能手解，三阶以上手算求根几乎不可能。1877 年劳斯（Routh）发明了一种只用系数加减乘除就能判断“有几个根跑到右半平面”的表格法。</li></ol>
+<ol class="list-tight"><li><strong>先查必要条件（3 秒排雷）</strong>： 先把闭环特征方程按降幂排好，并确保首项系数 \(a_0 &gt; 0\)（若 \(a_0 &lt; 0\)，先两边同乘 \(-1\)）：</li></ol>
+<div class="formula">\[
+D(s) = a_0 s^n + a_1 s^{n-1} + a_2 s^{n-2} + \cdots + a_{n-1} s + a_n = 0 \quad (a_0 &gt; 0)
+\]</div>
+<ul class="list-tight"><li><strong>必要条件</strong>：所有系数 \(a_0, a_1, \dots, a_n\) 必须<strong>全部存在（不缺项）且全部大于零（同号）</strong>。</li><li><strong>重要区分</strong>：缺项或有负系数 → <strong>立刻判不稳定</strong>（不用列劳斯表！但若题目问“右半平面有几个根”，<strong>仍必须列劳斯表</strong>）；系数全正 → <strong>不一定稳定</strong>（仅必要非充分，例如三阶及以上系统），必须继续列劳斯表！</li></ul>
+<ol class="list-tight"><li><strong>标准劳斯表怎么排、怎么算？（十字交叉相乘）</strong></li></ol>
+<ul class="list-tight"><li><strong>第 1 行（\(s^n\) 行）</strong>：按“隔一个取一个”填入 \(a_0,\; a_2,\; a_4,\; \dots\)（奇数位系数）。</li><li><strong>第 2 行（\(s^{n-1}\) 行）</strong>：填入 \(a_1,\; a_3,\; a_5,\; \dots\)（偶数位系数）。不够对齐的空位一律补 <code>0</code>。</li><li><strong>从第 3 行开始</strong>，每一行都只用它<strong>紧挨着的上一行</strong>和<strong>上两行</strong>算出来，公式是“<strong>左下乘右上，减去左上乘右下，再除以左下</strong>”：</li></ul>
+<div class="formula">\[
+b_1 = \frac{a_1 a_2 - a_0 a_3}{a_1}, \qquad b_2 = \frac{a_1 a_4 - a_0 a_5}{a_1}, \qquad b_3 = \frac{a_1 a_6 - a_0 a_7}{a_1}
+\]</div>
+<div class="formula">\[
+c_1 = \frac{b_1 a_3 - a_1 b_2}{b_1}, \qquad c_2 = \frac{b_1 a_5 - a_1 b_3}{b_1}
+\]</div>
+<ul class="list-tight"><li><strong>一个超实用防错性质</strong>：用任意一个<strong>正数</strong>同乘或同除某一行，<strong>不改变</strong>第一列各数的符号（只改大小，不改号！），遇到大整数或分数时可以先把那一行约分，算得飞快且不易错。但<strong>严禁乘负数</strong>，否则会翻转符号！</li><li><strong>最后检查</strong>：一路算到 \(s^0\) 行，第 \(s^0\) 行一定只剩 1 个数，且它<strong>精确等于特征方程常数项 \(a_n\)</strong>（如果不是 \(a_n\)，前面一定算错了！）。</li></ul>
+<ol class="list-tight"><li><strong>劳斯稳定判据核心结论</strong>：</li></ol>
+<aside class="callout memo">
+<p><span class="callout-label">必背</span>系统稳定的充分必要条件是：<strong>劳斯表第一列各元素全部为正（均大于零）</strong>。若第一列出现负数，系统不稳定；且<mark>第一列元素符号改变的次数，等于特征方程在 \(s\) 右半平面的根的个数</mark>。</p>
+</aside>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 275" role="img" aria-labelledby="t1 d1">
+  <title id="t1">劳斯表十字交叉相乘计算记忆图</title>
+  <desc>展示劳斯表前四行排布、第一列判稳区域以及用左下乘右上减左上乘右下再除以左下的十字交叉公式计算 b1 与 b2 的过程。</desc>
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="275" rx="8" fill="#FCFBF7" stroke="#DCD8CA" stroke-width="1"/>
+  <!-- 左侧：劳斯表结构 -->
+  <text x="26" y="29" font-size="14" font-weight="700" fill="#2C3027">劳斯表结构（盯紧第一列！）</text>
+  <!-- 第一列高亮带 -->
+  <rect x="82" y="42" width="66" height="196" rx="6" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="115" y="254" font-size="12" font-weight="700" fill="#4E5739" text-anchor="middle">判稳关键列</text>
+  <!-- 表头横线与竖线 -->
+  <line x1="74" y1="44" x2="74" y2="232" stroke="#6D7161" stroke-width="1.4"/>
+  <!-- s 幂次标签 -->
+  <text x="64" y="70" font-size="13" font-weight="700" fill="#4E5739" text-anchor="end">sⁿ</text>
+  <text x="64" y="114" font-size="13" font-weight="700" fill="#4E5739" text-anchor="end">sⁿ⁻¹</text>
+  <text x="64" y="158" font-size="13" font-weight="700" fill="#4E5739" text-anchor="end">sⁿ⁻²</text>
+  <text x="64" y="202" font-size="13" font-weight="700" fill="#4E5739" text-anchor="end">sⁿ⁻³</text>
+  <!-- 单元格数值 -->
+  <text x="115" y="70" font-size="15" font-weight="700" fill="#2C3027" text-anchor="middle">a₀</text>
+  <text x="210" y="70" font-size="15" font-weight="700" fill="#2C3027" text-anchor="middle">a₂</text>
+  <text x="305" y="70" font-size="15" font-weight="700" fill="#2C3027" text-anchor="middle">a₄</text>
+  <text x="368" y="70" font-size="14" fill="#6D7161" text-anchor="middle">…</text>
+
+  <text x="115" y="114" font-size="15" font-weight="700" fill="#2C3027" text-anchor="middle">a₁</text>
+  <text x="210" y="114" font-size="15" font-weight="700" fill="#2C3027" text-anchor="middle">a₃</text>
+  <text x="305" y="114" font-size="15" font-weight="700" fill="#2C3027" text-anchor="middle">a₅</text>
+  <text x="368" y="114" font-size="14" fill="#6D7161" text-anchor="middle">…</text>
+
+  <text x="115" y="158" font-size="15" font-weight="700" fill="#4E5739" text-anchor="middle">b₁</text>
+  <text x="210" y="158" font-size="15" font-weight="700" fill="#7B6843" text-anchor="middle">b₂</text>
+  <text x="305" y="158" font-size="14" fill="#6D7161" text-anchor="middle">b₃</text>
+  <text x="368" y="158" font-size="14" fill="#6D7161" text-anchor="middle">…</text>
+
+  <text x="115" y="202" font-size="15" font-weight="700" fill="#2C3027" text-anchor="middle">c₁</text>
+  <text x="210" y="202" font-size="14" fill="#6D7161" text-anchor="middle">c₂</text>
+  <text x="305" y="202" font-size="14" fill="#6D7161" text-anchor="middle">…</text>
+  <!-- 十字交叉箭头 (计算 b1) -->
+  <line x1="128" y1="104" x2="196" y2="73" stroke="#4E5739" stroke-width="2" marker-end="url(#arr1)"/>
+  <line x1="128" y1="73" x2="196" y2="104" stroke="#A36552" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arr1r)"/>
+  <text x="162" y="61" font-size="12" font-weight="700" fill="#4E5739" text-anchor="middle">＋</text>
+  <text x="162" y="128" font-size="12" font-weight="700" fill="#A36552" text-anchor="middle">－</text>
+  <!-- 行分割线 -->
+  <line x1="74" y1="130" x2="386" y2="130" stroke="#DCD8CA" stroke-width="1"/>
+  <line x1="74" y1="175" x2="386" y2="175" stroke="#DCD8CA" stroke-width="1"/>
+  <text x="245" y="228" font-size="12" fill="#6D7161" text-anchor="middle">排到 s⁰ 行只剩 1 项，必等于常数项 aₙ</text>
+  <!-- 右侧：记忆口诀与算式卡片 -->
+  <rect x="412" y="42" width="286" height="202" rx="8" fill="#F0F2E8" stroke="#747C5A" stroke-width="1.3"/>
+  <text x="430" y="68" font-size="14" font-weight="700" fill="#2C3027">算 b₁ 的“Z 字倒交叉”口诀</text>
+  <rect x="430" y="80" width="250" height="44" rx="5" fill="#FCFBF7" stroke="#DCD8CA"/>
+  <text x="555" y="107" font-size="14" font-weight="700" fill="#4E5739" text-anchor="middle">b₁ = ( a₁·a₂ − a₀·a₃ ) / a₁</text>
+  <rect x="430" y="133" width="250" height="44" rx="5" fill="#FCFBF7" stroke="#DCD8CA"/>
+  <text x="555" y="160" font-size="14" font-weight="700" fill="#7B6843" text-anchor="middle">b₂ = ( a₁·a₄ − a₀·a₅ ) / a₁</text>
+  <text x="430" y="199" font-size="12.5" fill="#4E5739">● 实线（＋）：左下 × 右上</text>
+  <text x="430" y="218" font-size="12.5" fill="#A36552">● 虚线（－）：左上 × 右下</text>
+  <text x="430" y="236" font-size="12.5" fill="#2C3027">● 分母永远是：上一行第 1 列</text>
+</svg>
+<figcaption><strong>图 1｜劳斯表“十字交叉相乘”计算记忆图</strong> 永远用左侧第 1 列（支点列）和右侧目标列交叉相乘；分母固定为紧挨上一行的首列元素。</figcaption>
+</figure>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li><strong>常见问法</strong>：“试判别系统稳定性，并确定系统在 \(s\) 右半平面的特征根个数。”</li><li><strong>分步给分细则</strong>（通常 12 分）：①写出/确认闭环特征方程 \(a_0&gt;0\) 并检查系数（2 分）；②正确排列前两行 \(s^n, s^{n-1}\)（2 分）；③逐行正确算出到 \(s^0\) 行（5 分）；④明确写出第一列符号变化次数及稳定结论（3 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：（<code>课堂重点图 劳斯表 + 教材课后题 3-11，已对照习题解析第三版</code>）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>已知系统的特征方程为</p>
+<div class="formula">\[
+3s^4 + 10s^3 + 5s^2 + s + 2 = 0
+\]</div>
+<p>试用劳斯稳定判据确定系统的稳定性，并指出系统在 \(s\) 右半平面有几个特征根。</p>
+<p><strong>思路：</strong>先看各项系数 \(3, 10, 5, 1, 2\) 全正不缺项——说明<strong>必要条件满足</strong>，但 4 阶系统不能直接判稳，必须列劳斯表。按奇数位/偶数位排好 \(s^4\) 与 \(s^3\) 行，用十字交叉公式算到 \(s^0\) 行，再数第一列变号次数。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li>整理检查：\(a_0 = 3 &gt; 0\)，各项系数 \(3, 10, 5, 1, 2\) 均大于零且不缺项，满足稳定必要条件，需列劳斯表进一步判定。</li><li>排列前两行（空位补 <code>0</code>）：</li></ol>
+<ul class="list-tight"><li>\(s^4\) 行：\(3,\quad 5,\quad 2\)</li><li>\(s^3\) 行：\(10,\quad 1,\quad 0\)</li></ul>
+<ol class="steps"><li>逐行计算（严格展开分数，不跳步）：</li></ol>
+<ul class="list-tight"><li>\(s^2\) 行第 1 列：</li></ul>
+<div class="formula">\[
+b_1 = \frac{10 \times 5 - 3 \times 1}{10} = \frac{50 - 3}{10} = \frac{47}{10}
+\]</div>
+<ul class="list-tight"><li>\(s^2\) 行第 2 列：</li></ul>
+<div class="formula">\[
+b_2 = \frac{10 \times 2 - 3 \times 0}{10} = \frac{20}{10} = 2
+\]</div>
+<ul class="list-tight"><li>\(s^1\) 行第 1 列：</li></ul>
+<div class="formula">\[
+c_1 = \frac{\frac{47}{10} \times 1 - 10 \times 2}{\frac{47}{10}} = \frac{\frac{47 - 200}{10}}{\frac{47}{10}} = -\frac{153}{47}
+\]</div>
+<ul class="list-tight"><li>\(s^0\) 行第 1 列：</li></ul>
+<div class="formula">\[
+d_1 = \frac{\left(-\frac{153}{47}\right) \times 2 - \frac{47}{10} \times 0}{-\frac{153}{47}} = 2
+\]</div>
+<p>（验证：\(d_1 = 2\) 恰好等于常数项 \(a_4 = 2\)，计算无误！）</p>
+<ol class="steps"><li>汇总完整劳斯表：</li></ol>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">幂次</th>
+<th class="num">第 1 列</th>
+<th class="num">第 2 列</th>
+<th class="num">第 3 列</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">\(s^4\)</td>
+<td class="num">\(3\)（\(+\)）</td>
+<td class="num">\(5\)</td>
+<td class="num">\(2\)</td>
+</tr>
+<tr>
+<td class="num">\(s^3\)</td>
+<td class="num">\(10\)（\(+\)）</td>
+<td class="num">\(1\)</td>
+<td class="num">\(0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^2\)</td>
+<td class="num">\(\dfrac{47}{10}\)（\(+\)）</td>
+<td class="num">\(2\)</td>
+<td class="num">\(0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^1\)</td>
+<td class="num">\(-\dfrac{153}{47}\)（\(-\)）</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^0\)</td>
+<td class="num">\(2\)（\(+\)）</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+</tr>
+</tbody></table></div>
+<ol class="steps"><li>结论：第一列元素依次为 \(+, +, +, -, +\)，<strong>符号改变 2 次</strong>（由 \(\frac{47}{10}\) 变到 \(-\frac{153}{47}\) 为第 1 次，再由 \(-\frac{153}{47}\) 变到 \(2\) 为第 2 次）。因此<strong>系统不稳定，且在 \(s\) 右半平面有 2 个特征根</strong>。</li></ol>
+<p class="score-point"><strong>得分点：</strong>排对前两行 2 分；\(b_1=\frac{47}{10}, b_2=2\) 共 3 分；\(c_1=-\frac{153}{47}, d_1=2\) 共 4 分；指出变号 2 次、不稳定且右半平面有 2 个根共 3 分。</p>
+<p class="self-check"><strong>自查：</strong>① \(s^0\) 行是否等于常数项 \(a_4 = 2\)？是！② 教材数值根核对为 \(p = -2.7362, -0.8767, 0.1398 \pm 0.5083\mathrm{j}\)，右半平面恰有 2 个共轭复根，与变号 2 次完全一致。③ 若用 \(s^2\) 行先同乘正数 <code>10</code> 得 <code>(47, 20)</code> 再算 \(s^1\) 行：\(\frac{47\times 1 - 10\times 20}{47} = -\frac{153}{47}\)，完全一致且更好算！</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果题干把方程故意打乱顺序或少写了某一项（比如漏写 \(s^2\) 项），第一步必须<strong>按降幂补 <code>0</code> 对齐</strong>后再填前两行；若题目同时问“赫尔维茨判据”，注意 \(4\) 阶系统判稳只需：①各系数全正；②\(\Delta_2 = a_1 a_2 - a_0 a_3 &gt; 0\)；③\(\Delta_2 &gt; a_1^2 a_4 / a_3\)（本题 \(a_1^2 a_4 / a_3 = 100\times 2/1 = 200 &gt; 47\)，同样判不稳定）。</p>
+<p>---</p>
+<h3 id="kp-1-2">1.2 劳斯两大特殊情形（首列零与全零行）</h3>
+<p><strong>一句话</strong>：遇到首列冒出 <code>0</code> 就怕除零爆炸，改用 \(\varepsilon\) 或乘 \((s+a)\) 绕开；遇到整行全 <code>0</code> 就是藏着对称根，找上一行求导续命。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>特殊情形①：某一行第 1 列为 <code>0</code>，但该行其余元素不全为零</strong> 此时下一行的分母变成 <code>0</code>，算式出现 \(\infty\)，劳斯表算不下去。有两种等价处理方法：</li></ol>
+<ul class="list-tight"><li><strong>方法 A（极小正数 \(\varepsilon\) 法，最快捷）</strong>：把该行的首列 <code>0</code> 替换成一个极小的<strong>正数</strong> \(\varepsilon\)（\(\varepsilon \to 0^+\)），继续按规则往下算到 \(s^0\) 行。最后令 \(\varepsilon \to 0^+\)，只看第一列每一项的<strong>正负号</strong>，数变号次数。</li><li><strong>方法 B（乘因子 \((s+a)\) 法，教材稳妥法）</strong>：选任意一个正数 \(a &gt; 0\)（常取 \(a=1, 2, 3\)，挑个方便展开且不撞上新首列零的数），把原特征方程两边同乘 \((s+a)\)。因为新添的根 \(s = -a &lt; 0\) 在左半平面，<strong>绝不改变右半平面根的个数</strong>！再对展开后的新方程重列劳斯表即可。</li><li><strong>对比示例</strong>（教材第 3 章经典例：\(D(s) = s^3 - 3s + 2 = 0\)）：</li><li>若用 \(\varepsilon\) 法：\(s^3\) 行 <code>(1, -3)</code>，\(s^2\) 行 <code>(ε, 2)</code>，\(s^1\) 行 \(\dfrac{-3\varepsilon - 2}{\varepsilon} \approx -\dfrac{2}{\varepsilon} &lt; 0\)，\(s^0\) 行 <code>2</code>。第一列符号 \(+, +, -, +\) → 变号 <strong>2 次</strong> → 2 个右半平面根。</li><li>若乘 \((s+3)\)：新方程 \((s+3)(s^3 - 3s + 2) = s^4 + 3s^3 - 3s^2 - 7s + 6 = 0\)。劳斯表第一列为 \(1,\; 3,\; -\frac{2}{3},\; 20,\; 6\)，符号 \(+, +, -, +, +\) → 同样变号 <strong>2 次</strong>！（因式分解 \((s-1)^2(s+2)=0\) 确实有 2 个右半平面根 \(s = 1, 1\)。）</li></ul>
+<aside class="callout pitfall">
+<p><span class="callout-label">易错</span>用 \(\varepsilon\) 法遇到第一列出现类似 \(\dfrac{\varepsilon - 3}{\varepsilon}\) 时，因为 \(\varepsilon \to 0^+\)，分子趋近 \(-3 &lt; 0\)、分母为正，所以整体是<strong>负数</strong>（不是正数！）；若某一项化成 \(\dfrac{2\varepsilon - 0}{\varepsilon} = 2\) 则是正数。考场最稳做法：<strong>先算 \(\varepsilon\) 法，时间允许再乘 \((s+1)\) 或 \((s+2)\) 验一遍！</strong></p>
+</aside>
+<ol class="list-tight"><li><strong>特殊情形②：劳斯表中出现整行全为 <code>0</code>（全零行）</strong></li></ol>
+<ul class="list-tight"><li><strong>为什么会出现全零行？</strong> 说明特征方程里一定存在<strong>大小相等、符号相反（关于原点对称）</strong>的根！常见三种组合：一对纯虚根 \(\pm \mathrm{j}\omega\)、一对相反实根 \(\pm \sigma\)，或四重对称复根 \(\pm \sigma \pm \mathrm{j}\omega\)。</li><li><strong>处理三步法</strong>：</li></ul>
+<ol class="list-tight"><li>用全零行<strong>紧挨着的上一行</strong>系数构造<strong>辅助方程</strong> \(F(s) = 0\)。注意辅助方程只含<strong>偶次幂</strong>（偶尔含奇次幂时亦按上一行首项幂次隔 2 降幂，例如上一行是 \(s^4\) 行且系数为 <code>a, b, c</code>，则 \(F(s) = as^4 + bs^2 + c = 0\)）。</li><li>对辅助方程求一阶导数，得 \(\dfrac{\mathrm{d}F(s)}{\mathrm{d}s} = 0\)。</li><li>用<strong>导数方程的系数</strong>替换刚才的全零行，继续往下完成劳斯表。</li></ol>
+<ul class="list-tight"><li><strong>怎么读根数？</strong></li><li>完整劳斯表第一列的<strong>变号次数</strong>，依然严格等于<strong>整个原方程在 \(s\) 右半平面的总根数</strong>。</li><li><strong>辅助方程 \(F(s)=0\) 的根，就是原特征方程的一部分根</strong>（且囊括所有对称根，包括全部纯虚根！）。因此：<strong>左半平面根数 = 总阶数 \(n\) − 右半平面根数 − 纯虚根个数</strong>。</li><li><strong>稳定性定性</strong>：即使变号次数为 <code>0</code>，只要出现了<strong>纯虚根</strong>，系统也不是渐近稳定，而是<strong>临界稳定</strong>（等幅振荡）。</li></ul>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li><strong>常见问法</strong>：“求系统在 \(s\) 右半平面的根数及虚根值”“判断系统是否稳定，若存在等幅振荡求其振荡频率”。</li><li><strong>得分点</strong>：正确识别全零行（1 分）；写出辅助方程 \(F(s)=0\)（2 分）；准确求导 \(\mathrm{d}F/\mathrm{d}s\) 并替换（2 分）；算完剩余行并数对变号次数（4 分）；解出辅助方程根并明确区分纯虚根与对称实根（3 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：（<code>教材课后题 3-12，已对照习题解析第三版</code>）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>已知系统的特征方程如下，试求系统在 \(s\) 右半平面的根数及虚根值。</p>
+<p>(1) \(s^5 + 3s^4 + 12s^3 + 24s^2 + 32s + 48 = 0\)； (2) \(s^6 + 4s^5 - 4s^4 + 4s^3 - 7s^2 - 8s + 10 = 0\)； (3) \(s^5 + 3s^4 + 12s^3 + 20s^2 + 35s + 25 = 0\)。</p>
+<p><strong>思路：</strong>三道题系数都齐，逐一列劳斯表，一旦发现整行变 <code>0</code>，立刻停笔写上一行的辅助方程 \(F(s)=0\)，求导替换后继续算到 \(s^0\) 行；最后别忘了把 \(F(s)=0\) 解出来，挑出纯虚根！</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<p><strong>第 (1) 题</strong>：\(s^5 + 3s^4 + 12s^3 + 24s^2 + 32s + 48 = 0\)</p>
+<ol class="steps"><li>排前两行：\(s^5\) 行 <code>(1, 12, 32)</code>；\(s^4\) 行 <code>(3, 24, 48)</code>。</li><li>算 \(s^3\) 行：</li></ol>
+<ul class="list-tight"><li>第 1 列：\(\dfrac{3\times 12 - 1\times 24}{3} = \dfrac{12}{3} = 4\)；</li><li>第 2 列：\(\dfrac{3\times 32 - 1\times 48}{3} = \dfrac{48}{3} = 16\)。</li></ul>
+<ol class="steps"><li>算 \(s^2\) 行：</li></ol>
+<ul class="list-tight"><li>第 1 列：\(\dfrac{4\times 24 - 3\times 16}{4} = \dfrac{48}{4} = 12\)；</li><li>第 2 列：\(\dfrac{4\times 48 - 3\times 0}{4} = 48\)。</li></ul>
+<ol class="steps"><li>算 \(s^1\) 行：第 1 列 \(\dfrac{12\times 16 - 4\times 48}{12} = \dfrac{192 - 192}{12} = 0\)，其余为 <code>0</code> → <strong>出现全零行！</strong></li><li>构造辅助方程（由 \(s^2\) 行）：\(F(s) = 12s^2 + 48 = 0\)。求导得 \(\dfrac{\mathrm{d}F(s)}{\mathrm{d}s} = 24s\)。</li><li>用 <code>(24, 0)</code> 替代 \(s^1\) 行，算 \(s^0\) 行：\(\dfrac{24\times 48 - 12\times 0}{24} = 48\)（等于常数项 <code>48</code>）。</li></ol>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">幂次</th>
+<th class="num">第 1 列</th>
+<th class="num">第 2 列</th>
+<th class="num">第 3 列</th>
+<th>备注</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">\(s^5\)</td>
+<td class="num">\(1\)</td>
+<td class="num">\(12\)</td>
+<td class="num">\(32\)</td>
+<td>—</td>
+</tr>
+<tr>
+<td class="num">\(s^4\)</td>
+<td class="num">\(3\)</td>
+<td class="num">\(24\)</td>
+<td class="num">\(48\)</td>
+<td>—</td>
+</tr>
+<tr>
+<td class="num">\(s^3\)</td>
+<td class="num">\(4\)</td>
+<td class="num">\(16\)</td>
+<td class="num">\(0\)</td>
+<td>—</td>
+</tr>
+<tr>
+<td class="num">\(s^2\)</td>
+<td class="num">\(12\)</td>
+<td class="num">\(48\)</td>
+<td class="num">\(0\)</td>
+<td>辅助方程 \(F(s)=12s^2+48=0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^1\)</td>
+<td class="num">\(0 \to 24\)</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+<td>全零行，用 \(\mathrm{d}F/\mathrm{d}s=24s\) 替代</td>
+</tr>
+<tr>
+<td class="num">\(s^0\)</td>
+<td class="num">\(48\)</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+<td>核对等于 \(a_5=48\)</td>
+</tr>
+</tbody></table></div>
+<ol class="steps"><li>结论：第一列为 \(1, 3, 4, 12, 24, 48\)，<strong>全部大于零（变号 0 次）</strong>，故在 \(s\) 右半平面有 <strong>0 个根</strong>。解 \(12s^2 + 48 = 0 \implies s^2 = -4 \implies\) 有一对纯虚根 <strong>\(s_{1,2} = \pm 2\mathrm{j}\)</strong>（系统临界稳定）。</li></ol>
+<p><strong>第 (2) 题</strong>：\(s^6 + 4s^5 - 4s^4 + 4s^3 - 7s^2 - 8s + 10 = 0\)</p>
+<ol class="steps"><li>排前两行：\(s^6\) 行 <code>(1, -4, -7, 10)</code>；\(s^5\) 行 <code>(4, 4, -8, 0)</code>。</li><li>算 \(s^4\) 行：</li></ol>
+<ul class="list-tight"><li>第 1 列：\(\dfrac{4\times(-4) - 1\times 4}{4} = \dfrac{-20}{4} = -5\)；</li><li>第 2 列：\(\dfrac{4\times(-7) - 1\times(-8)}{4} = \dfrac{-20}{4} = -5\)；</li><li>第 3 列：\(\dfrac{4\times 10 - 1\times 0}{4} = 10\)。</li></ul>
+<ol class="steps"><li>算 \(s^3\) 行：</li></ol>
+<ul class="list-tight"><li>第 1 列：\(\dfrac{(-5)\times 4 - 4\times(-5)}{-5} = \dfrac{-20 + 20}{-5} = 0\)；</li><li>第 2 列：\(\dfrac{(-5)\times(-8) - 4\times 10}{-5} = \dfrac{40 - 40}{-5} = 0\) → <strong>出现全零行！</strong></li></ul>
+<ol class="steps"><li>构造辅助方程（由 \(s^4\) 行）：\(F(s) = -5s^4 - 5s^2 + 10 = 0\)。求导得 \(\dfrac{\mathrm{d}F(s)}{\mathrm{d}s} = -20s^3 - 10s\)。</li><li>用 <code>(-20, -10, 0)</code> 替代 \(s^3\) 行，继续往下算：</li></ol>
+<ul class="list-tight"><li>\(s^2\) 行第 1 列：\(\dfrac{(-20)\times(-5) - (-5)\times(-10)}{-20} = \dfrac{100 - 50}{-20} = -\dfrac{5}{2} = -2.5\)；</li><li>\(s^2\) 行第 2 列：\(\dfrac{(-20)\times 10 - (-5)\times 0}{-20} = 10\)；</li><li>\(s^1\) 行第 1 列：\(\dfrac{(-2.5)\times(-10) - (-20)\times 10}{-2.5} = \dfrac{25 + 200}{-2.5} = -90\)；</li><li>\(s^0\) 行第 1 列：\(10\)（等于常数项 <code>10</code>）。</li></ul>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">幂次</th>
+<th class="num">第 1 列</th>
+<th class="num">第 2 列</th>
+<th class="num">第 3 列</th>
+<th class="num">第 4 列</th>
+<th>备注</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">\(s^6\)</td>
+<td class="num">\(1\)（\(+\)）</td>
+<td class="num">\(-4\)</td>
+<td class="num">\(-7\)</td>
+<td class="num">\(10\)</td>
+<td>—</td>
+</tr>
+<tr>
+<td class="num">\(s^5\)</td>
+<td class="num">\(4\)（\(+\)）</td>
+<td class="num">\(4\)</td>
+<td class="num">\(-8\)</td>
+<td class="num">\(0\)</td>
+<td>—</td>
+</tr>
+<tr>
+<td class="num">\(s^4\)</td>
+<td class="num">\(-5\)（\(-\)）</td>
+<td class="num">\(-5\)</td>
+<td class="num">\(10\)</td>
+<td class="num">\(0\)</td>
+<td>\(F(s)=-5s^4-5s^2+10=0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^3\)</td>
+<td class="num">\(0 \to -20\)（\(-\)）</td>
+<td class="num">\(-10\)</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+<td>\(\mathrm{d}F/\mathrm{d}s=-20s^3-10s\)</td>
+</tr>
+<tr>
+<td class="num">\(s^2\)</td>
+<td class="num">\(-2.5\)（\(-\)）</td>
+<td class="num">\(10\)</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+<td>—</td>
+</tr>
+<tr>
+<td class="num">\(s^1\)</td>
+<td class="num">\(-90\)（\(-\)）</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+<td>—</td>
+</tr>
+<tr>
+<td class="num">\(s^0\)</td>
+<td class="num">\(10\)（\(+\)）</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+<td>核对等于 \(a_6=10\)</td>
+</tr>
+</tbody></table></div>
+<ol class="steps"><li>结论：第一列符号依次为 \(+, +, -, -, -, -, +\)，<strong>变号 2 次</strong>，故系统在 \(s\) 右半平面有 <strong>2 个根</strong>。解辅助方程 \(-5s^4 - 5s^2 + 10 = 0\)，两边同除以 \(-5\) 得 \(s^4 + s^2 - 2 = (s^2 + 2)(s^2 - 1) = 0\)，得四根 \(s = \pm\sqrt{2}\mathrm{j}\) 与 \(s = \pm 1\)。故<strong>纯虚根为 \(s_{1,2} = \pm\sqrt{2}\mathrm{j}\)</strong>（注意 \(\pm 1\) 是对称实根，不是虚根！）。</li></ol>
+<p><strong>第 (3) 题</strong>：\(s^5 + 3s^4 + 12s^3 + 20s^2 + 35s + 25 = 0\)</p>
+<ol class="steps"><li>排前两行：\(s^5\) 行 <code>(1, 12, 35)</code>；\(s^4\) 行 <code>(3, 20, 25)</code>。</li><li>算 \(s^3\) 行：</li></ol>
+<ul class="list-tight"><li>第 1 列：\(\dfrac{3\times 12 - 1\times 20}{3} = \dfrac{16}{3}\)；</li><li>第 2 列：\(\dfrac{3\times 35 - 1\times 25}{3} = \dfrac{80}{3}\)。</li></ul>
+<ol class="steps"><li>算 \(s^2\) 行：</li></ol>
+<ul class="list-tight"><li>第 1 列：\(\dfrac{\frac{16}{3}\times 20 - 3\times\frac{80}{3}}{\frac{16}{3}} = \dfrac{\frac{320}{3} - 80}{\frac{16}{3}} = \dfrac{\frac{80}{3}}{\frac{16}{3}} = 5\)；</li><li>第 2 列：\(\dfrac{\frac{16}{3}\times 25 - 0}{\frac{16}{3}} = 25\)。</li></ul>
+<ol class="steps"><li>算 \(s^1\) 行：第 1 列 \(\dfrac{5\times\frac{80}{3} - \frac{16}{3}\times 25}{5} = \dfrac{\frac{400}{3} - \frac{400}{3}}{5} = 0\) → <strong>出现全零行！</strong></li><li>构造辅助方程（由 \(s^2\) 行）：\(F(s) = 5s^2 + 25 = 0\)，求导得 \(\mathrm{d}F/\mathrm{d}s = 10s\)，替代 \(s^1\) 行为 <code>(10, 0)</code>。</li><li>算 \(s^0\) 行：\(25\)（等于常数项 <code>25</code>）。</li><li>结论：第一列为 \(1, 3, \frac{16}{3}, 5, 10, 25\)，<strong>变号 0 次</strong>，故在 \(s\) 右半平面有 <strong>0 个根</strong>。解 \(5s^2 + 25 = 0 \implies s^2 = -5 \implies\) 有一对纯虚根 <strong>\(s_{1,2} = \pm\sqrt{5}\mathrm{j}\)</strong>（系统临界稳定）。</li></ol>
+<p class="score-point"><strong>得分点：</strong>每小题准确推出全零行与辅助方程 1.5 分、求导替换并算完 \(s^0\) 行 1.5 分、右半平面根数与纯虚根完整答对 1 分（合计 12 分）。</p>
+<p class="self-check"><strong>自查：</strong>Python 复算全部 6 个/5 个根：① \(p = -2, -0.5\pm 2.3979\mathrm{j}, \pm 2\mathrm{j}\)（右半平面 0 个）；② \(p = -5, -1, \pm 1.4142\mathrm{j}, 1, 1\)（注意 <code>+1</code> 是二重根！右半平面恰有 2 个，与变号 2 次完全吻合）；③ \(p = -1, -1\pm 2\mathrm{j}, \pm 2.2361\mathrm{j}\)（右半平面 0 个）。</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：切记辅助方程的系数<strong>绝对不能先乘负数再求导</strong>！第 (2) 题 \(s^4\) 行是 <code>(-5, -5, 10)</code>，你必须原样写 \(F(s) = -5s^4 - 5s^2 + 10\) 求导得 <code>(-20, -10)</code> 替换进去，不能除以 <code>-5</code> 把正负号翻掉，否则后面变号次数就全错了！</p>
+<p>---</p>
+<h3 id="kp-1-3">1.3 劳斯判据逆用求稳定参数范围与临界振荡频率</h3>
+<p><strong>一句话</strong>：先从闭环特征方程排劳斯表，让第一列<strong>每一项都大于零</strong>解交集；再把卡住的临界值代回上一行，就能揪出等幅振荡频率 \(\omega_c\)。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>逆用四步固定套路</strong>：</li></ol>
+<ul class="list-tight"><li><strong>第 1 步</strong>：求<strong>闭环</strong>特征方程 \(D(s) = 0\)（单位负反馈时为“开环分母 + 开环分子 = 0”，千万别直接拿开环分母去列劳斯表！）。</li><li><strong>第 2 步</strong>：按含参数（如 \(K\)、\(\tau\)）的形式列完整劳斯表，每一项都保留最简分式。</li><li><strong>第 3 步</strong>：令第一列<strong>每一个含参数的元素都严格大于 0</strong>（注意<strong>常数行</strong>和<strong>\(s^0\) 行</strong>最容易被漏掉！），联立解不等式组取<strong>交集</strong>。</li><li><strong>第 4 步</strong>：若题目追问“临界参数 \(K_{\mathrm{cr}}\) 与临界振荡频率 \(\omega_c\)”，把使 \(s^1\) 行（或高阶某行）刚好变成 <code>0</code> 的边界值 \(K_{\mathrm{cr}}\) 代入<strong>紧挨着上一行的 \(s^2\) 行</strong>，构造辅助方程 \(F(s) = 0\)，解出的纯虚根 \(s = \pm \mathrm{j}\omega_c\) 中 \(\omega_c &gt; 0\) 即为临界振荡频率（单位 \(\mathrm{rad/s}\)）。</li></ul>
+<ol class="list-tight"><li><strong>三阶系统秒验小公式（考场验算神器）</strong>： 对首一三阶方程 \(s^3 + a_1 s^2 + a_2 s + a_3 = 0\)，劳斯表第一列为 \(1,\; a_1,\; \dfrac{a_1 a_2 - a_3}{a_1},\; a_3\)，稳定充要条件浓缩为两句：</li></ol>
+<div class="formula">\[
+a_1 &gt; 0,\quad a_2 &gt; 0,\quad a_3 &gt; 0,\quad \text{且}\quad a_1 a_2 &gt; a_3
+\]</div>
+<p>（记住“<strong>内积大于外积</strong>”：中间两项相乘 \(a_1 a_2\) 必须大于首尾两项相乘 \(a_0 a_3\)！）</p>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li><strong>常见问法</strong>：“试确定使闭环系统稳定的 \(K\)（或反馈参数 \(\tau\)）取值范围”“并求临界稳定时的 \(K_{\mathrm{cr}}\) 与等幅振荡角频率 \(\omega_c\)”。</li><li><strong>得分点</strong>：写出正确闭环特征方程（3 分）；含参劳斯表计算准确（4 分）；列出全部不等式并取交集得参数范围（3 分）；求临界 \(K_{\mathrm{cr}}\) 与 \(\omega_c\)（2 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：（<code>教材课后题 3-13（已对照习题解析第三版），补充求临界频率 ω_c</code>）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>已知单位负反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K(0.5s + 1)}{s(s + 1)(0.5s^2 + s + 1)}
+\]</div>
+<p>试确定闭环系统稳定时的 \(K\) 值范围，并求临界稳定时的增益 \(K_{\mathrm{cr}}\) 及临界振荡角频率 \(\omega_c\)。</p>
+<p><strong>思路：</strong>先通分写出闭环特征方程（把 <code>0.5</code> 消掉，两边同乘 <code>2</code> 变整数系数更好算！），然后列 4 阶含参劳斯表，让第一列全部 <code>&gt; 0</code>，解二次不等式并取交集；最后把临界值 \(K_{\mathrm{cr}}\) 代回 \(s^2\) 行求 \(\omega_c\)。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li>写闭环特征方程（单位负反馈 \(1 + G(s) = 0\)）：</li></ol>
+<div class="formula">\[
+s(s+1)(0.5s^2 + s + 1) + K(0.5s + 1) = 0
+\]</div>
+<p>两边同乘 <code>2</code> 化掉小数 <code>0.5</code>：</p>
+<div class="formula">\[
+s(s+1)(s^2 + 2s + 2) + K(s + 2) = 0
+\]</div>
+<p>逐项展开：</p>
+<div class="formula">\[
+\begin{aligned}
+s(s+1)(s^2+2s+2) &amp;= (s^2+s)(s^2+2s+2) \\
+&amp;= s^4 + 2s^3 + 2s^2 + s^3 + 2s^2 + 2s \\
+&amp;= s^4 + 3s^3 + 4s^2 + 2s
+\end{aligned}
+\]</div>
+<p>合并得闭环特征方程：</p>
+<div class="formula">\[
+D(s) = s^4 + 3s^3 + 4s^2 + (2 + K)s + 2K = 0
+\]</div>
+<ol class="steps"><li>列含参劳斯表：</li></ol>
+<ul class="list-tight"><li>\(s^4\) 行：\(1,\quad 4,\quad 2K\)</li><li>\(s^3\) 行：\(3,\quad 2+K,\quad 0\)</li><li>\(s^2\) 行：</li><li>第 1 列：\(\dfrac{3\times 4 - 1\times(2+K)}{3} = \dfrac{12 - 2 - K}{3} = \dfrac{10 - K}{3}\)</li><li>第 2 列：\(\dfrac{3\times 2K - 1\times 0}{3} = 2K\)</li><li>\(s^1\) 行第 1 列：</li></ul>
+<div class="formula">\[
+\begin{aligned}
+c_1 &amp;= \frac{\frac{10-K}{3}(2+K) - 3\cdot 2K}{\frac{10-K}{3}} \\
+&amp;= \frac{(10-K)(2+K) - 18K}{10-K} \\
+&amp;= \frac{20 + 8K - K^2 - 18K}{10-K} = \frac{20 - 10K - K^2}{10-K}
+\end{aligned}
+\]</div>
+<ul class="list-tight"><li>\(s^0\) 行第 1 列：\(2K\)（与常数项一致）。</li></ul>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">幂次</th>
+<th class="num">第 1 列</th>
+<th class="num">第 2 列</th>
+<th class="num">第 3 列</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">\(s^4\)</td>
+<td class="num">\(1\)</td>
+<td class="num">\(4\)</td>
+<td class="num">\(2K\)</td>
+</tr>
+<tr>
+<td class="num">\(s^3\)</td>
+<td class="num">\(3\)</td>
+<td class="num">\(2+K\)</td>
+<td class="num">\(0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^2\)</td>
+<td class="num">\(\dfrac{10-K}{3}\)</td>
+<td class="num">\(2K\)</td>
+<td class="num">\(0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^1\)</td>
+<td class="num">\(\dfrac{20 - 10K - K^2}{10-K}\)</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^0\)</td>
+<td class="num">\(2K\)</td>
+<td class="num">\(0\)</td>
+<td class="num">\(0\)</td>
+</tr>
+</tbody></table></div>
+<ol class="steps"><li>列不等式组（第一列全大于 0）：</li></ol>
+<div class="formula">\[
+\begin{cases}
+\dfrac{10 - K}{3} &gt; 0 \implies K &lt; 10 \\
+\dfrac{20 - 10K - K^2}{10 - K} &gt; 0 \\
+2K &gt; 0 \implies K &gt; 0
+\end{cases}
+\]</div>
+<p>因为第 1 条已保证分母 \(10 - K &gt; 0\)，第 2 条只需分子大于 0：\(K^2 + 10K - 20 &lt; 0\)。用求根公式【计算器开方】：</p>
+<div class="formula">\[
+K_{1,2} = \frac{-10 \pm \sqrt{10^2 - 4\times 1\times(-20)}}{2} = \frac{-10 \pm \sqrt{180}}{2} = -5 \pm 3\sqrt{5}
+\]</div>
+<p>数值为 \(K_1 = -5 + 3\times 2.2361 = 1.7082\)，\(K_2 = -5 - 6.7082 = -11.7082\)。 故第 2 条解得 \(-11.7082 &lt; K &lt; 1.7082\)。</p>
+<ol class="steps"><li>取三条交集：\(0 &lt; K &lt; 1.7082\)（保留三位小数即 \(0 &lt; K &lt; 1.708\)）。</li><li>求临界增益与临界振荡角频率：当 \(K_{\mathrm{cr}} = -5 + 3\sqrt{5} \approx 1.7082\) 时，\(s^1\) 行变成全零行，代入 \(s^2\) 行构造辅助方程：</li></ol>
+<div class="formula">\[
+\frac{10 - K_{\mathrm{cr}}}{3} s^2 + 2K_{\mathrm{cr}} = 0 \implies s^2 = -\frac{6K_{\mathrm{cr}}}{10 - K_{\mathrm{cr}}}
+\]</div>
+<p>代入数值【计算器开方】：</p>
+<div class="formula">\[
+\omega_c^2 = \frac{6 \times 1.7082}{10 - 1.7082} = \frac{10.2492}{8.2918} \approx 1.2361 \implies \omega_c \approx \sqrt{1.2361} \approx 1.1118\;\mathrm{rad/s}
+\]</div>
+<p class="score-point"><strong>得分点：</strong>化简闭环特征方程 3 分；劳斯表含 \(K\) 各行（尤其 \(s^1\) 分子 \(20-10K-K^2\)）4 分；不等式组取交集 \(0 &lt; K &lt; 1.708\) 共 3 分；临界振荡频率 \(\omega_c \approx 1.112\;\mathrm{rad/s}\) 共 2 分。</p>
+<p class="self-check"><strong>自查：</strong>把 \(K_{\mathrm{cr}} = 1.7082,\; s = 1.1118\mathrm{j}\) 代回原 \(D(s) = s^4+3s^3+4s^2+(2+K)s+2K\)：实部 \(\omega_c^4 - 4\omega_c^2 + 2K_{\mathrm{cr}} = 1.5279 - 4.9443 + 3.4164 = 0.0000\)；虚部 \(-3\omega_c^3 + (2+K_{\mathrm{cr}})\omega_c = -4.1231 + 4.1231 = 0.0000\)！双零验证通过。</p>
+</div>
+</article>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：（<code>教材课后题 3-14 型（已对照习题解析第三版），内反馈参数求范围</code>）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>已知某带局部速度反馈系统的闭环传递函数为</p>
+<div class="formula">\[
+\Phi(s) = \frac{C(s)}{R(s)} = \frac{10(s + 1)}{s^3 + (1 + 10\tau)s^2 + 10s + 10}
+\]</div>
+<p>试用劳斯稳定判据确定使闭环系统稳定的反馈参数 \(\tau\) 取值范围，并说明当 \(\tau = 0\) 时系统的状态与振荡角频率。</p>
+<p><strong>思路：</strong>本题已经给出闭环传递函数，直接取出分母作为特征方程 \(D(s) = 0\)。它是三阶方程，列劳斯表即可，最后顺手用“内积大于外积”秒验。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li>闭环特征方程：\(D(s) = s^3 + (1 + 10\tau)s^2 + 10s + 10 = 0\)。</li><li>列劳斯表：</li></ol>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">幂次</th>
+<th class="num">第 1 列</th>
+<th class="num">第 2 列</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">\(s^3\)</td>
+<td class="num">\(1\)</td>
+<td class="num">\(10\)</td>
+</tr>
+<tr>
+<td class="num">\(s^2\)</td>
+<td class="num">\(1 + 10\tau\)</td>
+<td class="num">\(10\)</td>
+</tr>
+<tr>
+<td class="num">\(s^1\)</td>
+<td class="num">\(\dfrac{(1+10\tau)\cdot 10 - 1\cdot 10}{1+10\tau} = \dfrac{100\tau}{1+10\tau}\)</td>
+<td class="num">\(0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^0\)</td>
+<td class="num">\(10\)</td>
+<td class="num">\(0\)</td>
+</tr>
+</tbody></table></div>
+<ol class="steps"><li>令第一列各项大于 0：</li></ol>
+<div class="formula">\[
+\begin{cases}
+1 + 10\tau &gt; 0 \implies \tau &gt; -0.1 \\
+\dfrac{100\tau}{1 + 10\tau} &gt; 0
+\end{cases}
+\]</div>
+<p>由第 1 条知分母 \(1 + 10\tau &gt; 0\)，第 2 条要求分子 \(100\tau &gt; 0 \implies \tau &gt; 0\)。取交集得稳定范围：<strong>\(\tau &gt; 0\)</strong>。</p>
+<ol class="steps"><li>临界分析：当 \(\tau = 0\) 时，\(s^1\) 行变成全零行，代入 \(s^2\) 行辅助方程得 \(s^2 + 10 = 0 \implies s_{1,2} = \pm \mathrm{j}\sqrt{10} \approx \pm 3.1623\mathrm{j}\)，系统处于<strong>临界稳定</strong>状态，等幅振荡角频率 \(\omega_c = \sqrt{10} \approx 3.1623\;\mathrm{rad/s}\)。</li></ol>
+<p class="score-point"><strong>得分点：</strong>写出 \(D(s)\) 与劳斯表 6 分；正确联立不等式得 \(\tau &gt; 0\) 共 4 分；临界频率 \(\sqrt{10}\;\mathrm{rad/s}\) 共 2 分。</p>
+<p class="self-check"><strong>自查：</strong>用三阶秒验口诀“内积大于外积”：\((1+10\tau)\times 10 &gt; 1\times 10 \implies 1 + 10\tau &gt; 1 \implies \tau &gt; 0\)；且 \(\tau = 0\) 时 \(D(s) = s^3 + s^2 + 10s + 10 = (s+1)(s^2+10) = 0\)，根确为 \(-1, \pm\mathrm{j}\sqrt{10}\)！</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果题目要求“<strong>全部闭环极点位于 \(s = -\sigma_0\) 垂线之左</strong>”（即给定稳定裕度/衰减率，如教材例 3-11 要求在 \(s = -1\) 垂线之左），只需做坐标平移代换 <strong>\(s = z - \sigma_0\)</strong> 代入 \(D(s)=0\)，得到关于 \(z\) 的方程再列劳斯表，令第一列全大于 0 即可！</p>
+<p>---</p>
+<h3 id="kp-1-4">1.4 根轨迹幅值/相角条件与七条绘制法则逐条精讲</h3>
+<p><strong>一句话</strong>：根轨迹就是让开环增益 \(K^*\) 从 <code>0</code> 一路拧到 <code>+\infty</code> 时，闭环极点在复平面上走出来的“路线图”。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>根轨迹方程、幅值条件与相角条件（一切法则的祖宗）</strong> 设单位负反馈（或一般负反馈）系统的开环传递函数写成<strong>零极点首一标准型</strong>：</li></ol>
+<div class="formula">\[
+G(s)H(s) = \frac{K^* \prod_{j=1}^{m} (s - z_j)}{\prod_{i=1}^{n} (s - p_i)} \qquad (K^* \ge 0,\; n \ge m)
+\]</div>
+<p>闭环特征方程为 \(1 + G(s)H(s) = 0 \iff G(s)H(s) = -1 = 1 \cdot e^{\mathrm{j}(2k+1)\pi}\)。把复数等式拆成<strong>模长相等</strong>和<strong>角度相等</strong>两条：</p>
+<ul class="list-tight"><li><strong>相角条件</strong>（决定<strong>哪条点在根轨迹上</strong>，充要条件！）：</li></ul>
+<div class="formula">\[
+\sum_{j=1}^{m} \angle(s - z_j) - \sum_{i=1}^{n} \angle(s - p_i) = (2k + 1)\pi \quad (k = 0, \pm 1, \pm 2, \dots)
+\]</div>
+<ul class="list-tight"><li><strong>幅值（模值）条件</strong>（决定该点对应的<strong>\(K^*\) 是多少</strong>）：</li></ul>
+<div class="formula">\[
+K^* = \frac{\prod_{i=1}^{n} |s - p_i|}{\prod_{j=1}^{m} |s - z_j|}
+\]</div>
+<p>注意：<strong>必须先化成零极点首一型</strong>，提取出的才是根轨迹增益 \(K^*\)！例如 \(G(s) = \frac{K(0.5s+1)}{s(2s+1)} = \frac{0.25K(s+2)}{s(s+0.5)}\)，这里 \(K^* = 0.25K\)。</p>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 295" role="img" aria-labelledby="t3 d3">
+  <title id="t3">根轨迹相角条件与向量相角几何示意图</title>
+  <desc>以例 4-1 在 K*=4 时的闭环极点 s0=-2.239+1.628j 为例，画出零点 -1 与三个极点 0、-2、-3 指向 s0 的向量和各自相对实轴正方向的夹角，直观验证相角条件 -180 度。</desc>
+  <defs>
+    <marker id="arr3g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr3r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="295" rx="8" fill="#FCFBF7" stroke="#DCD8CA" stroke-width="1"/>
+  <!-- 坐标轴 -->
+  <line x1="65" y1="235" x2="485" y2="235" stroke="#2C3027" stroke-width="1.5"/>
+  <polygon points="485,235 476,230 476,240" fill="#2C3027"/>
+  <text x="488" y="239" font-size="12.5" font-weight="700" fill="#2C3027">Re(σ)</text>
+  <line x1="430" y1="268" x2="430" y2="30" stroke="#2C3027" stroke-width="1.5"/>
+  <polygon points="430,30 425,39 435,39" fill="#2C3027"/>
+  <text x="438" y="34" font-size="12.5" font-weight="700" fill="#2C3027">Im(jω)</text>
+  <!-- 向量从各零极点指向 s0=(224.0, 85.3) -->
+  <line x1="338" y1="235" x2="229" y2="91" stroke="#4E5739" stroke-width="2" marker-end="url(#arr3g)"/>
+  <line x1="430" y1="235" x2="231" y2="90" stroke="#A36552" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr3r)"/>
+  <line x1="246" y1="235" x2="225" y2="93" stroke="#A36552" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr3r)"/>
+  <line x1="154" y1="235" x2="220" y2="93" stroke="#A36552" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr3r)"/>
+  <!-- 角度圆弧 -->
+  <path d="M 364 235 A 26 26 0 0 0 322.3 214.3" fill="none" stroke="#4E5739" stroke-width="1.7"/>
+  <path d="M 456 235 A 26 26 0 0 0 409.0 219.7" fill="none" stroke="#A36552" stroke-width="1.5"/>
+  <path d="M 278 235 A 32 32 0 0 0 241.4 203.3" fill="none" stroke="#A36552" stroke-width="1.5"/>
+  <path d="M 180 235 A 26 26 0 0 0 165.0 211.4" fill="none" stroke="#A36552" stroke-width="1.5"/>
+  <!-- 角度文字 -->
+  <text x="357" y="210" font-size="12" font-weight="700" fill="#4E5739">φ₁=127.3°</text>
+  <text x="436" y="206" font-size="12" font-weight="700" fill="#A36552">θ₁=144.0°</text>
+  <text x="261" y="196" font-size="12" font-weight="700" fill="#A36552">θ₂=98.4°</text>
+  <text x="128" y="205" font-size="12" font-weight="700" fill="#A36552">θ₃=64.9°</text>
+  <!-- 零极点记号 -->
+  <circle cx="338" cy="235" r="7" fill="#FCFBF7" stroke="#4E5739" stroke-width="2.4"/>
+  <text x="338" y="256" font-size="12.5" font-weight="700" fill="#4E5739" text-anchor="middle">-1 (z₁)</text>
+  <g stroke="#A36552" stroke-width="2.4">
+    <line x1="424" y1="229" x2="436" y2="241"/><line x1="436" y1="229" x2="424" y2="241"/>
+    <line x1="240" y1="229" x2="252" y2="241"/><line x1="252" y1="229" x2="240" y2="241"/>
+    <line x1="148" y1="229" x2="160" y2="241"/><line x1="160" y1="229" x2="148" y2="241"/>
+  </g>
+  <text x="415" y="256" font-size="12.5" font-weight="700" fill="#A36552" text-anchor="end">0 (p₁)</text>
+  <text x="246" y="256" font-size="12.5" font-weight="700" fill="#A36552" text-anchor="middle">-2 (p₂)</text>
+  <text x="154" y="256" font-size="12.5" font-weight="700" fill="#A36552" text-anchor="middle">-3 (p₃)</text>
+  <!-- 测试点 s0 -->
+  <circle cx="224" cy="85.3" r="6" fill="#7B6843" stroke="#2C3027" stroke-width="1.5"/>
+  <text x="214" y="71" font-size="12.5" font-weight="700" fill="#2C3027" text-anchor="middle">s₀ = -2.239 + 1.628j (K*=4)</text>
+  <!-- 右侧验算卡 -->
+  <rect x="515" y="34" width="188" height="232" rx="8" fill="#F0F2E8" stroke="#747C5A" stroke-width="1.3"/>
+  <text x="530" y="60" font-size="13.5" font-weight="700" fill="#2C3027">几何验证（例 4-1）</text>
+  <text x="530" y="88" font-size="12.2" fill="#4E5739">● 零点角之和（＋）：</text>
+  <text x="542" y="108" font-size="12.5" font-weight="700" fill="#4E5739">φ₁ = 127.28°</text>
+  <text x="530" y="135" font-size="12.2" fill="#A36552">● 极点角之和（－）：</text>
+  <text x="542" y="155" font-size="12" fill="#A36552">143.98°+98.35°+64.94°</text>
+  <text x="542" y="174" font-size="12.5" font-weight="700" fill="#A36552">= 307.27°</text>
+  <line x1="530" y1="188" x2="688" y2="188" stroke="#747C5A" stroke-width="1"/>
+  <text x="530" y="210" font-size="12.2" font-weight="700" fill="#2C3027">相角差：</text>
+  <text x="530" y="229" font-size="12.5" font-weight="700" fill="#4E5739">127.28° − 307.27° ≈ −180°</text>
+  <text x="530" y="252" font-size="12" fill="#6D7161">满足相角条件！点 s₀ 在轨迹上</text>
+</svg>
+<figcaption><strong>图 3｜根轨迹相角条件几何矢量验证图</strong> 向量一律从零/极点指向测试点 s₀，与正实轴逆时针夹角；零点角相加减极点角等于 ±180°。</figcaption>
+</figure>
+<ol class="list-tight"><li><strong>绘制 \(180^\circ\) 常规根轨迹的七条核心法则</strong>（考场按顺序套用，条条给分）：</li></ol>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">法则</th>
+<th>名称</th>
+<th>核心内容与公式</th>
+<th>零基础防错提示</th>
+</tr></thead><tbody>
+<tr>
+<td class="num"><strong>法则 1</strong></td>
+<td><strong>起点与终点</strong></td>
+<td>起于开环极点 \(p_i\)（\(K^*=0\)），终于开环有限零点 \(z_j\)（\(K^*\to\infty\)）；若 \(n &gt; m\)，多余的 <strong>\(n-m\) 条</strong>终止于<strong>无穷远零点</strong>。</td>
+<td>画图时极点画叉 <code>×</code>，零点画圈 <code>○</code>，箭头从 <code>×</code> 指向 <code>○</code> 或 <code>∞</code>。</td>
+</tr>
+<tr>
+<td class="num"><strong>法则 2</strong></td>
+<td><strong>分支数、连续性与对称性</strong></td>
+<td>分支数等于 \(\max(n, m)\)（一般为 \(n\)）；轨迹随 \(K^*\) 连续变化，且<strong>严格关于实轴对称</strong>。</td>
+<td>复数根总是成对共轭出现，画了上半平面别忘了镜像下半平面。</td>
+</tr>
+<tr>
+<td class="num"><strong>法则 3</strong></td>
+<td><strong>渐近线</strong></td>
+<td>当 \(n &gt; m\) 时，有 \(n-m\) 条渐近线，均从实轴上同一点 \(\sigma_a\) 射出，倾角 \(\varphi_a\) 为：\(\sigma_a = \dfrac{\sum p_i - \sum z_j}{n - m}\)，\(\varphi_a = \dfrac{(2k+1)\pi}{n - m}\)（\(k = 0,1,\dots,n-m-1\)）。</td>
+<td>记住常见倾角：\(n-m=1 \Rightarrow 180^\circ\)；\(2 \Rightarrow \pm 90^\circ\)；\(3 \Rightarrow \pm 60^\circ, 180^\circ\)；\(4 \Rightarrow \pm 45^\circ, \pm 135^\circ\)。</td>
+</tr>
+<tr>
+<td class="num"><strong>法则 4</strong></td>
+<td><strong>实轴上的根轨迹</strong></td>
+<td>实轴上某区间是根轨迹的充要条件：<strong>该区间右侧的开环实数零点与极点总数之和为奇数</strong>（共轭复数零极点成对出现，角度抵消，不计入或计为偶数）。</td>
+<td>从最右边数起，每跨过一个<strong>实</strong>零/极点奇偶翻转一次；重极点要按<strong>重数</strong>计数！</td>
+</tr>
+<tr>
+<td class="num"><strong>法则 5</strong></td>
+<td><strong>分离点、会合点与分离角</strong></td>
+<td>两条实轴轨迹相遇后分离（或复数支相遇汇入实轴），对应重根条件 \(\dfrac{\mathrm{d}K^*}{\mathrm{d}s} = 0\)，等价于 \(\displaystyle\sum_{i=1}^{n}\frac{1}{d - p_i} = \sum_{j=1}^{m}\frac{1}{d - z_j}\)。\(l\) 条分支相遇时的分离角为 \(\dfrac{(2k+1)\pi}{l}\)（两支相遇常见 \(\pm 90^\circ\) 垂直分离）。</td>
+<td>解出的实根<strong>不一定全是真的</strong>！必须检验它是否落在法则 4 确定的实轴根轨迹区间内（不在就是增根，必须舍去）。</td>
+</tr>
+<tr>
+<td class="num"><strong>法则 6</strong></td>
+<td><strong>起始角与终止角</strong></td>
+<td>复极点 \(p_i\) 的出发角 \(\theta_{p_i}\) 与复零点 \(z_j\) 的进入角 \(\varphi_{z_j}\)：\(\theta_{p_i} = 180^\circ + \sum\varphi_{z_j p_i} - \sum_{r\neq i}\theta_{p_r p_i}\)，\(\varphi_{z_j} = 180^\circ - \sum_{r\neq j}\varphi_{z_r z_j} + \sum\theta_{p_i z_j}\)。</td>
+<td>全是实零极点时无需算此条；有复极/零点时 Day 5 专门精讲几何量角法。</td>
+</tr>
+<tr>
+<td class="num"><strong>法则 7</strong></td>
+<td><strong>根轨迹与虚轴交点</strong></td>
+<td>若轨迹穿越虚轴（临界稳定），交点处 \(s = \pm \mathrm{j}\omega_c\)，既可用<strong>劳斯表令 \(s^1\) 行为 0 + \(s^2\) 行辅助方程</strong>求解，也可把 \(s = \mathrm{j}\omega\) 代入闭环特征方程令<strong>实部 = 0、虚部 = 0</strong> 联立求解。</td>
+<td>若算出的临界增益 \(K_{\mathrm{cr}} \le 0\) 或 \(\omega_c^2 &lt; 0\)，说明在 \(K^* &gt; 0\) 下<strong>不穿越虚轴</strong>！</td>
+</tr>
+</tbody></table></div>
+<ul class="list-tight"><li><strong>实用核对条（根之和）</strong>：当 \(n - m \ge 2\) 时，闭环特征方程的 \(s^{n-1}\) 项系数与 \(K^*\) 无关，故<strong>闭环 \(n\) 个极点之和恒等于开环 \(n\) 个极点之和</strong>。若某支向右走，另几支必向左走以保持总和不变，画图超好用！</li></ul>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li><strong>常见问法</strong>：“试绘制单位负反馈系统 \(G(s) = \cdots\) 的概略根轨迹，并求渐近线、分离点、虚轴交点及系统稳定时的 \(K^*\) 范围。”</li><li><strong>得分点</strong>：标零极点与分支数（1 分）；实轴根轨迹区间（2 分）；渐近线交点与倾角（2 分）；分离点方程与正确舍增根（3 分）；出射角（若含复极点）或虚轴交点（2 分）；完整对称草图与箭头方向（2 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：（<code>课堂重点图 例 4-1（已对照教材第 4 章例 4-1 并经 Python 复算）</code>）</span></div>
+<div class="mother-body">
+<p><strong>题目：</strong>设单位负反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K^*(s + 1)}{s(s + 2)(s + 3)}
+\]</div>
+<p>试按七条绘制法则完整计算并绘制闭环系统的根轨迹。</p>
+<p><strong>思路：</strong>严格按七步清单推进，一步不漏，每步标清所用公式和结果；第 5 步分离点方程会得到三次方程，先用教材试探法，再用精确根复核；第 7 步用劳斯表验证它到底穿不穿越虚轴。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ul class="list-tight"><li><strong>第 1 步（法则 1：起点与终点）</strong>：</li></ul>
+<p>开环极点（\(n = 3\)）：\(p_1 = 0,\; p_2 = -2,\; p_3 = -3\)；开环有限零点（\(m = 1\)）：\(z_1 = -1\)。 3 条根轨迹分别起于 \(0, -2, -3\)；其中 <strong>1 条</strong>终于有限零点 \(-1\)，其余 <strong>\(n - m = 2\) 条</strong>终于无穷远处。</p>
+<ul class="list-tight"><li><strong>第 2 步（法则 2：分支数、连续性与对称性）</strong>：</li></ul>
+<p>分支数 \(\max(3, 1) = 3\) 条，轨迹连续且关于实轴对称。</p>
+<ul class="list-tight"><li><strong>第 3 步（法则 3：渐近线）</strong>：</li></ul>
+<p>\(n - m = 2\)，故有 <strong>2 条</strong>渐近线：</p>
+<div class="formula">\[
+\sigma_a = \frac{\sum_{i=1}^{3} p_i - \sum_{j=1}^{1} z_j}{n - m} = \frac{(0 - 2 - 3) - (-1)}{3 - 1} = \frac{-4}{2} = -2
+\]</div>
+<div class="formula">\[
+\varphi_a = \frac{(2k + 1)\pi}{2} \quad (k = 0, 1) \implies \varphi_{a1} = 90^\circ,\quad \varphi_{a2} = 270^\circ\;(-90^\circ)
+\]</div>
+<p>即过点 \((-2, 0)\) 垂直于实轴的直线。</p>
+<ul class="list-tight"><li><strong>第 4 步（法则 4：实轴上的根轨迹）</strong>：</li></ul>
+<p>把实零极点按从右到左排在实轴上：<code>0</code>, <code>-1</code>, <code>-2</code>, <code>-3</code>。数右侧零极点个数：</p>
+<ul class="list-tight"><li>\((0, +\infty)\)：右侧 0 个（偶）→ 不是；</li><li>\([-1, 0]\)：右侧 1 个（奇）→ <strong>是</strong>（极点 <code>0</code> 直接向左奔向零点 <code>-1</code>）；</li><li>\((-2, -1)\)：右侧 2 个（偶）→ 不是；</li><li>\([-3, -2]\)：右侧 3 个（奇）→ <strong>是</strong>（极点 <code>-2</code> 与 <code>-3</code> 迎面相撞！）；</li><li>\((-\infty, -3)\)：右侧 4 个（偶）→ 不是。</li><li><strong>第 5 步（法则 5：分离点与分离角）</strong>：</li></ul>
+<p>区间 \([-3, -2]\) 夹在两个相邻极点之间，必有分离点 \(d \in (-3, -2)\)。列分离点方程：</p>
+<div class="formula">\[
+\frac{1}{d + 1} = \frac{1}{d} + \frac{1}{d + 2} + \frac{1}{d + 3}
+\]</div>
+<ul class="list-tight"><li><strong>方法 A（教材试探法，考场超实用）</strong>：</li></ul>
+<p>先试中点 \(d = -2.5\)：左边 \(\frac{1}{-1.5} = -0.6667\)；右边 \(\frac{1}{-2.5} + \frac{1}{-0.5} + \frac{1}{0.5} = -0.4000\)。右边偏大，略向右移试 \(d = -2.47\)：左边 \(\frac{1}{-1.47} = -0.6803\)；右边 \(\frac{1}{-2.47} + \frac{1}{-0.47} + \frac{1}{0.53} = -0.4049 - 2.1277 + 1.8868 = -0.6458\)。再微调到 \(d = -2.466\)：左边 \(-0.6821\)，右边 \(-0.6815\)，高度吻合！</p>
+<ul class="list-tight"><li><strong>方法 B（通分化三次方程复核）</strong>：</li></ul>
+<p>由 \(K^*(s) = -\frac{s(s+2)(s+3)}{s+1} = -\frac{s^3+5s^2+6s}{s+1}\)，令 \(\frac{\mathrm{d}K^*}{\mathrm{d}s} = 0\) 得分子：</p>
+<div class="formula">\[
+(3s^2 + 10s + 6)(s + 1) - (s^3 + 5s^2 + 6s)\cdot 1 = 0 \implies 2s^3 + 8s^2 + 10s + 6 = 0
+\]</div>
+<p>即 \(s^3 + 4s^2 + 5s + 3 = 0\)。唯一实根精确为 <strong>\(d \approx -2.4656\)</strong>（其余为一对共轭复根 \(-0.7672 \pm 0.7926\mathrm{j}\)，不在实轴上，舍去）。</p>
+<ul class="list-tight"><li><strong>分离点对应的 \(K^*\) 值</strong>（幅值条件）：</li></ul>
+<div class="formula">\[
+K^*(d) = \frac{|d|\cdot|d+2|\cdot|d+3|}{|d+1|} = \frac{2.4656 \times 0.4656 \times 0.5344}{1.4656} \approx 0.4186
+\]</div>
+<ul class="list-tight"><li><strong>分离角</strong>：两支在实轴相遇分离，分离角为 \(\pm 90^\circ\)（垂直实轴上下飞出）。</li><li><strong>第 6 步（法则 6：起始角与终止角）</strong>：</li></ul>
+<p>本题开环零极点全为实数，无复数极点或零点，本步无需计算。</p>
+<ul class="list-tight"><li><strong>第 7 步（法则 7：根轨迹与虚轴交点）</strong>：</li></ul>
+<p>闭环特征方程为 \(s(s+2)(s+3) + K^*(s+1) = 0 \iff s^3 + 5s^2 + (6 + K^*)s + K^* = 0\)。列劳斯表：</p>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">幂次</th>
+<th class="num">第 1 列</th>
+<th class="num">第 2 列</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">\(s^3\)</td>
+<td class="num">\(1\)</td>
+<td class="num">\(6 + K^*\)</td>
+</tr>
+<tr>
+<td class="num">\(s^2\)</td>
+<td class="num">\(5\)</td>
+<td class="num">\(K^*\)</td>
+</tr>
+<tr>
+<td class="num">\(s^1\)</td>
+<td class="num">\(\dfrac{5(6+K^*) - K^*}{5} = \dfrac{30 + 4K^*}{5}\)</td>
+<td class="num">\(0\)</td>
+</tr>
+<tr>
+<td class="num">\(s^0\)</td>
+<td class="num">\(K^*\)</td>
+<td class="num">\(0\)</td>
+</tr>
+</tbody></table></div>
+<p>当 \(K^* &gt; 0\) 时，第一列各项均严格大于 <code>0</code>（<code>30 + 4K*</code> 恒正），故<strong>根轨迹在 \(K^* &gt; 0\) 时永远不穿越虚轴！</strong>系统对任意 \(K^* &gt; 0\) 均为闭环稳定。 （核对渐近线与“根之和”：闭环三根之和恒为 \(-5\)；其中一支趋向 \(-1\)，故另外两支实部之和趋向 \(-5 - (-1) = -4\)，每支实部趋向 \(-2\)，恰从左侧贴近渐近线 \(\sigma = -2\) 奔向 \(\pm\mathrm{j}\infty\)！）</p>
+<p class="score-point"><strong>得分点：</strong>零极点与分支 1 分；实轴区间 \([-1,0]\) 与 \([-3,-2]\) 共 2 分；渐近线 \(\sigma_a=-2,\;\varphi_a=\pm 90^\circ\) 共 2 分；分离点 \(d\approx -2.47\) 与分离角 \(\pm 90^\circ\) 共 3 分；劳斯法证无虚轴交点 2 分；规范草图（见图 2）2 分。</p>
+<p class="self-check"><strong>自查：</strong>① 检验 \(d=-2.4656\) 处相角：零点 \(-1\) 在右侧（\(180^\circ\)），三个极点中 <code>0</code> 和 <code>-2</code> 在右侧（各 \(180^\circ\)）、<code>-3</code> 在左侧（\(0^\circ\)），总相角 \(180^\circ - (180^\circ + 180^\circ + 0^\circ) = -180^\circ\)，精确满足！② \(K^*=0.4186\) 时闭环特征方程 \(s^3+5s^2+6.4186s+0.4186=0\) 的三根为 \(-2.4656,\;-2.4656,\;-0.0689\)，恰在 \(d\) 处形成二重根。</p>
+</div>
+</article>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="t2 d2">
+  <title id="t2">例 4-1 零极点、渐近线与完整根轨迹图</title>
+  <desc>等比例 s 平面画出 G(s)=K*(s+1)/[s(s+2)(s+3)] 的开环零点 -1、极点 0、-2、-3、实轴根轨迹区间 [-1,0] 与 [-3,-2]、位于实轴 -2 处的 ±90 度垂直渐近线、精确分离点 d=-2.466 及两支奔向无穷远的复数根轨迹曲线。</desc>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="390" rx="8" fill="#FCFBF7" stroke="#DCD8CA" stroke-width="1"/>
+  <!-- 淡网格（1 单位 = 45px，原点 335, 195） -->
+  <g stroke="#EBE8DC" stroke-width="1">
+    <line x1="155" y1="20" x2="155" y2="370"/>
+    <line x1="200" y1="20" x2="200" y2="370"/>
+    <line x1="245" y1="20" x2="245" y2="370"/>
+    <line x1="290" y1="20" x2="290" y2="370"/>
+    <line x1="380" y1="20" x2="380" y2="370"/>
+    <line x1="120" y1="60" x2="405" y2="60"/>
+    <line x1="120" y1="105" x2="405" y2="105"/>
+    <line x1="120" y1="150" x2="405" y2="150"/>
+    <line x1="120" y1="240" x2="405" y2="240"/>
+    <line x1="120" y1="285" x2="405" y2="285"/>
+    <line x1="120" y1="330" x2="405" y2="330"/>
+  </g>
+  <!-- 渐近线 σa = -2 (x=245)，90°/270° -->
+  <line x1="245" y1="18" x2="245" y2="374" stroke="#7B6843" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="252" y="34" font-size="12" font-weight="700" fill="#7B6843">渐近线 σₐ=-2 (90°)</text>
+  <text x="252" y="366" font-size="12" font-weight="700" fill="#7B6843">渐近线 (270°)</text>
+  <!-- 实轴与虚轴 -->
+  <line x1="115" y1="195" x2="412" y2="195" stroke="#2C3027" stroke-width="1.4"/>
+  <polygon points="412,195 403,190 403,200" fill="#2C3027"/>
+  <text x="415" y="199" font-size="12.5" font-weight="700" fill="#2C3027">σ</text>
+  <line x1="335" y1="376" x2="335" y2="18" stroke="#2C3027" stroke-width="1.4"/>
+  <polygon points="335,18 330,27 340,27" fill="#2C3027"/>
+  <text x="342" y="26" font-size="12.5" font-weight="700" fill="#2C3027">jω</text>
+  <!-- 坐标刻度文字 -->
+  <text x="326" y="154" font-size="11.5" fill="#6D7161" text-anchor="end">1</text>
+  <text x="326" y="109" font-size="11.5" fill="#6D7161" text-anchor="end">2</text>
+  <text x="326" y="64" font-size="11.5" fill="#6D7161" text-anchor="end">3</text>
+  <text x="326" y="244" font-size="11.5" fill="#6D7161" text-anchor="end">-1</text>
+  <text x="326" y="289" font-size="11.5" fill="#6D7161" text-anchor="end">-2</text>
+  <text x="326" y="334" font-size="11.5" fill="#6D7161" text-anchor="end">-3</text>
+  <text x="155" y="213" font-size="11.5" fill="#6D7161" text-anchor="middle">-4</text>
+  <text x="380" y="213" font-size="11.5" fill="#6D7161" text-anchor="middle">1</text>
+  <!-- 实轴根轨迹粗线 [-1, 0] 与 [-3, -2] -->
+  <line x1="290" y1="195" x2="335" y2="195" stroke="#4E5739" stroke-width="3.6"/>
+  <line x1="200" y1="195" x2="245" y2="195" stroke="#4E5739" stroke-width="3.6"/>
+  <!-- 实轴方向箭头 -->
+  <line x1="322" y1="195" x2="306" y2="195" stroke="#4E5739" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <line x1="238" y1="195" x2="231" y2="195" stroke="#4E5739" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <line x1="206" y1="195" x2="216" y2="195" stroke="#4E5739" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <!-- 复数根轨迹（Python 精确计算坐标点，K* 从 0.4186 到 17.5） -->
+  <polyline fill="none" stroke="#4E5739" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"
+    points="224.0,194.9 224.1,191.2 224.2,187.8 224.4,183.8 224.8,179.1 225.4,173.0 226.5,165.4 227.8,157.3 229.6,147.1 232.1,134.3 234.2,121.8 236.6,105.3 238.7,86.3 240.2,65.8 241.5,41.2 242.3,17.1"/>
+  <polyline fill="none" stroke="#4E5739" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"
+    points="224.0,195.1 224.1,198.8 224.2,202.2 224.4,206.2 224.8,210.9 225.4,217.0 226.5,224.6 227.8,232.7 229.6,242.9 232.1,255.7 234.2,268.2 236.6,284.7 238.7,303.7 240.2,324.2 241.5,348.8 242.3,372.9"/>
+  <!-- 复数分支方向箭头 -->
+  <line x1="238.0" y1="92" x2="239.2" y2="78" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr2)"/>
+  <line x1="238.0" y1="298" x2="239.2" y2="312" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr2)"/>
+  <!-- K*=4 示例点 -->
+  <circle cx="234.2" cy="121.8" r="4" fill="#7B6843" stroke="#FCFBF7" stroke-width="1"/>
+  <text x="226" y="121" font-size="11.5" font-weight="700" fill="#7B6843" text-anchor="end">K*=4</text>
+  <!-- 分离点 d=-2.466 -->
+  <circle cx="224.0" cy="195" r="4.5" fill="#7B6843" stroke="#2C3027" stroke-width="1.2"/>
+  <line x1="224" y1="195" x2="180" y2="245" stroke="#7B6843" stroke-width="1.1"/>
+  <text x="178" y="259" font-size="12" font-weight="700" fill="#7B6843" text-anchor="middle">d ≈ −2.466</text>
+  <text x="178" y="275" font-size="11.5" fill="#6D7161" text-anchor="middle">(K* ≈ 0.419)</text>
+  <!-- 开环极点 × (0, -2, -3) -->
+  <g stroke="#A36552" stroke-width="2.5">
+    <line x1="329" y1="189" x2="341" y2="201"/><line x1="341" y1="189" x2="329" y2="201"/>
+    <line x1="239" y1="189" x2="251" y2="201"/><line x1="251" y1="189" x2="239" y2="201"/>
+    <line x1="194" y1="189" x2="206" y2="201"/><line x1="206" y1="189" x2="194" y2="201"/>
+  </g>
+  <text x="346" y="216" font-size="12" font-weight="700" fill="#A36552">0</text>
+  <text x="252" y="216" font-size="12" font-weight="700" fill="#A36552">-2</text>
+  <text x="198" y="216" font-size="12" font-weight="700" fill="#A36552" text-anchor="end">-3</text>
+  <!-- 开环零点 ○ (-1) -->
+  <circle cx="290" cy="195" r="6.5" fill="#FCFBF7" stroke="#4E5739" stroke-width="2.5"/>
+  <text x="290" y="216" font-size="12" font-weight="700" fill="#4E5739" text-anchor="middle">-1</text>
+  <!-- 右侧七步参数摘要卡 -->
+  <rect x="448" y="26" width="252" height="338" rx="8" fill="#F0F2E8" stroke="#747C5A" stroke-width="1.3"/>
+  <text x="466" y="54" font-size="14" font-weight="700" fill="#2C3027">例 4-1 七法则速查卡</text>
+  <text x="466" y="76" font-size="12" fill="#4E5739">G(s) = K*(s+1) / [s(s+2)(s+3)]</text>
+  <line x1="466" y1="88" x2="682" y2="88" stroke="#747C5A" stroke-width="1"/>
+  <text x="466" y="114" font-size="12.5" font-weight="700" fill="#2C3027">1. 起点/终点：</text>
+  <text x="478" y="132" font-size="12" fill="#6D7161">× 0, -2, -3 ｜ ○ -1 及 2 个 ∞</text>
+  <text x="466" y="156" font-size="12.5" font-weight="700" fill="#2C3027">2. 分支数：</text>
+  <text x="478" y="174" font-size="12" fill="#6D7161">3 条，连续且对称于实轴</text>
+  <text x="466" y="198" font-size="12.5" font-weight="700" fill="#2C3027">3. 渐近线：</text>
+  <text x="478" y="216" font-size="12" fill="#6D7161">σₐ = -2，φₐ = 90°, 270°</text>
+  <text x="466" y="240" font-size="12.5" font-weight="700" fill="#2C3027">4. 实轴轨迹：</text>
+  <text x="478" y="258" font-size="12" fill="#6D7161">[-1, 0] 与 [-3, -2]</text>
+  <text x="466" y="282" font-size="12.5" font-weight="700" fill="#2C3027">5. 分离点：</text>
+  <text x="478" y="300" font-size="12" fill="#6D7161">d ≈ -2.466，K* ≈ 0.419，±90°</text>
+  <text x="466" y="324" font-size="12.5" font-weight="700" fill="#2C3027">6-7. 交点/稳定性：</text>
+  <text x="478" y="342" font-size="12" fill="#4E5739">无虚轴交点 → K*&gt;0 全域稳定</text>
+</svg>
+<figcaption><strong>图 2｜例 4-1 零极点、渐近线与完整根轨迹图（等比例网格）</strong> 曲线严格按闭环极点轨迹描点绘制，两支复轨迹自 d≈-2.466 垂直分离后贴左侧逼近 σₐ=-2。</figcaption>
+</figure>
+<p><strong>变式提示</strong>：如果把本例零点 <code>-1</code> 挪到 <code>-4</code>（变成零点在所有极点左边），那么右侧实轴不再是 \([-1,0]\)，渐近线交点也会右移甚至进右半平面，这时就<strong>一定会穿越虚轴</strong>，第 7 步的劳斯临界 \(K^*\) 便成了决定稳定范围的关键！</p>
+<p>---</p>
+</section>
+<section id="sec-2">
+<h2><span class="sec">SECTION 02</span>简答必背</h2>
+<h3 id="kp-2-1">2.1 Q6 劳斯稳定判据完整表述及两种特殊情形处理</h3>
+<aside class="callout memo">
+<p><span class="callout-label">必背</span>考试简答题按“<strong>采分关键词</strong>”给分。下面加粗与高亮词必须闭卷一字不差背下来，尤其是<strong>判据最后一句</strong>！</p>
+</aside>
+<p><strong>标准满分答题模板（10 分）</strong>：</p>
+<ol class="list-tight"><li><strong>适用前提</strong>：将线性定常系统的<strong>闭环特征方程</strong>整理为降幂形式 \(D(s) = a_0 s^n + a_1 s^{n-1} + \cdots + a_n = 0\)，且确保首项系数 <strong>\(a_0 &gt; 0\)</strong>，按奇数位、偶数位系数逐行构造<strong>劳斯表</strong>（空位补 <code>0</code>）。</li><li><strong>稳定充要条件</strong>：系统稳定的<strong>充分必要条件</strong>是——<strong>劳斯表第一列各元素全部大于零（全为正）</strong>。</li><li><strong>不稳定结论（必背最后一句）</strong>：若劳斯表第一列出现负数，则系统不稳定；且<mark>第一列元素符号改变的次数，等于特征方程在 \(s\) 右半平面的根的个数</mark>。</li><li><strong>特殊情形①——某行第一列元素为零，但其余元素不全为零</strong>：</li></ol>
+<ul class="list-tight"><li>可用极小正数 <strong>\(\varepsilon \to 0^+\)</strong> 代替该零元素继续运算，最后依据 \(\varepsilon \to 0^+\) 时第一列各元素的符号变化次数判稳；</li><li>或者用正因子 <strong>\((s + a)\)</strong>（\(a &gt; 0\)）乘以原特征方程，展开后对新方程重列劳斯表（不增加右半平面根）。</li></ul>
+<ol class="list-tight"><li><strong>特殊情形②——劳斯表中出现全零行</strong>：</li></ol>
+<ul class="list-tight"><li>说明特征方程存在<strong>大小相等、符号相反的对称根</strong>（如纯虚根 \(\pm\mathrm{j}\omega\)、对称实根 \(\pm\sigma\) 或四重对称复根）；</li><li>取全零行<strong>紧挨上一行</strong>的系数构造<strong>辅助方程 \(F(s) = 0\)</strong>，对其求导 \(\mathrm{d}F(s)/\mathrm{d}s\) 并用导数方程系数<strong>替代全零行</strong>继续计算；同时解 \(F(s) = 0\) 可求得全部对称根（含纯虚根）。</li></ul>
+<p><strong>30 秒闭卷口述自查（6 个采分钩子）</strong>：① 闭环特征方程 \(a_0&gt;0\)；② 第一列全为正；③ <strong>变号次数 = 右半平面根数</strong>；④ 首列零 → \(\varepsilon\) 或乘 \((s+a)\)；⑤ 全零行 → 上一行建辅助方程求导替代；⑥ 辅助方程给出对称根/纯虚根。</p>
+<p>---</p>
+</section>
+<section id="sec-3">
+<h2><span class="sec">SECTION 03</span>易错点与考场技巧</h2>
+<h3 id="kp-3-1">3.1 易错点</h3>
+<ol class="list-tight"><li><strong>拿“开环分母”直接列劳斯表</strong>：劳斯表判的是<strong>闭环稳定性</strong>！单位负反馈必须先写 \(D(s) = N(s) + M(s) = 0\)（分子加分母等于 0），带反馈环节 \(H(s)\) 时要写 \(1 + G(s)H(s) = 0\) 的分子多项式。</li><li><strong>首项为负没先翻号</strong>：如果题干写成 \(-s^3 + 2s^2 + 3s + 1 = 0\)，必须先整体乘 \(-1\) 使 \(a_0 &gt; 0\)，再列劳斯表，否则符号全反。</li><li><strong>辅助方程约分时乘了负数</strong>：全零行上方若是 <code>(-5, -5, 10)</code>，求导必须保留负号写 <code>(-20, -10)</code>，<strong>严禁为了好看先除 <code>-5</code></strong>。</li><li><strong>把 \(K\) 与 \(K^*\) 混用</strong>：根轨迹幅值条件、渐近线公式都是针对<strong>零极点首一型</strong>中的根轨迹增益 \(K^*\)；而工程开环增益 \(K\) 来自尾一型，换算差了所有时间常数的乘积！</li><li><strong>分离点解出不检验实轴区间</strong>：只要是包含零点的根轨迹，分离点方程往往解出 2～3 个实根，<strong>不在法则 4 实轴根轨迹区间上的实根一定是增根</strong>，直接写上去会扣 1～2 分。</li></ol>
+<h3 id="kp-3-2">3.2 得分技巧</h3>
+<ul class="list-tight"><li><strong>劳斯表三大秒验法</strong>：① 最后一行 \(s^0\) 必等于常数项 \(a_n\)；② 遇到大整数/分数行，同乘或同除一个<strong>正数</strong>化简后再往下算（例如 <code>(12, 48)</code> 先除以 <code>12</code> 变 <code>(1, 4)</code>）；③ 三阶系统直接用“\(a_1 a_2 &gt; a_0 a_3\) 且全正”核对劳斯不等式。</li><li><strong>求临界振荡频率不重列大表</strong>：逆用算出临界 \(K_{\mathrm{cr}}\) 后，只要把它代回 \(s^2\) 行（三个数变两个数）写 \(a s^2 + c = 0\)，开方 \(\omega_c = \sqrt{c/a}\) 一秒出来；有余力再把 \(s = \mathrm{j}\omega_c\) 代回 \(D(s)\) 看实部虚部是不是同时等于 0！</li><li><strong>根轨迹“先定性后定量”</strong>：哪怕考场上分离点三次方程实在解慢了，也务必先把<strong>零极点、实轴轨迹、渐近线、虚轴交点、箭头方向</strong>全画对，然后用中点试探法保留 2 位小数写上，步骤分能拿到 10～11/12 分。</li><li><strong>计算器 <code>DEG</code> 模式固定</strong>：算向量夹角时确认屏幕顶部显示 <code>D</code>（DEG），切忌把弧度当度数加减！</li></ul>
+<p>---</p>
+</section>
+<section id="sec-4">
+<h2><span class="sec">SECTION 04</span>限时练习（8 题）</h2>
+<blockquote><p><strong>闭卷计时</strong>：建议 40 分钟独立完成，严禁翻看第 1～3 节。完成后再统一对照第 6 节解析打分订正。</p></blockquote>
+<h3 id="kp-4-1">4.1 概念选择/填空</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q1</span><span class="qtag">概念</span><span class="qtag">选择</span><span class="qtag">来源：自编</span><span class="qtag">改编自课堂重点图 劳斯表</span></div>
+<p>关于线性定常系统的稳定性与劳斯稳定判据，下列说法正确的是（ ）。</p>
+<p class="quiz-options">A. 只要高阶闭环特征方程的各项系数均存在且全为正，系统就一定渐近稳定</p>
+<p class="quiz-options">B. 若特征方程缺某一项或含负系数，不用列劳斯表即可确定右半平面根的精确个数</p>
+<p class="quiz-options">C. 劳斯表第一列出现负数时系统不稳定，且第一列符号改变的次数等于特征方程在 \(s\) 右半平面的根的个数</p>
+<p class="quiz-options">D. 当劳斯表出现全零行但第一列变号次数为 0 时，系统一定渐近稳定</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q2</span><span class="qtag">概念</span><span class="qtag">填空</span><span class="qtag">来源：自编</span><span class="qtag">依据教材第 4 章法则 3 与法则 4</span></div>
+<p>某单位负反馈系统的开环传递函数为 \(G(s) = \dfrac{K^*(s + 2)}{s(s + 1)(s + 3)(s + 5)}\)（\(K^* &gt; 0\)）。</p>
+<p>(1) 该系统趋向无穷远的根轨迹分支有 <code>______</code> 条，渐近线倾角分别为 <code>______</code>；</p>
+<p>(2) 实轴上属于 \(180^\circ\) 根轨迹的区间是 <code>______</code>。</p>
+</div>
+<h3 id="kp-4-2">4.2 必做计算</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q3</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：自编</span><span class="qtag">标准劳斯表正用</span></div>
+<p>已知某系统的闭环特征方程为</p>
+<div class="formula">\[
+s^4 + 2s^3 + 3s^2 + 4s + 5 = 0
+\]</div>
+<p>试用劳斯稳定判据判断该系统的稳定性，并求出系统在 \(s\) 右半平面与左半平面各有几个特征根。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q4</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材第 3 章首列零情形</span></div>
+<p>已知某系统的闭环特征方程为</p>
+<div class="formula">\[
+s^4 + s^3 + 2s^2 + 2s + 3 = 0
+\]</div>
+<p>请分别用 <strong>\(\varepsilon\) 替代法</strong> 与 <strong>乘正因子 \((s + 2)\) 法</strong> 构造劳斯表，判断系统稳定性并求出 \(s\) 右半平面的特征根个数。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q5</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：自编</span><span class="qtag">劳斯全零行与纯虚根</span></div>
+<p>已知某系统的闭环特征方程为</p>
+<div class="formula">\[
+s^5 + s^4 + 11s^3 + 12s^2 + 18s + 27 = 0
+\]</div>
+<p>试用劳斯稳定判据求出系统在 \(s\) 右半平面、虚轴上及左半平面各有多少个特征根，并写出纯虚根的值。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q6</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 3-13 / 3-14 型</span></div>
+<p>已知单位负反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K}{s(s + 1)(s + 3)}
+\]</div>
+<p>试求闭环系统稳定时的 \(K\) 取值范围；当系统处于临界稳定时，求临界增益 \(K_{\mathrm{cr}}\) 与等幅振荡角频率 \(\omega_c\)。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q7</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：自编</span><span class="qtag">无零点三阶根轨迹全要素计算</span></div>
+<p>已知单位负反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K^*}{s(s + 2)(s + 4)} \qquad (K^* &gt; 0)
+\]</div>
+<p>试求：(1) 根轨迹分支数与实轴根轨迹区间；(2) 渐近线交点 \(\sigma_a\) 与倾角 \(\varphi_a\)；(3) 实轴分离点 \(d\) 及对应的 \(K^*\) 值；(4) 根轨迹与虚轴交点及系统闭环稳定时的 \(K^*\) 范围。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q8</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：自编</span><span class="qtag">含零点与重极点根轨迹计算</span></div>
+<p>已知单位负反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K^*(s + 2)}{s(s + 1)^2} \qquad (K^* &gt; 0)
+\]</div>
+<p>试求：(1) 根轨迹起点、终点与实轴根轨迹区间；(2) 渐近线交点 \(\sigma_a\) 与倾角 \(\varphi_a\)；(3) 分离点方程的全部实根，指出哪个是有效分离点、哪个是增根必须舍去，并求有效分离点对应的 \(K^*\) 值；(4) 用劳斯判据判断根轨迹是否穿越虚轴。</p>
+</div>
+<p>---</p>
+</section>
+<section id="sec-5">
+<h2><span class="sec">SECTION 05</span>闭卷复盘清单</h2>
+<p>完成练习与核对后，逐项闭卷勾选（未达标的项标注到错题本）：</p>
+<ul class="check-list"><li><input type="checkbox"><span>能不看公式写出 \(D(s)=0\) 的稳定充要条件和“必要非充分”反例提示。</span></li><li><input type="checkbox"><span>能闭卷画出劳斯表前四行，并默写出 \(b_1, b_2, c_1\) 的十字交叉公式。</span></li><li><input type="checkbox"><span>牢记并复核了 <code>s⁰</code> 行必等于常数项 \(a_n\) 的自查习惯。</span></li><li><input type="checkbox"><span>能用 \(\varepsilon \to 0^+\) 法和乘 \((s+a)\) 法同时解对练习 4，结果均为右半平面 2 个根。</span></li><li><input type="checkbox"><span>遇到全零行时，不会把辅助方程除以负数再求导，能正确区分纯虚根与对称实根。</span></li><li><input type="checkbox"><span>逆用劳斯判据时，能先列出<strong>闭环</strong>特征方程并把第一列所有不等式取交集。</span></li><li><input type="checkbox"><span>能一字不差背出简答 <strong>Q6</strong>（特别是最后一句：<mark>第一列变号次数 = 右半平面根数</mark>）。</span></li><li><input type="checkbox"><span>能默写根轨迹幅值条件、相角条件以及法则 3（渐近线）、法则 4（实轴）、法则 5（分离点）公式。</span></li><li><input type="checkbox"><span>独立完成了 <code>例 4-1</code> 与练习 7、练习 8 的分离点验证，懂得舍去不在实轴根轨迹上的增根。</span></li><li><input type="checkbox"><span>确认本次限时练习 8 题得分率是否达到 <strong>≥80%</strong>，记录最易算错的那一步留待 Day 5 回炉。</span></li></ul>
+<p>---</p>
+</section>
+<section id="sec-6">
+<h2><span class="sec">SECTION 06</span>参考答案与解析</h2>
+<h3 id="kp-6-1">6.1 概念题答案</h3>
+<details>
+<summary>第 1 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>1. <strong>C</strong></p>
+<p><strong>关键步骤：</strong></p>
+<ul class="list-tight"><li>A 错：系数全正不缺项只是 3 阶及以上系统的<strong>必要条件</strong>，不是充分条件（如母题 <code>3-11</code> 系数全正却不稳定）。</li><li>B 错：缺项或含负系数只能“立刻定性判不稳定”，<strong>不能直接看出右半平面根个数</strong>，仍必须列劳斯表（遇首列零/全零行按特殊情形处理）数变号次数。</li><li>C 对：正是劳斯稳定判据的核心充要表述与必背末句。</li><li>D 错：出现全零行说明存在对称根（常见纯虚根 \(\pm\mathrm{j}\omega\)）；即使变号次数为 0，只要有纯虚根，系统也是<strong>临界稳定</strong>而非渐近稳定。</li></ul>
+<p><strong>易错提醒：</strong>简答与选择最常在“必要 vs 充要”和“临界稳定 vs 渐近稳定”上挖坑，看到“一定稳定”“直接看出根数”立刻提高警惕！</p>
+</div>
+</details>
+<details>
+<summary>第 2 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>2. (1) <strong>\(3\) 条；\(60^\circ,\; 180^\circ,\; 300^\circ\)（或 \(\pm 60^\circ,\; 180^\circ\)）</strong>；(2) <strong>\([-1, 0]\) 与 \([-3, -2]\) 与 \((-\infty, -5]\)</strong></p>
+<p><strong>关键步骤：</strong></p>
+<ul class="list-tight"><li>(1) 开环极点 \(n = 4\)（\(0, -1, -3, -5\)），有限零点 \(m = 1\)（\(-2\)）。故趋向无穷远的分支数为 \(n - m = 4 - 1 = 3\) 条。倾角 \(\varphi_a = \frac{(2k+1)\pi}{3}\)（\(k=0,1,2\)），得 \(60^\circ, 180^\circ, 300^\circ\)。</li><li>(2) 把实零极点从右到左排序：<code>0</code>, <code>-1</code>, <code>-2</code>, <code>-3</code>, <code>-5</code>。依次检验区间右侧总数：</li><li>\((0, +\infty)\)：0 个（偶）→ 否；</li><li>\([-1, 0]\)：1 个（奇）→ <strong>是</strong>；</li><li>\((-2, -1)\)：2 个（偶）→ 否；</li><li>\([-3, -2]\)：3 个（奇）→ <strong>是</strong>；</li><li>\((-5, -3)\)：4 个（偶）→ 否；</li><li>\((-\infty, -5]\)：5 个（奇）→ <strong>是</strong>（正好对应 \(180^\circ\) 那条渐近线！）。</li></ul>
+<p><strong>易错提醒：</strong>数区间右侧个数时，<strong>零点和极点一视同仁全都计入</strong>，不要漏掉零点 <code>-2</code>！</p>
+</div>
+</details>
+<h3 id="kp-6-2">6.2 必做计算答案</h3>
+<details>
+<summary>第 3 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>3. <strong>系统不稳定；\(s\) 右半平面有 2 个特征根，左半平面有 2 个特征根。</strong></p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li>检查：\(a_0 = 1 &gt; 0\)，各项系数 \(1, 2, 3, 4, 5\) 全正不缺项，满足必要条件，列劳斯表。</li><li>排前两行：\(s^4\) 行 <code>(1, 3, 5)</code>；\(s^3\) 行 <code>(2, 4, 0)</code>。</li><li>逐行计算：</li></ol>
+<ul class="list-tight"><li>\(s^2\) 行第 1 列：\(b_1 = \dfrac{2\times 3 - 1\times 4}{2} = \dfrac{2}{2} = 1\)；</li><li>\(s^2\) 行第 2 列：\(b_2 = \dfrac{2\times 5 - 1\times 0}{2} = 5\)；</li><li>\(s^1\) 行第 1 列：\(c_1 = \dfrac{1\times 4 - 2\times 5}{1} = 4 - 10 = -6\)；</li><li>\(s^0\) 行第 1 列：\(d_1 = \dfrac{(-6)\times 5 - 1\times 0}{-6} = 5\)（核对等于常数项 <code>5</code>）。</li></ul>
+<ol class="steps"><li>完整劳斯表第一列为：\(1\;(+),\; 2\;(+),\; 1\;(+),\; -6\;(-),\; 5\;(+)\)。</li><li>变号次数：由 \(1 \to -6\) 第 1 次，由 \(-6 \to 5\) 第 2 次，共 <strong>2 次</strong>。且未出现全零行，无虚轴根。故右半平面有 <strong>2 个</strong>特征根，左半平面有 \(4 - 2 = 2\) 个特征根，<strong>系统不稳定</strong>。</li></ol>
+<p><strong>易错提醒：</strong>从 \(-6\) 变到 \(5\) 容易被漏数！一定要顺着第一列把每一项旁边都写上 <code>(+)</code> 或 <code>(-)</code>，相邻异号画一个勾，数勾的个数最稳。（Python 复算四根：\(-1.2878\pm 0.8579\mathrm{j},\; 0.2878\pm 1.4161\mathrm{j}\)，右半平面恰 2 个。）</p>
+</div>
+</details>
+<details>
+<summary>第 4 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>4. <strong>系统不稳定；\(s\) 右半平面有 2 个特征根（两种方法结果一致）。</strong></p>
+<p><strong>关键步骤：</strong></p>
+<ul class="list-tight"><li><strong>方法一（\(\varepsilon \to 0^+\) 法）</strong>：</li></ul>
+<ol class="steps"><li>排前两行：\(s^4\) 行 <code>(1, 2, 3)</code>；\(s^3\) 行 <code>(1, 2, 0)</code>。</li><li>算 \(s^2\) 行：\(b_1 = \dfrac{1\times 2 - 1\times 2}{1} = 0\)，\(b_2 = \dfrac{1\times 3 - 0}{1} = 3\)。出现<strong>首列为零但其余不全为零</strong>（不是全零行！）。</li><li>用极小正数 \(\varepsilon &gt; 0\) 替换 <code>0</code>，得 \(s^2\) 行 <code>(\varepsilon, 3)</code>。</li><li>算 \(s^1\) 行：\(c_1 = \dfrac{\varepsilon\times 2 - 1\times 3}{\varepsilon} = \dfrac{2\varepsilon - 3}{\varepsilon}\)。当 \(\varepsilon \to 0^+\) 时，分子趋近 \(-3\)、分母为正，故 \(c_1 &lt; 0\)。</li><li>算 \(s^0\) 行：\(d_1 = 3 &gt; 0\)（等于常数项 <code>3</code>）。</li><li>第一列符号依次为 \(1\;(+),\; 1\;(+),\; \varepsilon\;(+),\; \frac{2\varepsilon-3}{\varepsilon}\;(-),\; 3\;(+)\)，<strong>变号 2 次</strong> → 右半平面 <strong>2 个根</strong>，系统不稳定。</li></ol>
+<ul class="list-tight"><li><strong>方法二（乘正因子 \((s + 2)\) 法）</strong>：</li></ul>
+<ol class="steps"><li>展开新方程：</li></ol>
+<div class="formula">\[
+\begin{aligned}
+(s + 2)(s^4 + s^3 + 2s^2 + 2s + 3) &amp;= s^5 + s^4 + 2s^3 + 2s^2 + 3s \\
+&amp;\quad + 2s^4 + 2s^3 + 4s^2 + 4s + 6 \\
+&amp;= s^5 + 3s^4 + 4s^3 + 6s^2 + 7s + 6 = 0
+\end{aligned}
+\]</div>
+<ol class="steps"><li>列新劳斯表：</li></ol>
+<ul class="list-tight"><li>\(s^5\) 行：<code>(1, 4, 7)</code>；</li><li>\(s^4\) 行：<code>(3, 6, 6)</code>；</li><li>\(s^3\) 行：\(b_1 = \frac{3\times 4 - 1\times 6}{3} = 2\)，\(b_2 = \frac{3\times 7 - 1\times 6}{3} = 5\)；</li><li>\(s^2\) 行：\(c_1 = \frac{2\times 6 - 3\times 5}{2} = -\frac{3}{2}\)，\(c_2 = \frac{2\times 6 - 0}{2} = 6\)；</li><li>\(s^1\) 行：\(d_1 = \frac{(-3/2)\times 5 - 2\times 6}{-3/2} = \frac{-15/2 - 12}{-3/2} = \frac{-39/2}{-3/2} = 13\)；</li><li>\(s^0\) 行：\(6\)（等于新常数项 <code>6</code>）。</li></ul>
+<ol class="steps"><li>第一列依次为 \(1\;(+),\; 3\;(+),\; 2\;(+),\; -\frac{3}{2}\;(-),\; 13\;(+),\; 6\;(+)\)，同样<strong>变号 2 次</strong> → 右半平面 <strong>2 个根</strong>，系统不稳定。</li></ol>
+<p><strong>易错提醒：</strong>乘正因子展开时，最容易漏掉错位相加中的某一项；展开完立刻用 \(s=1\) 代入核对：\((1+2)(1+1+2+2+3) = 3\times 9 = 27\)，新方程 \(1+3+4+6+7+6 = 27\)，一秒防错！（Python 复算原方程四根：\(-0.9057\pm 0.9020\mathrm{j},\; 0.4057\pm 1.2928\mathrm{j}\)。）</p>
+</div>
+</details>
+<details>
+<summary>第 5 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>5. <strong>右半平面 2 个根，虚轴上 2 个根（\(s = \pm 3\mathrm{j}\)），左半平面 1 个根；系统不稳定。</strong></p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li>排前两行：\(s^5\) 行 <code>(1, 11, 18)</code>；\(s^4\) 行 <code>(1, 12, 27)</code>。</li><li>算 \(s^3\) 行：</li></ol>
+<ul class="list-tight"><li>\(b_1 = \dfrac{1\times 11 - 1\times 12}{1} = -1\)；</li><li>\(b_2 = \dfrac{1\times 18 - 1\times 27}{1} = -9\)。</li></ul>
+<ol class="steps"><li>算 \(s^2\) 行：</li></ol>
+<ul class="list-tight"><li>\(c_1 = \dfrac{(-1)\times 12 - 1\times(-9)}{-1} = \dfrac{-12 + 9}{-1} = 3\)；</li><li>\(c_2 = \dfrac{(-1)\times 27 - 1\times 0}{-1} = 27\)。</li></ul>
+<ol class="steps"><li>算 \(s^1\) 行：\(d_1 = \dfrac{3\times(-9) - (-1)\times 27}{3} = \dfrac{-27 + 27}{3} = 0\)，其余为 <code>0</code> → <strong>出现全零行！</strong></li><li>构造辅助方程（由 \(s^2\) 行）：\(F(s) = 3s^2 + 27 = 0\)。求导得 \(\mathrm{d}F/\mathrm{d}s = 6s\)，替代 \(s^1\) 行为 <code>(6, 0)</code>。</li><li>算 \(s^0\) 行：\(27\)（等于常数项 <code>27</code>）。</li><li>读结果：第一列为 \(1\;(+),\; 1\;(+),\; -1\;(-),\; 3\;(+),\; 6\;(+),\; 27\;(+)\)，符号改变 <strong>2 次</strong>（<code>1 → -1</code> 与 <code>-1 → 3</code>）→ 右半平面有 <strong>2 个根</strong>。解 \(3s^2 + 27 = 0 \implies s^2 = -9 \implies\) 纯虚根为 <strong>\(s_{1,2} = \pm 3\mathrm{j}\)</strong>（共 2 个）。故左半平面根数 = \(5 - 2 - 2 = \mathbf{1}\) 个。</li></ol>
+<p><strong>易错提醒：</strong>别忘了题目问了“左半平面几个根”！而且如果系统本身有右半平面根，<strong>虽然有一对纯虚根，系统整体仍是不稳定</strong>，不能说“临界稳定”。（Python 复算五根：\(-1.2757,\; \pm 3\mathrm{j},\; 0.1378\pm 1.5273\mathrm{j}\)。）</p>
+</div>
+</details>
+<details>
+<summary>第 6 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>6. <strong>稳定范围 \(0 &lt; K &lt; 12\)；临界增益 \(K_{\mathrm{cr}} = 12\)；临界振荡角频率 \(\omega_c = \sqrt{3} \approx 1.7321\;\mathrm{rad/s}\)。</strong></p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li>闭环特征方程（单位负反馈）：</li></ol>
+<div class="formula">\[
+D(s) = s(s+1)(s+3) + K = s(s^2 + 4s + 3) + K = s^3 + 4s^2 + 3s + K = 0
+\]</div>
+<ol class="steps"><li>列劳斯表：</li></ol>
+<ul class="list-tight"><li>\(s^3\) 行：<code>(1, 3)</code></li><li>\(s^2\) 行：<code>(4, K)</code></li><li>\(s^1\) 行：\(\dfrac{4\times 3 - 1\times K}{4} = \dfrac{12 - K}{4}\)</li><li>\(s^0\) 行：\(K\)</li></ul>
+<ol class="steps"><li>令第一列各项大于 0：\(\dfrac{12 - K}{4} &gt; 0\) 且 \(K &gt; 0 \implies \mathbf{0 &lt; K &lt; 12}\)。</li><li>临界分析：当 \(K_{\mathrm{cr}} = 12\) 时，\(s^1\) 行全零，代入 \(s^2\) 行辅助方程：</li></ol>
+<div class="formula">\[
+4s^2 + 12 = 0 \implies s^2 = -3 \implies s_{1,2} = \pm\mathrm{j}\sqrt{3}
+\]</div>
+<p>故临界振荡角频率 \(\omega_c = \sqrt{3} \approx 1.7321\;\mathrm{rad/s}\)【计算器开方】。</p>
+<p><strong>易错提醒：</strong>别漏掉 \(s^0\) 行的条件 \(K &gt; 0\)！若只写 \(K &lt; 12\) 会被扣 1～2 分。（验证：\(K=12\) 时 \(D(s) = (s+4)(s^2+3) = 0\)，三根确为 \(-4, \pm\mathrm{j}\sqrt{3}\)。）</p>
+</div>
+</details>
+<details>
+<summary>第 7 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>7. <strong>(1) 3 条，\([-2, 0]\) 与 \((-\infty, -4]\)；(2) \(\sigma_a = -2,\; \varphi_a = 60^\circ, 180^\circ, 300^\circ\)；(3) \(d = -2 + \frac{2\sqrt{3}}{3} \approx -0.8453,\; K^*(d) \approx 3.0792\)；(4) 虚轴交点 \(\pm 2\sqrt{2}\mathrm{j} \approx \pm 2.8284\mathrm{j}\)，稳定范围 \(0 &lt; K^* &lt; 48\)。</strong></p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li><strong>起点、终点与实轴</strong>：极点 \(p = 0, -2, -4\)（\(n = 3\)），无有限零点（\(m = 0\)）。共 <strong>3 条</strong>分支，均起于极点终于无穷远。从右到左检查实轴右侧个数：</li></ol>
+<ul class="list-tight"><li>\([-2, 0]\)：1 个（奇）→ <strong>是</strong>；</li><li>\((-4, -2)\)：2 个（偶）→ 否；</li><li>\((-\infty, -4]\)：3 个（奇）→ <strong>是</strong>。</li></ul>
+<ol class="steps"><li><strong>渐近线</strong>：\(n - m = 3\)，</li></ol>
+<ul class="list-tight"><li>交点：\(\sigma_a = \dfrac{0 - 2 - 4}{3} = -2\)；</li><li>倾角：\(\varphi_a = \dfrac{(2k+1)\pi}{3}\; (k=0,1,2) \Rightarrow \mathbf{60^\circ,\; 180^\circ,\; 300^\circ}\)。</li></ul>
+<ol class="steps"><li><strong>分离点与对应 \(K^*\)</strong>：无有限零点，列分离点方程：</li></ol>
+<div class="formula">\[
+\frac{1}{d} + \frac{1}{d + 2} + \frac{1}{d + 4} = 0
+\]</div>
+<p>等价于对 \(N(s) = s(s+2)(s+4) = s^3 + 6s^2 + 8s\) 求导令为 0：</p>
+<div class="formula">\[
+3d^2 + 12d + 8 = 0 \implies d = \frac{-12 \pm \sqrt{144 - 96}}{6} = -2 \pm \frac{2\sqrt{3}}{3}
+\]</div>
+<p>【计算器开方】得 \(d_1 \approx -0.8453\)（落在 \([-2, 0]\) 内，<strong>有效分离点！</strong>），\(d_2 \approx -3.1547\)（落在 \((-4, -2)\) 内，不在根轨迹上，<strong>增根舍去！</strong>）。 由幅值条件：</p>
+<div class="formula">\[
+K^*(d_1) = |d_1|\cdot|d_1+2|\cdot|d_1+4| = 0.8453 \times 1.1547 \times 3.1547 \approx 3.0792
+\]</div>
+<ol class="steps"><li><strong>虚轴交点与稳定范围</strong>：闭环特征方程 \(s^3 + 6s^2 + 8s + K^* = 0\)。劳斯表 \(s^1\) 行为 \(\dfrac{6\times 8 - K^*}{6} = \dfrac{48 - K^*}{6}\)，\(s^0\) 行为 \(K^*\)。令全正得稳定范围 <strong>\(0 &lt; K^* &lt; 48\)</strong>。当 \(K^* = 48\) 时，\(s^2\) 行辅助方程 \(6s^2 + 48 = 0 \implies s = \pm\mathrm{j}\sqrt{8} = \pm 2\sqrt{2}\mathrm{j} \approx \pm 2.8284\mathrm{j}\)。</li></ol>
+<p><strong>易错提醒：</strong>通分求分离点容易忘记检验增根！\(d_2 = -3.1547\) 是负 \(K^*\)（零度根轨迹）的分离点，必须明确写出“舍去”！（Python 验证：\(K^*(d_1)\) 时三根为 \(-4.3094, -0.8453, -0.8453\)；相角校验为 \(180.00^\circ\)。）</p>
+</div>
+</details>
+<details>
+<summary>第 8 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>8. <strong>(1) 极点 \(0, -1, -1\)（重），零点 \(-2\)；实轴区间 \([-2, 0]\)；(2) \(\sigma_a = 0,\; \varphi_a = 90^\circ, 270^\circ\)（与虚轴重合）；(3) 实根为 \(-1, -0.3820, -2.6180\)，有效分离点 \(d = -0.3820\)（\(K^* \approx 0.0902\)），舍去增根 \(-2.6180\)；(4) 不穿越虚轴（对任意 \(K^* &gt; 0\) 恒稳定）。</strong></p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li><strong>起点、终点与实轴</strong>：开环极点 \(p_1 = 0,\; p_2 = p_3 = -1\)（\(n = 3\)，\(-1\) 为<strong>二重极点</strong>），有限零点 \(z_1 = -2\)（\(m = 1\)）。 把实零极点计数（重极点按 2 个计！）：</li></ol>
+<ul class="list-tight"><li>\((0, +\infty)\)：0 个（偶）→ 否；</li><li>\((-1, 0]\)：1 个（奇）→ <strong>是</strong>；</li><li>\([-2, -1)\)：\(1 + 2 = 3\) 个（奇）→ <strong>是</strong>！（合并起来整个 \([-2, 0]\) 都是根轨迹！\(K^*\) 从 0 增大时，二重极点 \(-1\) 沿实轴向左右分开，一支向左奔向 <code>-2</code>，另一支向右迎战来自 <code>0</code> 的极点！）</li><li>\((-\infty, -2)\)：\(3 + 1 = 4\) 个（偶）→ 否。</li></ul>
+<ol class="steps"><li><strong>渐近线</strong>：\(n - m = 2\)，</li></ol>
+<ul class="list-tight"><li>交点：\(\sigma_a = \dfrac{(0 - 1 - 1) - (-2)}{3 - 1} = \dfrac{0}{2} = 0\)；</li><li>倾角：\(\varphi_a = \pm 90^\circ\)（即虚轴本身！）。</li></ul>
+<ol class="steps"><li><strong>分离点方程</strong>：由 \(K^*(s) = -\dfrac{s(s+1)^2}{s+2}\)，设 \(N(s) = s(s+1)^2 = s^3+2s^2+s\)，\(M(s) = s+2\)，令 \(N'(s)M(s) - N(s)M'(s) = 0\)：</li></ol>
+<div class="formula">\[
+(3s^2 + 4s + 1)(s + 2) - (s^3 + 2s^2 + s)\cdot 1 = 0
+\]</div>
+<p>展开合并：</p>
+<div class="formula">\[
+(3s^3 + 10s^2 + 9s + 2) - (s^3 + 2s^2 + s) = 2s^3 + 8s^2 + 8s + 2 = 0
+\]</div>
+<p>同除 <code>2</code> 并提取公因式 <code>(s + 1)</code>：</p>
+<div class="formula">\[
+s^3 + 4s^2 + 4s + 1 = (s + 1)(s^2 + 3s + 1) = 0
+\]</div>
+<p>解得三个实根：</p>
+<ul class="list-tight"><li>\(d_1 = -1\)（重极点本身，对应 \(K^* = 0\)，是起点而非 \(K^*&gt;0\) 的实轴再分离点）；</li><li>\(d_2 = \dfrac{-3 + \sqrt{5}}{2} \approx -0.3820\)（落在 \([-1, 0]\) 内，<strong>有效分离点！</strong>【计算器开方】）；</li><li>\(d_3 = \dfrac{-3 - \sqrt{5}}{2} \approx -2.6180\)（落在 \((-\infty, -2)\) 内，不在 \(180^\circ\) 根轨迹上，<strong>增根必须舍去！</strong>）。</li></ul>
+<p>代入幅值条件求有效分离点对应的 \(K^*\)：</p>
+<div class="formula">\[
+K^*(d_2) = \frac{|d_2|\cdot|d_2+1|^2}{|d_2+2|} = \frac{0.3820 \times (0.6180)^2}{1.6180} \approx 0.0902
+\]</div>
+<p>（精确值为 \(\dfrac{5\sqrt{5} - 11}{2} \approx 0.09017\)。）</p>
+<ol class="steps"><li><strong>虚轴交点检验</strong>：闭环特征方程 \(s(s+1)^2 + K^*(s+2) = s^3 + 2s^2 + (1+K^*)s + 2K^* = 0\)。劳斯表 \(s^1\) 行为：</li></ol>
+<div class="formula">\[
+\frac{2(1+K^*) - 1\cdot 2K^*}{2} = \frac{2}{2} = 1 &gt; 0
+\]</div>
+<p>\(s^0\) 行为 \(2K^* &gt; 0\)。第一列 \((1, 2, 1, 2K^*)\) 对任意 \(K^* &gt; 0\) 恒为正，故<strong>根轨迹永不穿越虚轴</strong>（从 \(s=-0.3820\) 垂直分离后，从左半平面一侧无限贴近虚轴趋向 \(\pm\mathrm{j}\infty\)）。</p>
+<p><strong>易错提醒：</strong>重极点 \(-1\) 跨过时奇偶性要加 <strong>2</strong>（不是加 1！），所以 \([-2, -1]\) 和 \([-1, 0]\) 两侧都是奇数，整段 \([-2, 0]\) 都是根轨迹！Python 校验 \(d_2\) 相角为 \(180.00^\circ\)、\(d_3\) 相角为 \(0.00^\circ\)。</p>
+</div>
+</details>
+<p>---</p>
+</section>
+<section id="sec-7">
+<h2><span class="sec">SECTION 07</span>重点复习与速记</h2>
+<h3 id="kp-7-1">7.1 必背公式与结论速记表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">徽章</th>
+<th>考点项</th>
+<th>核心公式 / 结论</th>
+<th>适用前提 / 避坑</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">★</td>
+<td>劳斯稳定充要条件</td>
+<td>第一列元素全为正；<mark>变号次数 = 右半平面根数</mark></td>
+<td>先确保闭环方程首项 \(a_0 &gt; 0\)</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>十字交叉公式</td>
+<td>\(b_1 = \dfrac{a_1 a_2 - a_0 a_3}{a_1}\)；\(b_2 = \dfrac{a_1 a_4 - a_0 a_5}{a_1}\)</td>
+<td>分母永远是上一行第 1 列；\(s^0\) 行必等于 \(a_n\)</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>三阶速判公式</td>
+<td>\(a_0, a_1, a_2, a_3 &gt; 0\) 且 \(a_1 a_2 &gt; a_0 a_3\)</td>
+<td>“内积大于外积”，秒验三阶劳斯表</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>根轨迹相角/幅值条件</td>
+<td>\(\sum\varphi_j - \sum\theta_i = (2k+1)\pi\)；\(K^* = \frac{\prod\lvert s-p_i\rvert}{\prod\lvert s-z_j\rvert}\)</td>
+<td>必须先化为<strong>零极点首一型</strong></td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>渐近线交点与倾角</td>
+<td>\(\sigma_a = \dfrac{\sum p_i - \sum z_j}{n - m}\)；\(\varphi_a = \dfrac{(2k+1)\pi}{n - m}\)</td>
+<td>仅 \(n &gt; m\) 时存在 \(n-m\) 条</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>分离点方程</td>
+<td>\(\sum_{i=1}^n \frac{1}{d-p_i} = \sum_{j=1}^m \frac{1}{d-z_j}\)</td>
+<td>解出必须回实轴根轨迹区间<strong>验增根</strong></td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>首列零 vs 全零行</td>
+<td>首列零：\(\varepsilon \to 0^+\) 或乘 \((s+a)\)；全零行：上一行建 \(F(s)=0\) 求导</td>
+<td>出现纯虚根时系统为<strong>临界稳定</strong></td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>\(K\) vs \(K^*\)</td>
+<td>\(K\) 是尾一型增益，\(K^*\) 是首一型根轨迹增益</td>
+<td>幅值条件算出的是 \(K^*\)，别答成 \(K\)</td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-7-2">7.2 口诀</h3>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>劳斯表口诀</strong>：奇偶交错排两行，空位补零首项正；左下右上减斜角，除以左下往下算；第一列看变号数，变几就是右几根。</p></div></div>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>特殊情形口诀</strong>：首列单零用 \(\varepsilon\)（或乘 \(s+a\)），整行全零找上头；辅助求导来替位，解完别忘纯虚根。</p></div></div>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>根轨迹口诀</strong>：起极终零数 \(n-m\)，实轴右边奇数是；渐近和差除阶差，分离求导验区间；劳斯卡零交虚轴，根之和稳做核验。</p></div></div>
+<h3 id="kp-7-3">7.3 最易错 4 条</h3>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>拿开环分母列劳斯表</strong>：劳斯判据判的是<strong>闭环特征方程</strong> \(1 + G(s)H(s) = 0\)，绝不是开环分母！</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>辅助方程擅自除负数</strong>：全零行上一行若为 <code>(-5, -5, 10)</code>，必须原样求导得 <code>(-20, -10)</code> 替代，除负数会翻转后面全部符号。</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>逆用劳斯表漏写常数行不等式</strong>：如 <code>0 &lt; K &lt; 12</code> 漏掉 <code>K &gt; 0</code>（来自 \(s^0\) 行），或 4 阶漏掉分母 <code>10 - K &gt; 0</code>（来自 \(s^2\) 行）。</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>分离点不舍增根、重极点少计数</strong>：法则 4 跨过重极点要按<strong>重数</strong>累加；法则 5 解出实根不在实轴根轨迹内，一律舍去！</p></div></div>
+<h3 id="kp-7-4">7.4 考前 30 秒自问自答</h3>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：三阶以上特征方程系数全为正，系统一定稳定吗？</strong> 答：不一定！那是<strong>必要非充分条件</strong>，必须列劳斯表看第一列是否全大于 0。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：劳斯表第一列有 2 次变号且含全零行（解出一对 \(\pm 3\mathrm{j}\)），系统算临界稳定还是不稳定？</strong> 答：<mark>不稳定</mark>！只要右半平面根数 &gt; 0 就发散不稳定（临界稳定要求右半平面根数为 0 且有单重虚轴根）。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：决定一个点在不在 \(180^\circ\) 根轨迹上，看幅值条件还是相角条件？</strong> 答：只看<strong>相角条件</strong> \(\sum\varphi_j - \sum\theta_i = (2k+1)\pi\)（充要条件）；幅值条件只负责算该点对应的 \(K^*\)。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：\(n - m = 3\) 时，三条渐近线的倾角分别是多少度？</strong> 答：<mark>\(60^\circ,\; 180^\circ,\; 300^\circ\)</mark>（或 \(\pm 60^\circ,\; 180^\circ\)），背熟直接秒写。</p></div></div>
+</section>
+<div class="footer-note">《自动控制原理》7 天 21 小时零基础冲 90 分离线讲义 · Day 4 ｜ 全部劳斯表与根轨迹数值均已通过 Python 独立复算并与《自动控制原理习题解析（第三版）》核对 ｜ 零外部 CDN，支持手机、平板与 A4 打印展开答案。</div>
+  </article>
+
+  <aside aria-label="本日速记">
+    <div class="side-card">
+      <h4>TODAY AT A GLANCE</h4>
+      <div class="side-title">Day 4 判稳与轨迹卡</div>
+      <p>今天打通两座桥：前半程用<strong>劳斯表</strong>不求根判稳、逆求 <em>K</em> 与临界频率；后半程用<strong>七条法则</strong>把闭环极点随 <em>K</em>* 变化的轨迹画在 <em>s</em> 平面上。</p>
+      <div class="side-rule"></div>
+      <p class="side-note">建议节奏：回炉 15 min → 精讲 90 min → Q6 20 min → 练习 40 min → 复盘 15 min。</p>
+    </div>
+    <div class="side-card">
+      <h4>ROUTH SHORTCUT</h4>
+      <div class="side-formula">\(b_1 = \dfrac{a_1 a_2 - a_0 a_3}{a_1}\)</div>
+      <table class="mini-table">
+        <thead><tr><th>情形</th><th>处理方式</th></tr></thead>
+        <tbody>
+          <tr><td>首列零</td><td>\(\varepsilon \to 0^+\) 或乘 \((s+a)\)</td></tr>
+          <tr><td>全零行</td><td>辅助方程 \(F(s)=0\) 求导替代</td></tr>
+          <tr><td>判稳末句</td><td>变号次数 = 右半平面根数</td></tr>
+        </tbody>
+      </table>
+      <p class="side-note">算前先盯牢<strong>闭环</strong>特征方程与缺项/负项。</p>
+    </div>
+    <div class="side-card">
+      <h4>ROOT LOCUS 7 RULES</h4>
+      <div class="side-formula">\(\sigma_a = \dfrac{\sum p_i - \sum z_j}{n - m},\; \varphi_a = \dfrac{(2k+1)\pi}{n-m}\)</div>
+      <p><strong>实轴：</strong>右侧零极点之和为<strong>奇数</strong>。</p>
+      <p><strong>相角：</strong>\(\sum\varphi_j - \sum\theta_i = (2k+1)\pi\)</p>
+      <p class="side-note">分离点解出来必须回到实轴根轨迹区间验算！</p>
+    </div>
+    <div class="side-card">
+      <h4>QUICK JUMP</h4>
+      <div class="side-title">考前 30 秒速记</div>
+      <p>含劳斯判据与七法则速查表、记忆口诀、最易错 4 条与闭卷自问自答。</p>
+      <p><a href="#sec-7">→ 直达第 7 节 重点复习与速记</a></p>
+    </div>
+  </aside>
+</div>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "\\[", right: "\\]", display: true},
+    {left: "$$", right: "$$", display: true},
+    {left: "\\(", right: "\\)", display: false}
+  ],
+  throwOnError: false,
+  strict: false
+});
+</script>
+</body>
+</html>

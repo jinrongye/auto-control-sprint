@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冲刺讲义 Day 2｜题型② 结构图等效化简 + 信号流图与梅森增益公式</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234E5739'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='16' fill='%23FCFBF7' font-family='serif'%3E%E6%8E%A7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+:root{
+  --c-bg:#F2F1EA;
+  --c-surface:#FCFBF7;
+  --c-surface-alt:#F7F6EF;
+  --c-text:#2C3027;
+  --c-muted:#6D7161;
+  --c-border:#DADBCB;
+  --c-primary:#747C5A;
+  --c-primary-strong:#4E5739;
+  --c-primary-soft:#E3E7D7;
+  --c-primary-tint:#F0F2E8;
+  --c-point:#5C6545;
+  --c-pitfall:#A36552;
+  --c-memo:#4E623F;
+  --c-example:#7B6843;
+  --c-quiz:#6A705D;
+  --c-highlight:#E6DFA8;
+  --c-table-head:#E1E5D5;
+  --c-table-stripe:#F8F7F1;
+  --shadow:0 8px 22px rgba(71,76,55,.06);
+  --radius:8px;
+  --font-serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",Georgia,serif;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"SFMono-Regular","Cascadia Code",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:var(--font-sans);font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--c-primary-strong);text-decoration:none}
+a:hover{text-decoration:underline}
+.katex{overflow-wrap:normal;word-break:normal;font-size:1.03em}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:6px 2px;margin:.35em 0}
+.katex-display>.katex{white-space:nowrap}
+.masthead{border-bottom:1px solid var(--c-border);background:var(--c-surface)}
+.masthead-inner{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.12em;font-weight:700;color:var(--c-primary-strong)}
+.brand-seal{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--c-primary-strong);border-radius:50%;font-family:var(--font-serif);font-size:15px;letter-spacing:0}
+.issue{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-muted)}
+.hero-wrap{max-width:1180px;margin:0 auto;padding:38px 28px 30px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:34px;align-items:center}
+.hero-num{font-family:var(--font-serif);font-size:132px;line-height:.85;color:var(--c-primary);letter-spacing:-.06em;border-right:1px solid var(--c-border);padding-right:24px}
+.hero-num span{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--c-muted);margin-top:14px;padding-left:6px}
+.hero-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;color:var(--c-muted);margin:0 0 10px}
+h1{font-family:var(--font-serif);font-size:clamp(28px,3.8vw,44px);line-height:1.25;margin:0 0 12px;color:#252C1F;font-weight:700}
+.lede{font-size:15.5px;color:var(--c-muted);margin:0 0 16px;max-width:680px}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px}
+.meta{font-size:12.5px;color:#49513A;background:rgba(255,255,255,.55);border:1px solid var(--c-border);padding:4px 10px;border-radius:4px}
+.navbar{position:sticky;top:0;z-index:25;background:rgba(242,241,234,.95);backdrop-filter:blur(10px);border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border)}
+.navbar-inner{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.navbar-inner::-webkit-scrollbar{display:none}
+.navbar a{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--c-muted);padding:13px 14px;white-space:nowrap;border-bottom:2px solid transparent}
+.navbar a:hover{color:var(--c-primary-strong);text-decoration:none;background:rgba(255,255,255,.35)}
+.navbar a.active{color:var(--c-primary-strong);border-bottom-color:var(--c-primary)}
+.navbar a.recap-link{color:var(--c-example);font-weight:700}
+.layout{max-width:1180px;margin:0 auto;padding:36px 28px 84px;display:grid;grid-template-columns:minmax(0,780px) 292px;gap:42px;align-items:start;justify-content:center}
+article{min-width:0}
+section{scroll-margin-top:74px;margin-bottom:48px}
+h2{font-family:var(--font-serif);font-size:27px;line-height:1.3;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid var(--c-primary-strong);color:#252E1F;display:flex;align-items:baseline;gap:12px;scroll-margin-top:74px}
+h2 .sec{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-primary);font-weight:500}
+h3{font-size:18.5px;margin:34px 0 10px;color:#303A27;line-height:1.45;font-weight:700;scroll-margin-top:74px}
+h3:first-of-type{margin-top:4px}
+h4{font-size:16.5px;margin:20px 0 8px;color:#3A442F;line-height:1.5}
+p{margin:0 0 13px}
+.callout{margin:16px 0 20px;padding:13px 16px 13px 18px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);border-radius:0 4px 4px 0;min-width:0;max-width:100%}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin-bottom:0}
+.callout .callout-label{display:inline-block;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--c-point);padding:2px 7px;margin-right:8px;border-radius:2px;vertical-align:1px}
+.callout.pitfall{background:#FBF3EF;border-left-color:var(--c-pitfall)}
+.callout.pitfall .callout-label{background:var(--c-pitfall)}
+.callout.memo{background:#F3F7EF;border-left-color:var(--c-memo)}
+.callout.memo .callout-label{background:var(--c-memo)}
+.formula{margin:14px 0;padding:10px 14px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-primary);text-align:center;color:#303C27;overflow-x:auto;overflow-y:hidden;white-space:normal;max-width:100%;line-height:1.6}
+.mother{margin:22px 0 26px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-example);border-radius:4px;padding:0 0 2px;box-shadow:var(--shadow);min-width:0;max-width:100%}
+.mother-head{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 18px 10px;border-bottom:1px dashed var(--c-border);background:#FBF9F2}
+.tag{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;background:var(--c-example);color:#fff;padding:3px 8px;border-radius:2px}
+.source{font-family:var(--font-mono);font-size:11.5px;color:var(--c-muted);letter-spacing:.02em}
+.mother-body{padding:16px 18px 18px;min-width:0}
+.mother-body p{margin:0 0 9px}
+.field-label{margin:0 0 4px!important}
+.steps{margin:8px 0 14px;padding-left:22px}
+.steps li{margin:8px 0;min-width:0}
+.answer-final{margin:14px 0;padding:11px 14px;border-left:3px solid var(--c-memo);background:var(--c-primary-soft);color:#2E3D28;font-weight:700;overflow-x:auto}
+.self-check{margin:10px 0 0!important;padding:9px 11px;background:var(--c-surface-alt);border:1px dashed var(--c-border);font-size:13.5px;color:var(--c-muted)}
+.score-point{margin:8px 0 6px!important;padding:8px 11px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);font-size:14.5px}
+.figure{margin:20px 0 24px;padding:16px 12px 12px;background:var(--c-surface);border:1px solid var(--c-border);text-align:center;overflow-x:auto;max-width:100%}
+.figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.figcaption,figcaption{font-size:12.5px;color:var(--c-muted);margin-top:8px;line-height:1.6}
+figcaption strong{color:var(--c-primary-strong)}
+.table-caption{font-size:13px;color:var(--c-muted);margin:18px 0 -8px;font-family:var(--font-mono);letter-spacing:.02em}
+.table-wrap{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--c-border);border-radius:4px;background:var(--c-surface);max-width:100%}
+table.striped{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55}
+table.striped th{background:var(--c-table-head);color:#313B26;text-align:left;font-size:13px;letter-spacing:.03em;padding:10px 13px;border-bottom:2px solid #BFC6AE;white-space:nowrap}
+table.striped td{padding:9px 13px;border-bottom:1px solid #E7E7DA;vertical-align:top}
+table.striped tbody tr:nth-child(even){background:var(--c-table-stripe)}
+table.striped tbody tr:last-child td{border-bottom:0}
+.num{text-align:right!important;font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.time-table td:first-child,.time-table th:first-child{white-space:nowrap}
+.list-tight{margin:4px 0 14px;padding-left:20px}
+.list-tight li{margin:5px 0}
+.quiz{margin:14px 0;padding:14px 16px;background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-quiz);border-radius:2px;min-width:0;max-width:100%}
+.quiz-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.qno{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#fff;background:var(--c-quiz);padding:2px 6px;border-radius:2px}
+.qtag{font-family:var(--font-mono);font-size:11px;color:var(--c-muted);border:1px solid var(--c-border);padding:1px 7px;border-radius:2px;background:var(--c-surface-alt)}
+.qtag.bonus{color:#fff;background:var(--c-example);border-color:var(--c-example);font-weight:700}
+.quiz p{margin:0 0 5px}
+.quiz-options{font-size:14.5px}
+.hint{font-size:12.5px;color:var(--c-muted)}
+details{margin:11px 0;background:var(--c-surface);border:1px solid var(--c-border);border-radius:3px;min-width:0;max-width:100%}
+details summary{cursor:pointer;list-style:none;padding:12px 15px;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c-primary-strong);font-size:14.5px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--c-primary);font-size:12px}
+details[open] summary::before{content:"▾"}
+.details-body{padding:13px 16px;border-top:1px dashed var(--c-border);min-width:0}
+.details-body p:last-child{margin-bottom:0}
+.check-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--c-border)}
+.check-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--c-border)}
+.check-list input{margin-top:6px;accent-color:var(--c-primary);width:16px;height:16px;flex:0 0 auto}
+#sec-7 h2{border-bottom-color:var(--c-example)}
+#sec-7 h2 .sec{color:var(--c-example)}
+.recap-item{position:relative;margin:14px 0;padding:13px 16px 13px 50px;background:var(--c-surface);border:1px solid var(--c-border);border-left:4px solid var(--c-memo);border-radius:4px 8px 8px 4px;min-width:0;max-width:100%}
+.recap-item p{margin:0 0 6px}
+.recap-item p:last-child{margin-bottom:0}
+.recap-sym{position:absolute;left:14px;top:12px;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;background:var(--c-memo);line-height:1}
+.recap-item.recap-must{border-left-color:var(--c-memo);background:#F3F7EF}
+.recap-item.recap-must .recap-sym{background:var(--c-memo)}
+.recap-item.recap-confuse{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-confuse .recap-sym{background:var(--c-pitfall)}
+.recap-item.recap-mnemonic{border-left-color:var(--c-example);background:#FBF9F2}
+.recap-item.recap-mnemonic .recap-sym{background:var(--c-example)}
+.recap-item.recap-qa{border-left-color:var(--c-point);background:var(--c-primary-tint)}
+.recap-item.recap-qa .recap-sym{background:var(--c-point)}
+.recap-item.recap-pitfall{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-pitfall .recap-sym{background:var(--c-pitfall)}
+#sec-7 .table-wrap table.striped td:first-child{font-weight:700;color:var(--c-memo);white-space:nowrap}
+#sec-7 .recap-item strong{color:#2E3D28}
+code{font-family:var(--font-mono);font-size:.9em;background:#EEEEDF;padding:1px 4px;border-radius:2px}
+mark{background:var(--c-highlight);padding:0 2px;border-radius:2px}
+aside{position:sticky;top:74px;display:flex;flex-direction:column;gap:16px}
+.side-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:5px;padding:16px 16px 15px;box-shadow:var(--shadow)}
+.side-card h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;color:var(--c-primary);margin:0 0 10px;text-transform:uppercase}
+.side-title{font-family:var(--font-serif);font-size:18px;line-height:1.35;color:#2B3524;margin:0 0 10px}
+.side-formula{font-size:14.5px;text-align:center;padding:10px 6px;background:var(--c-primary-tint);border:1px dashed #CDD3BD;margin:8px 0 10px;overflow-x:auto}
+.side-card p{font-size:13.5px;line-height:1.7;margin:0 0 8px}
+.side-card p:last-child{margin-bottom:0}
+.mini-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.mini-table th,.mini-table td{padding:6px 4px;border-bottom:1px solid #E5E6D8;text-align:left}
+.mini-table th{font-weight:700;color:#4C563E;background:transparent}
+.mini-table td:last-child,.mini-table th:last-child{text-align:right;font-family:var(--font-mono)}
+.side-rule{height:1px;background:var(--c-border);margin:10px 0}
+.side-note{font-size:12.5px;color:var(--c-muted)}
+.footer-note{margin-top:40px;padding:15px 17px;border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);font-size:12.5px;color:var(--c-muted)}
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:26px 22px 64px}
+  aside{position:static;order:-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .side-card:first-child{grid-column:1/-1}
+  .hero-wrap{grid-template-columns:120px minmax(0,1fr);gap:22px;padding:28px 22px 24px}
+  .hero-num{font-size:92px;padding-right:16px}
+  .masthead-inner,.navbar-inner{padding-left:22px;padding-right:22px}
+}
+@media (max-width:720px){
+  body{font-size:15.5px;line-height:1.8;overflow-x:clip}
+  .layout,article,aside,.side-card,.table-wrap,.mother,.quiz,.callout,.recap-item{min-width:0;max-width:100%}
+  code{overflow-wrap:anywhere;word-break:break-word}
+  .katex{overflow-wrap:normal;word-break:normal;font-size:.98em}
+  h1,.lede{max-width:100%;overflow-wrap:anywhere}
+  .hero-wrap{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 16px 20px}
+  .hero-num{font-size:64px;border-right:0;border-bottom:1px solid var(--c-border);padding:0 0 8px;width:100%}
+  .hero-num span{display:inline;font-size:13px;font-family:var(--font-mono);letter-spacing:.1em;margin:0 0 0 10px;padding-left:0;vertical-align:middle}
+  .masthead-inner{padding:10px 16px}.issue{display:none}
+  .navbar-inner{padding:0 12px}
+  .navbar a{padding:11px 10px;font-size:11px}
+  .layout{padding:20px 16px 52px}
+  aside{grid-template-columns:1fr}
+  h2{font-size:22px;flex-direction:column;gap:4px}
+  h3{font-size:17px}
+  .mother-body{padding:14px 14px 16px}
+  table.striped{font-size:13.5px}
+  table.striped th,table.striped td{padding:8px 9px}
+  .formula{padding:9px 8px}
+  .recap-item{padding:12px 12px 12px 46px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.55}
+  .masthead,.navbar,aside{display:none!important}
+  .hero-wrap{display:block;padding:0 0 14px;max-width:none}
+  .hero-num{display:none}
+  .layout{display:block;max-width:none;padding:0}
+  section{margin-bottom:20px;break-inside:auto}
+  .mother,.formula,.figure,.table-wrap,.quiz,.side-card,.recap-item{box-shadow:none}
+  details{display:block!important;break-inside:auto}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  details>*:not(summary){display:block!important}
+  details summary{display:none!important}
+  .details-body{display:block!important;border-top:0;padding:8px 12px}
+  h2,h3{break-after:avoid}
+  tr,.figure,.formula,.recap-item{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+.home-back{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--c-primary-strong);border:1px solid var(--c-border);background:var(--c-primary-tint);padding:4px 10px;border-radius:4px;white-space:nowrap;text-decoration:none}.home-back:hover{background:var(--c-primary-soft);text-decoration:none}@media print{.home-back{display:none!important}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="brand-seal">控</span><span>自动控制原理 · 7 天 90 分冲刺讲义</span></div>
+    <a class="home-back" href="../index.html">← 返回目录</a>
+    <div class="issue">VOL. 02 / 2026-12-30 / 橄榄手册</div>
+  </div>
+</header>
+
+<div class="hero-wrap">
+  <div class="hero-num">02<span>DAY / 07</span></div>
+  <div>
+    <p class="hero-kicker">DAY 2 / 7 · 橄榄手册 · 90 分冲刺</p>
+    <h1>题型② 结构图等效化简 + 信号流图与梅森增益公式</h1>
+    <p class="lede">攻克《自动控制原理》第二章计算大题主力题型②：吃透比较点与引出点移动四条铁律、双输入叠加原理、结构图转信号流图与梅森增益公式，并掌握复杂流图“防漏回路清单法”，做到每一题都可交叉验算。</p>
+    <div class="meta-row">
+      <span class="meta">日期：2026-12-30</span>
+      <span class="meta">范围：第 2 章（结构图 / 信号流图）</span>
+      <span class="meta">用时：180 min</span>
+      <span class="meta">练习：8 题（概念 2 + 计算 6）</span>
+      <span class="meta">简答：Q3</span>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="章节导航">
+  <div class="navbar-inner">
+    <a href="#sec-0" class="active">00 / 本日导航</a>
+    <a href="#sec-1">01 / 核心考点与母题</a>
+    <a href="#sec-2">02 / 简答必背</a>
+    <a href="#sec-3">03 / 易错与技巧</a>
+    <a href="#sec-4">04 / 限时练习</a>
+    <a href="#sec-5">05 / 闭卷复盘</a>
+    <a href="#sec-6">06 / 答案与解析</a>
+    <a href="#sec-7" class="recap-link">07 / 重点复习速记</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <article>
+<section id="sec-0">
+<h2><span class="sec">SECTION 00</span>本日导航</h2>
+<p>昨天你已经学会用拉氏变换和电路定律求出单个元件的传递函数。今天我们把视野放大到<strong>整套系统</strong>：如果系统里有五六个方框、好几条反馈线甚至同时有参考输入和扰动输入，怎么既快又准地把总传递函数算出来？答案就是两大王牌工具——<strong>结构图等效变换</strong>和<strong>信号流图 + 梅森增益公式</strong>。学会它们后，你还能在考场上用两种方法互相验算，把题型②稳稳拿满。</p>
+<h3 id="kp-0-1">0.1 时间分配与回炉小测</h3>
+<div class="table-wrap"><table class="striped time-table">
+<thead><tr>
+<th>时段</th>
+<th class="num">用时</th>
+<th>学习任务</th>
+<th>达标动作</th>
+</tr></thead><tbody>
+<tr>
+<td>0–15 min</td>
+<td class="num">15 min</td>
+<td>Day 1 回炉小测（RLC + 拉氏变换）</td>
+<td>完成下面 5 道快问，检查有无遗忘</td>
+</tr>
+<tr>
+<td>15–105 min</td>
+<td class="num">90 min</td>
+<td>精讲考点 <code>1.1</code>～<code>1.4</code> 及 4 道母题</td>
+<td>每学完一题，盖住答案独立画出变换/流图</td>
+</tr>
+<tr>
+<td>105–125 min</td>
+<td class="num">20 min</td>
+<td>简答模板 Q3 背诵与 30 秒复述</td>
+<td>闭卷写出梅森公式、符号含义与叠加步骤</td>
+</tr>
+<tr>
+<td>125–165 min</td>
+<td class="num">40 min</td>
+<td>闭卷限时练习（共 8 题）</td>
+<td>不翻前文，尽量对计算题做双法互验</td>
+</tr>
+<tr>
+<td>165–180 min</td>
+<td class="num">15 min</td>
+<td>核对第 6 节解析 + 速览第 7 节</td>
+<td>订正错因，勾选第 5 节复盘清单</td>
+</tr>
+</tbody></table></div>
+<p><strong>Day 1 回炉小测（5 分钟自检，不计分）</strong>：</p>
+<ol class="list-tight"><li>零初始条件下，电感 \(L\) 和电容 \(C\) 的 \(s\) 域等效阻抗分别是多少？（参考：\(Z_L = Ls,\; Z_C = \dfrac{1}{Cs}\)）</li><li>写出 \(\mathscr{L}[\sin(2t)]\)、\(\mathscr{L}[\cos(2t)]\) 和 \(\mathscr{L}[te^{-3t}]\)。（参考：\(\dfrac{2}{s^2+4}\)、\(\dfrac{s}{s^2+4}\)、\(\dfrac{1}{(s+3)^2}\)）</li><li>理想运放反相比例/阻抗电路中，若输入支路阻抗为 \(Z_1\)、反馈支路阻抗为 \(Z_f\)，则 \(U_o(s)/U_i(s)\) 等于什么？（参考：\(-\dfrac{Z_f(s)}{Z_1(s)}\)，别漏负号）</li><li>终值定理 \(\lim_{t\to\infty} f(t) = \lim_{s\to 0} sF(s)\) 的使用前提是什么？（参考：\(sF(s)\) 的全部极点均位于 \(s\) 左半平面）</li><li>用一句话说出传递函数“零初始条件”的两层含义。（参考：\(t=0^-\) 时输入量及其各阶导数为 0，输出量及其各阶导数也为 0）</li></ol>
+<h3 id="kp-0-2">0.2 今日必会题型</h3>
+<ul class="list-tight"><li><strong>结构图等效化简（核心计算）</strong>：串联、并联、反馈三大基本连接，以及<strong>比较点/引出点前移后移四条铁律</strong>、交换相邻比较点/引出点、解开交叉回路（母题 <code>2-17(d)</code>，练习 <code>2-17(b)/(e)</code>）。</li><li><strong>双输入系统与叠加原理</strong>：同时存在参考输入 \(R(s)\) 和扰动输入 \(N(s)\) 时，先令 \(N(s)=0\) 求 \(C(s)/R(s)\)，再令 \(R(s)=0\) 求 \(C(s)/N(s)\)，最后叠加得总输出 \(C(s)\)（母题 <code>2-18(a)</code>，练习 <code>2-18(b)</code>）。</li><li><strong>结构图转信号流图 + 梅森增益公式</strong>：规范节点编号、边权带正负号、前向通路 \(P_k\)、特征式 \(\Delta\) 与余子式 \(\Delta_k\)（母题 <code>2-19(d)</code> 与 <code>2-20(1)</code>，练习 <code>2-19(c)</code>）。</li><li><strong>复杂信号流图“防漏回路清单法”</strong>：按“定节点 → 找前向通路 → 按起点找单回路 → 组合不接触回路 → 逐条算余子式”五步流程零遗漏解题（母题 <code>2-22(1)</code>，练习 <code>2-22(3)/(4)</code>；注：课堂录音明确说明 <code>2-22(2)</code> 不做）。</li></ul>
+<h3 id="kp-0-3">0.3 验收标准</h3>
+<ul class="list-tight"><li>闭卷默写比较点/引出点移动四条补偿规则（谁乘 \(G\)、谁乘 \(1/G\)）与梅森增益公式完整表达式，正确率 <strong>100%</strong>。</li><li>独立完成 <code>2-17(d)</code> 双交叉结构图化简，并与 <code>2-19(d)</code> 梅森公式结果核对完全一致。</li><li>独立完成 <code>2-18(a)</code> 与 <code>2-20(1)</code> 的 \(C(s)/R(s)\) 和 \(C(s)/N(s)\)，理解两者分母完全相同的本质。</li><li>用“防漏回路清单法”独立写出 <code>2-22(1)</code> 的全部前向通路、单独回路、不接触回路对与余子式，零遗漏。</li><li>限时练习 8 题得分率 <strong>≥80%</strong>；简答 <strong>Q3</strong> 核心采分关键词命中率 <strong>≥80%</strong>。</li></ul>
+<h3 id="kp-0-4">0.4 术语与符号约定表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th>符号/术语</th>
+<th>含义</th>
+<th>本讲义写法说明</th>
+</tr></thead><tbody>
+<tr>
+<td>前移 / 后移</td>
+<td>相对于方框 \(G\) 的移动方向</td>
+<td><strong>前移</strong> = 逆箭头向左（输入端）；<strong>后移</strong> = 顺箭头向右（输出端）</td>
+</tr>
+<tr>
+<td>比较点（综合点）</td>
+<td>实现信号代数相加减的圆圈</td>
+<td>箭头无负号默认为 <code>+</code>，标注 <code>−</code> 号时为减</td>
+</tr>
+<tr>
+<td>引出点（分支点）</td>
+<td>把同一信号同时引出多份的实心圆点</td>
+<td>从同一引出点引出的所有支路信号<strong>完全相等</strong></td>
+</tr>
+<tr>
+<td>\(P_k\)</td>
+<td>第 \(k\) 条前向通路增益</td>
+<td>从输入节点到输出节点，<strong>每个节点最多经过一次</strong></td>
+</tr>
+<tr>
+<td>\(L_a\)</td>
+<td>第 \(a\) 个单独回路增益</td>
+<td>从某节点出发沿箭头绕一圈回到原节点，<strong>其他节点最多经过一次</strong>，自带正负号</td>
+</tr>
+<tr>
+<td>\(\Delta\)</td>
+<td>信号流图特征式</td>
+<td>\(\Delta = 1 - \sum L_a + \sum L_b L_c - \sum L_d L_e L_f + \cdots\)</td>
+</tr>
+<tr>
+<td>\(\Delta_k\)</td>
+<td>第 \(k\) 条前向通路的余子式</td>
+<td>在 \(\Delta\) 中删去所有与 \(P_k\) <strong>有公共节点</strong>的回路后剩下的式子</td>
+</tr>
+<tr>
+<td>互不接触回路</td>
+<td>两个或多个回路之间<strong>没有任何公共节点</strong></td>
+<td>哪怕只共用一个节点（如引出点或比较点），都算<strong>接触</strong>！</td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-0-5">0.5 素材依据清单</h3>
+<ul class="list-tight"><li>教材：《自动控制原理》（胡寿松，第 7 版）第 2 章（结构图等效变换规则、信号流图与梅森增益公式、习题 <code>2-17</code>～<code>2-20</code>、<code>2-22</code>）。</li><li>课程 PPT：<code>md版本资料/上课的md/2.md</code>（2.6.5 梅森公式定义与特征式、余子式表述）。</li><li>课堂录音核对：<code>图片版本资料/课堂重点/录音文字.txt</code>（明确 <code>2-17</code>/<code>2-18</code>/<code>2-19</code>/<code>2-20</code>/<code>2-22(1)</code> 为核心训练范围，且明确说明 <strong><code>2-22(2)</code> 过于复杂可以不做</strong>，本讲义绝不作必做题）。</li><li>答案与原图核对：<code>md版本资料/答案md/答案1.md</code>（L1161–L1860）及对应原图（<code>2-17(a)~(f)</code>、<code>2-18(a)~(b)</code>、<code>2-22(a)/(c)/(d)</code>）；注：<code>答案1.md</code> 在 <code>2-18(1)</code> 处遗漏了最终 <code>C(s)/N(s)</code> 的 OCR 公式行，本讲义已完整补推并与 <code>2-20(1)</code> 及 Python 复数方程组核对一致。</li></ul>
+<p>---</p>
+</section>
+<section id="sec-1">
+<h2><span class="sec">SECTION 01</span>核心考点与母题</h2>
+<h3 id="kp-1-1">1.1 串并联/反馈等效变换 + 比较点/引出点移动四条铁律</h3>
+<p><strong>一句话</strong>：结构图化简就像整理缠在一起的耳机线——先把交叉的线头挪到旁边，再合并成一束。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>三大基本连接（一眼就能并掉的积木）</strong>：</li></ol>
+<ul class="list-tight"><li><strong>串联</strong>：信号依次穿过 \(G_1\) 再穿过 \(G_2\)，总传函直接相乘：\(G_{\text{eq}} = G_1 G_2\)。</li><li><strong>并联</strong>：同一信号分成两路，分别穿过 \(G_1\) 和 \(G_2\) 后汇合相加（或相减）：\(G_{\text{eq}} = G_1 \pm G_2\)。</li><li><strong>反馈连接（核心公式，闭卷秒写）</strong>：前向通道 \(G\)，反馈通道 \(H\)，比较点处为负反馈（<code>−</code>）或正反馈（<code>+</code>）：</li></ul>
+<div class="formula">\[
+\Phi(s) = \frac{C(s)}{R(s)} = \frac{G(s)}{1 \pm G(s)H(s)}
+\]</div>
+<p><strong>符号防错铁律</strong>：<strong>负反馈分母用 <code>+</code>，正反馈分母用 <code>−</code></strong>（“负加正减”）。从代数上推导只需要一行：以负反馈为例，\(C = G(R - HC) \implies (1 + GH)C = GR \implies C/R = \dfrac{G}{1 + GH}\)。</p>
+<p>此外还有两条“零成本”规则：<strong>相邻比较点可以任意交换位置或合并</strong>（因为加法满足交换律和结合律）；<strong>相邻引出点可以任意交换位置</strong>（因为它们引出的是同一个信号）。</p>
+<ol class="list-tight"><li><strong>为什么要移动比较点和引出点？怎么保证不变形？</strong> 当两个回路<strong>交叉</strong>（一个比较点和一个引出点夹在中间，像两条交叉的耳机线）时，你无法直接套串并联或反馈公式。这时必须把比较点或引出点“跨过”某个方框 \(G\) 移到另一侧，<strong>移动前后每一条信号线的数值必须 100% 相等</strong>！</li></ol>
+<p>假设信号从左向右流过方框 \(G\)，输入是 \(x\)，输出是 \(y = Gx\)。我们把四条铁律逐一用代数推出来：</p>
+<ul class="list-tight"><li><strong>规则 ① 比较点前移（右 → 左，逆箭头）</strong>：移前输出 \(z = Gx \pm w\)；移到 \(G\) 左侧后变成 \(z = G(x \pm w')\)，要让 \(G w' = w\)，必须令 <mark>\(w' = \dfrac{w}{G}\)</mark>（<strong>支路乘 \(\dfrac{1}{G}\)</strong>）。</li><li><strong>规则 ② 比较点后移（左 → 右，顺箭头）</strong>：移前输出 \(z = G(x \pm w) = Gx \pm Gw\)；移到 \(G\) 右侧后变成 \(z = Gx \pm w'\)，要相等必须令 <mark>\(w' = Gw\)</mark>（<strong>支路乘 \(G\)</strong>）。</li><li><strong>规则 ③ 引出点前移（右 → 左，逆箭头）</strong>：移前引出的是 \(y = Gx\)；移到 \(G\) 左侧后只能摸到 \(x\)，要还原 \(y\)，引出支路必须 <mark><strong>乘 \(G\)</strong></mark>。</li><li><strong>规则 ④ 引出点后移（左 → 右，顺箭头）</strong>：移前引出的是 \(x\)；移到 \(G\) 右侧后摸到的是 \(y = Gx\)，要还原 \(x\)，引出支路必须 <mark><strong>乘 \(\dfrac{1}{G}\)</strong></mark>。</li></ul>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" role="img" aria-labelledby="t1 d1">
+  <title id="t1">比较点与引出点移动四格速查图</title>
+  <desc id="d1">四个子图分别展示比较点前移乘1/G、比较点后移乘G、引出点前移乘G、引出点后移乘1/G的等效变换关系，以及底部八字口诀。</desc>
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="348" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <!-- 4 cards -->
+  <rect x="14" y="14" width="340" height="142" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1.2"/>
+  <rect x="366" y="14" width="340" height="142" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1.2"/>
+  <rect x="14" y="166" width="340" height="142" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1.2"/>
+  <rect x="366" y="166" width="340" height="142" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1.2"/>
+
+  <!-- Card 1: 比较点前移 (÷G) -->
+  <text x="26" y="34" font-size="13" fill="#4E5739" font-weight="700">① 比较点前移（右→左，逆箭头）</text>
+  <rect x="256" y="19" width="86" height="22" rx="11" fill="#A36552"/>
+  <text x="299" y="34" text-anchor="middle" font-size="12" fill="#FCFBF7" font-weight="700">支路 × 1/G</text>
+  <!-- before -->
+  <text x="26" y="75" font-size="12" fill="#6D7161">移前</text>
+  <line x1="58" y1="70" x2="86" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <rect x="88" y="54" width="46" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="111" y="75" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G</text>
+  <line x1="134" y1="70" x2="156" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <circle cx="170" cy="70" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="170" y="74" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">Σ</text>
+  <line x1="181" y1="70" x2="210" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <line x1="170" y1="106" x2="170" y2="83" stroke="#A36552" stroke-width="1.5" marker-end="url(#arr1r)"/>
+  <text x="178" y="102" font-size="12" fill="#A36552">w</text>
+  <text x="200" y="61" font-size="12" fill="#2C3027">z</text>
+  <!-- arrow -->
+  <text x="219" y="74" font-size="14" fill="#7B6843" font-weight="700">⇒</text>
+  <!-- after -->
+  <circle cx="252" cy="70" r="11" fill="#FCFBF7" stroke="#A36552" stroke-width="1.8"/>
+  <text x="252" y="74" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">Σ</text>
+  <line x1="263" y1="70" x2="284" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <rect x="286" y="54" width="42" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="307" y="75" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G</text>
+  <line x1="328" y1="70" x2="346" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <line x1="252" y1="126" x2="252" y2="83" stroke="#A36552" stroke-width="1.5" marker-end="url(#arr1r)"/>
+  <rect x="228" y="100" width="48" height="24" rx="3" fill="#FCFBF7" stroke="#A36552" stroke-width="1.6"/>
+  <text x="252" y="116" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">1/G</text>
+  <line x1="252" y1="142" x2="252" y2="126" stroke="#A36552" stroke-width="1.5"/>
+  <text x="260" y="140" font-size="12" fill="#A36552">w</text>
+  <text x="108" y="140" font-size="12" fill="#6D7161">核验：G(x±w/G) = Gx±w</text>
+
+  <!-- Card 2: 比较点后移 (×G) -->
+  <text x="378" y="34" font-size="13" fill="#4E5739" font-weight="700">② 比较点后移（左→右，顺箭头）</text>
+  <rect x="614" y="19" width="80" height="22" rx="11" fill="#7B6843"/>
+  <text x="654" y="34" text-anchor="middle" font-size="12" fill="#FCFBF7" font-weight="700">支路 × G</text>
+  <text x="378" y="75" font-size="12" fill="#6D7161">移前</text>
+  <line x1="406" y1="70" x2="424" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <circle cx="438" cy="70" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="438" y="74" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">Σ</text>
+  <line x1="449" y1="70" x2="470" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <rect x="472" y="54" width="44" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="494" y="75" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G</text>
+  <line x1="516" y1="70" x2="540" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <line x1="438" y1="106" x2="438" y2="83" stroke="#7B6843" stroke-width="1.5" marker-end="url(#arr1)"/>
+  <text x="446" y="102" font-size="12" fill="#7B6843">w</text>
+  <text x="548" y="74" font-size="14" fill="#7B6843" font-weight="700">⇒</text>
+  <rect x="576" y="54" width="42" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="597" y="75" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G</text>
+  <line x1="618" y1="70" x2="646" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <circle cx="660" cy="70" r="11" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.8"/>
+  <text x="660" y="74" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">Σ</text>
+  <line x1="671" y1="70" x2="696" y2="70" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <line x1="660" y1="100" x2="660" y2="83" stroke="#7B6843" stroke-width="1.5" marker-end="url(#arr1)"/>
+  <rect x="640" y="100" width="40" height="24" rx="3" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="660" y="116" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">G</text>
+  <line x1="660" y1="142" x2="660" y2="124" stroke="#7B6843" stroke-width="1.5"/>
+  <text x="668" y="140" font-size="12" fill="#7B6843">w</text>
+  <text x="456" y="140" font-size="12" fill="#6D7161">核验：Gx±Gw = G(x±w)</text>
+
+  <!-- Card 3: 引出点前移 (×G) -->
+  <text x="26" y="186" font-size="13" fill="#4E5739" font-weight="700">③ 引出点前移（右→左，逆箭头）</text>
+  <rect x="262" y="171" width="80" height="22" rx="11" fill="#7B6843"/>
+  <text x="302" y="186" text-anchor="middle" font-size="12" fill="#FCFBF7" font-weight="700">支路 × G</text>
+  <text x="26" y="227" font-size="12" fill="#6D7161">移前</text>
+  <line x1="58" y1="222" x2="86" y2="222" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <rect x="88" y="206" width="46" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="111" y="227" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G</text>
+  <line x1="134" y1="222" x2="208" y2="222" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <circle cx="170" cy="222" r="4" fill="#4E5739"/>
+  <line x1="170" y1="222" x2="170" y2="262" stroke="#7B6843" stroke-width="1.5" marker-end="url(#arr1)"/>
+  <text x="178" y="256" font-size="12" fill="#7B6843">Gx</text>
+  <text x="219" y="226" font-size="14" fill="#7B6843" font-weight="700">⇒</text>
+  <line x1="238" y1="222" x2="284" y2="222" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <circle cx="256" cy="222" r="4" fill="#7B6843"/>
+  <rect x="286" y="206" width="42" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="307" y="227" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G</text>
+  <line x1="328" y1="222" x2="346" y2="222" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <line x1="256" y1="222" x2="256" y2="250" stroke="#7B6843" stroke-width="1.5"/>
+  <rect x="236" y="250" width="40" height="24" rx="3" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="256" y="266" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">G</text>
+  <line x1="256" y1="274" x2="256" y2="294" stroke="#7B6843" stroke-width="1.5" marker-end="url(#arr1)"/>
+  <text x="264" y="292" font-size="12" fill="#7B6843">Gx</text>
+  <text x="96" y="292" font-size="12" fill="#6D7161">核验：引出信号仍为 Gx</text>
+
+  <!-- Card 4: 引出点后移 (÷G) -->
+  <text x="378" y="186" font-size="13" fill="#4E5739" font-weight="700">④ 引出点后移（左→右，顺箭头）</text>
+  <rect x="608" y="171" width="86" height="22" rx="11" fill="#A36552"/>
+  <text x="651" y="186" text-anchor="middle" font-size="12" fill="#FCFBF7" font-weight="700">支路 × 1/G</text>
+  <text x="378" y="227" font-size="12" fill="#6D7161">移前</text>
+  <line x1="406" y1="222" x2="470" y2="222" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <circle cx="438" cy="222" r="4" fill="#4E5739"/>
+  <rect x="472" y="206" width="44" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="494" y="227" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G</text>
+  <line x1="516" y1="222" x2="540" y2="222" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <line x1="438" y1="222" x2="438" y2="262" stroke="#A36552" stroke-width="1.5" marker-end="url(#arr1r)"/>
+  <text x="446" y="256" font-size="12" fill="#A36552">x</text>
+  <text x="548" y="226" font-size="14" fill="#7B6843" font-weight="700">⇒</text>
+  <rect x="576" y="206" width="42" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="597" y="227" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G</text>
+  <line x1="618" y1="222" x2="696" y2="222" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr1)"/>
+  <circle cx="656" cy="222" r="4" fill="#A36552"/>
+  <line x1="656" y1="222" x2="656" y2="250" stroke="#A36552" stroke-width="1.5"/>
+  <rect x="632" y="250" width="48" height="24" rx="3" fill="#FCFBF7" stroke="#A36552" stroke-width="1.6"/>
+  <text x="656" y="266" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">1/G</text>
+  <line x1="656" y1="274" x2="656" y2="294" stroke="#A36552" stroke-width="1.5" marker-end="url(#arr1r)"/>
+  <text x="664" y="292" font-size="12" fill="#A36552">x</text>
+  <text x="448" y="292" font-size="12" fill="#6D7161">核验：(Gx)×(1/G) = x</text>
+
+  <!-- Mnemonic bar -->
+  <rect x="14" y="317" width="692" height="27" rx="4" fill="#4E5739"/>
+  <text x="360" y="335" text-anchor="middle" font-size="13" fill="#FCFBF7" font-weight="700">八字铁律口诀：比前引后除 G，比后引前乘 G（移动后别忘保留原支路正负号！）</text>
+</svg>
+<figcaption><strong>图 1｜比较点/引出点移动四格速查图</strong> 移动前后分别核对输出与引出信号表达式，记牢“比前引后除 G，比后引前乘 G”。</figcaption>
+</figure>
+<p><strong>考法与得分点</strong>：题型②常占计算题 <strong>12 分</strong>，要求明确写出“结构图等效变换过程”（画出中间简化图或文字注明每一步移动操作）并求出最简分式 \(C(s)/R(s)\)。评分细则通常为：正确解开交叉并标明补偿因子（3–4 分）→ 内环反馈与串联等效正确（3–4 分）→ 通分去分母得最简式且符号全对（4 分）。</p>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：</span></div>
+<div class="mother-body">
+<p>来源：教材课后题 2-17(d)（图 2-56(d)，已对照习题解析第三版）</p>
+<p><strong>题目：</strong>已知双交叉反馈控制系统结构图如图 2 第 0 步所示：前向通道为三个串联环节 \(G_1(s), G_2(s), G_3(s)\)；三个负反馈支路分别为：\(H_1(s)\) 从 \(G_1\) 与 \(G_2\) 之间引出并返回 \(G_1\) 之前的比较点 \(s_1\)（负端）；\(H_2(s)\) 从 \(G_2\) 与 \(G_3\) 之间引出并返回 \(G_1\) 与 \(G_2\) 之间的比较点 \(s_2\)（负端）；\(H_3(s)\) 从输出 \(C(s)\) 引出并返回 \(G_2\) 与 \(G_3\) 之间的比较点 \(s_3\)（负端）。试通过结构图等效变换求系统传递函数 \(\dfrac{C(s)}{R(s)}\)。</p>
+<p><strong>思路：</strong>第一眼盯住<strong>三个比较点和三个引出点怎么交错</strong>！中间的 \(H_2\) 横跨在 \(G_2\) 两端，左边压住了 \(H_1\) 的引出点、右边压住了 \(H_3\) 的比较点，导致一个内环都合并不了。解套策略非常干净：<strong>把 \(H_2\) 的左端（比较点 \(s_2\)）前移越过 \(G_1\)，把 \(H_2\) 的右端（引出点）后移越过 \(G_3\)</strong>，一下就把中间交叉完全掀开，左右两边自动露出两个独立的标准负反馈小环！</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li><strong>写出原始节点方程（防错锚点）</strong>：设三个比较点输出依次为 \(s_1, s_2, s_3\)，引出点 \(p_1\) 在 \(s_2\) 与 \(G_2\) 之间、\(p_2\) 在 \(s_3\) 与 \(G_3\) 之间，则：</li></ol>
+<div class="formula">\[
+\begin{aligned}
+s_1 &amp;= R - H_1 s_2, &amp; s_2 &amp;= G_1 s_1 - H_2 s_3 \\
+s_3 &amp;= G_2 s_2 - H_3 C, &amp; C &amp;= G_3 s_3
+\end{aligned}
+\]</div>
+<ol class="steps"><li><strong>第 1 步——比较点 \(s_2\) 前移越过 \(G_1\)</strong>：把 \(H_2\) 的负反馈注入点从 \(G_1\) 输出端逆箭头向左移到 \(G_1\) 输入端。套用“比前除 \(G\)”，\(H_2\) 支路增益变为 \(\dfrac{H_2}{G_1}\)。此时 \(s_1\) 与新的比较点 \(s_2'\) 相邻，交换二者顺序后，令 \(u = R - \dfrac{H_2}{G_1} s_3\)，则 \(s_2\) 的原始信号 \(G_1 s_1 - H_2 s_3\) 保持不变：</li></ol>
+<div class="formula">\[
+s_2 = G_1\bigl(u - H_1 s_2\bigr)
+\]</div>
+<ol class="steps"><li><strong>第 2 步——引出点 \(p_2\) 后移越过 \(G_3\)</strong>：把 \(H_2\) 的右端引出点从 \(G_3\) 输入端顺箭头向右移到输出 \(C\) 处。套用“引后除 \(G\)”，支路再乘 \(\dfrac{1}{G_3}\)，因此 \(H_2\) 支路的总等效增益变为：</li></ol>
+<div class="formula">\[
+H_{\text{eq}}(s) = \frac{H_2}{G_1} \cdot \frac{1}{G_3} = \frac{H_2}{G_1 G_3}
+\]</div>
+<ol class="steps"><li><strong>第 3 步——合并两个独立内环并串联</strong>：此时交叉彻底消失！左侧 \(G_1\) 与 \(H_1\) 构成标准负反馈环，右侧 \(G_3\) 与 \(H_3\) 构成标准负反馈环，中间串联 \(G_2\)，前向总传递函数为：</li></ol>
+<div class="formula">\[
+G_{\text{eq}}(s) = \frac{G_1}{1 + G_1 H_1} \cdot G_2 \cdot \frac{G_3}{1 + G_3 H_3} = \frac{G_1 G_2 G_3}{(1 + G_1 H_1)(1 + G_3 H_3)}
+\]</div>
+<ol class="steps"><li><strong>第 4 步——合并最外层负反馈并通分展开</strong>：外环反馈增益为 \(H_{\text{eq}} = \dfrac{H_2}{G_1 G_3}\)（负反馈，分母用加号）：</li></ol>
+<div class="formula">\[
+\begin{aligned}
+\frac{C(s)}{R(s)} &amp;= \frac{G_{\text{eq}}}{1 + G_{\text{eq}} H_{\text{eq}}}
+= \frac{\dfrac{G_1 G_2 G_3}{(1 + G_1 H_1)(1 + G_3 H_3)}}{1 + \dfrac{G_1 G_2 G_3}{(1 + G_1 H_1)(1 + G_3 H_3)} \cdot \dfrac{H_2}{G_1 G_3}} \\
+&amp;= \frac{G_1 G_2 G_3}{(1 + G_1 H_1)(1 + G_3 H_3) + G_2 H_2} \\
+&amp;= \frac{G_1 G_2 G_3}{1 + G_1 H_1 + G_2 H_2 + G_3 H_3 + G_1 H_1 G_3 H_3}
+\end{aligned}
+\]</div>
+<p><strong>数值秒验（把字母换成小数字）</strong>：令 \(G_1=2,\; G_2=3,\; G_3=4,\; H_1=1,\; H_2=2,\; H_3=0.5\)，代入终式得分子 \(2\times 3\times 4 = 24\)，分母 \(1 + 2 + 6 + 2 + (2\times 2) = 15\)，即 \(\dfrac{C}{R} = \dfrac{24}{15} = 1.6\)。回代原始方程 \(s_1 = 1 - s_2\)、\(s_2 = 2s_1 - 2s_3\)、\(s_3 = 3s_2 - 0.5C\)、\(C = 4s_3\)，可得 \(s_3 = 0.25C \implies 3s_2 = 0.75C \implies s_2 = 0.25C\)，再代回 \(s_2 = 2(1 - s_2) - 2s_3 = 2 - 2s_2 - 2s_3 \implies 3s_2 + 2s_3 = 2 \implies 1.25C = 2 \implies C = 1.6\)，与终式分毫不差！</p>
+<p class="score-point"><strong>得分点：</strong>① 准确写出“比较点 \(s_2\) 前移越过 \(G_1\)”和“引出点 \(p_2\) 后移越过 \(G_3\)”并标出 \(H_2/(G_1 G_3)\)（4 分）；② 正确写出两个内环串联 \(G_{\text{eq}}\)（3 分）；③ 最外层负反馈分子分母同乘 \((1+G_1H_1)(1+G_3H_3)\) 并展开分母五项（5 分）。</p>
+<p class="self-check"><strong>自查：</strong>① 看交叉项：\(G_1H_1\) 与 \(G_3H_3\) 不共用方框，所以分母必须出现乘积项 \(+G_1H_1G_3H_3\)；② 令 \(H_2=0\) 时系统应退化为两个独立闭环串 \(G_2\)，即 \(\frac{G_1}{1+G_1H_1}G_2\frac{G_3}{1+G_3H_3}\)，代入终式确实成立！</p>
+</div>
+</article>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" role="img" aria-labelledby="t2 d2">
+  <title id="t2">双交叉回路三步化简图（题 2-17(d)）</title>
+  <desc id="d2">分三行展示题 2-17(d) 从原始双交叉结构图，经比较点前移和引出点后移解开交叉，再化简为两个独立内环串联和一个大外环，最终得到最简闭环传递函数。</desc>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr2r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+    <marker id="arr2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B6843"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="426" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+
+  <!-- Stage 0 -->
+  <rect x="14" y="14" width="692" height="128" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+  <rect x="22" y="21" width="166" height="22" rx="3" fill="#4E5739"/>
+  <text x="105" y="36" text-anchor="middle" font-size="12" fill="#FCFBF7" font-weight="700">第 0 步：原始双交叉结构图</text>
+  <text x="200" y="36" font-size="12" fill="#A36552" font-weight="700">难点：H2 两端分别卡住 H1 引出点与 H3 比较点</text>
+
+  <line x1="28" y1="84" x2="78" y2="84" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <text x="42" y="76" font-size="12" fill="#2C3027">R(s)</text>
+  <circle cx="90" cy="84" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="90" y="88" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s1</text>
+  <text x="96" y="106" font-size="13" fill="#A36552" font-weight="700">−</text>
+  <line x1="101" y1="84" x2="144" y2="84" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="146" y="68" width="54" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="173" y="89" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G1</text>
+  <line x1="200" y1="84" x2="254" y2="84" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="266" cy="84" r="11" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.8"/>
+  <text x="266" y="88" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">s2</text>
+  <text x="272" y="69" font-size="13" fill="#7B6843" font-weight="700">−</text>
+  <line x1="277" y1="84" x2="328" y2="84" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="304" cy="84" r="4" fill="#A36552"/>
+  <rect x="330" y="68" width="54" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="357" y="89" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G2</text>
+  <line x1="384" y1="84" x2="438" y2="84" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="450" cy="84" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="450" y="88" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s3</text>
+  <text x="456" y="106" font-size="13" fill="#747C5A" font-weight="700">−</text>
+  <line x1="461" y1="84" x2="514" y2="84" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="488" cy="84" r="4" fill="#7B6843"/>
+  <rect x="516" y="68" width="54" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="543" y="89" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G3</text>
+  <line x1="570" y1="84" x2="660" y2="84" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="606" cy="84" r="4" fill="#747C5A"/>
+  <text x="646" y="76" font-size="12" fill="#2C3027">C(s)</text>
+
+  <!-- H1 feedback -->
+  <polyline points="304,84 304,122 222,122" fill="none" stroke="#A36552" stroke-width="1.5" marker-end="url(#arr2r)"/>
+  <rect x="174" y="110" width="46" height="24" rx="3" fill="#FCFBF7" stroke="#A36552" stroke-width="1.5"/>
+  <text x="197" y="126" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">H1</text>
+  <polyline points="174,122 90,122 90,97" fill="none" stroke="#A36552" stroke-width="1.5" marker-end="url(#arr2r)"/>
+
+  <!-- H2 feedback -->
+  <polyline points="488,84 488,52 406,52" fill="none" stroke="#7B6843" stroke-width="1.5" marker-end="url(#arr2g)"/>
+  <rect x="358" y="40" width="46" height="24" rx="3" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.5"/>
+  <text x="381" y="56" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">H2</text>
+  <polyline points="358,52 266,52 266,71" fill="none" stroke="#7B6843" stroke-width="1.5" marker-end="url(#arr2g)"/>
+
+  <!-- H3 feedback -->
+  <polyline points="606,84 606,122 552,122" fill="none" stroke="#747C5A" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <rect x="504" y="110" width="46" height="24" rx="3" fill="#FCFBF7" stroke="#747C5A" stroke-width="1.5"/>
+  <text x="527" y="126" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">H3</text>
+  <polyline points="504,122 450,122 450,97" fill="none" stroke="#747C5A" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Highlight crossings -->
+  <circle cx="291" cy="84" r="14" fill="none" stroke="#A36552" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="474" cy="84" r="14" fill="none" stroke="#A36552" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <!-- Stage 1 -->
+  <rect x="14" y="152" width="692" height="136" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+  <rect x="22" y="159" width="214" height="22" rx="3" fill="#7B6843"/>
+  <text x="129" y="174" text-anchor="middle" font-size="12" fill="#FCFBF7" font-weight="700">第 1 步：s2 前移过 G1 + 引出点后移过 G3</text>
+  <text x="248" y="174" font-size="12" fill="#4E5739" font-weight="700">双除补偿 → H2 变为 H2 / (G1G3)</text>
+
+  <line x1="28" y1="230" x2="72" y2="230" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <text x="36" y="222" font-size="12" fill="#2C3027">R(s)</text>
+  <circle cx="84" cy="230" r="11" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.8"/>
+  <text x="84" y="234" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">s2'</text>
+  <text x="90" y="214" font-size="13" fill="#7B6843" font-weight="700">−</text>
+  <line x1="95" y1="230" x2="128" y2="230" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="140" cy="230" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="140" y="234" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s1</text>
+  <text x="146" y="252" font-size="13" fill="#A36552" font-weight="700">−</text>
+  <line x1="151" y1="230" x2="188" y2="230" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="190" y="214" width="54" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="217" y="235" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G1</text>
+  <line x1="244" y1="230" x2="328" y2="230" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="286" cy="230" r="4" fill="#A36552"/>
+  <rect x="330" y="214" width="54" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="357" y="235" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G2</text>
+  <line x1="384" y1="230" x2="438" y2="230" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="450" cy="230" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="450" y="234" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s3</text>
+  <text x="456" y="252" font-size="13" fill="#747C5A" font-weight="700">−</text>
+  <line x1="461" y1="230" x2="508" y2="230" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="510" y="214" width="54" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="537" y="235" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G3</text>
+  <line x1="564" y1="230" x2="660" y2="230" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="596" cy="230" r="4" fill="#747C5A"/>
+  <circle cx="622" cy="230" r="4" fill="#7B6843"/>
+  <text x="646" y="222" font-size="12" fill="#2C3027">C(s)</text>
+
+  <!-- inner loop 1 -->
+  <polyline points="286,230 286,270 242,270" fill="none" stroke="#A36552" stroke-width="1.5" marker-end="url(#arr2r)"/>
+  <rect x="194" y="258" width="46" height="24" rx="3" fill="#FCFBF7" stroke="#A36552" stroke-width="1.5"/>
+  <text x="217" y="274" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">H1</text>
+  <polyline points="194,270 140,270 140,243" fill="none" stroke="#A36552" stroke-width="1.5" marker-end="url(#arr2r)"/>
+
+  <!-- inner loop 2 -->
+  <polyline points="596,230 596,270 554,270" fill="none" stroke="#747C5A" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <rect x="506" y="258" width="46" height="24" rx="3" fill="#FCFBF7" stroke="#747C5A" stroke-width="1.5"/>
+  <text x="529" y="274" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">H3</text>
+  <polyline points="506,270 450,270 450,243" fill="none" stroke="#747C5A" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- outer loop H2/(G1G3) -->
+  <polyline points="622,230 622,196 408,196" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr2g)"/>
+  <rect x="304" y="183" width="102" height="25" rx="3" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.8"/>
+  <text x="355" y="200" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">H2 / (G1 G3)</text>
+  <polyline points="304,196 84,196 84,217" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr2g)"/>
+
+  <!-- Stage 2 -->
+  <rect x="14" y="298" width="692" height="120" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+  <rect x="22" y="305" width="214" height="22" rx="3" fill="#4E5739"/>
+  <text x="129" y="320" text-anchor="middle" font-size="12" fill="#FCFBF7" font-weight="700">第 2 步：双内环化简 + 外环一步收尾</text>
+  <text x="248" y="320" font-size="12" fill="#2C3027">分子 G1G2G3 自动约去外环分母的 G1G3！</text>
+
+  <line x1="28" y1="362" x2="88" y2="362" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <text x="42" y="354" font-size="12" fill="#2C3027">R(s)</text>
+  <circle cx="100" cy="362" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="100" y="366" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">Σ</text>
+  <text x="106" y="384" font-size="13" fill="#A36552" font-weight="700">−</text>
+  <line x1="111" y1="362" x2="170" y2="362" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="172" y="340" width="268" height="44" rx="4" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="306" y="359" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">Geq = G1 G2 G3 / [(1+G1H1)(1+G3H3)]</text>
+  <text x="306" y="376" text-anchor="middle" font-size="12" fill="#6D7161">（左内环 × G2 × 右内环）</text>
+  <line x1="440" y1="362" x2="526" y2="362" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="484" cy="362" r="4" fill="#7B6843"/>
+  <text x="510" y="354" font-size="12" fill="#2C3027">C(s)</text>
+  <polyline points="484,362 484,400 360,400" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr2g)"/>
+  <rect x="254" y="388" width="104" height="24" rx="3" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="306" y="404" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">H2 / (G1 G3)</text>
+  <polyline points="254,400 100,400 100,375" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr2g)"/>
+  <text x="545" y="366" font-size="14" fill="#4E5739" font-weight="700">⇒</text>
+  <rect x="564" y="340" width="132" height="44" rx="4" fill="#4E5739"/>
+  <text x="630" y="358" text-anchor="middle" font-size="12" fill="#FCFBF7" font-weight="700">G1 G2 G3</text>
+  <line x1="576" y1="363" x2="684" y2="363" stroke="#FCFBF7" stroke-width="1"/>
+  <text x="630" y="378" text-anchor="middle" font-size="12" fill="#F0F2E8">1+…+G1H1G3H3</text>
+</svg>
+<figcaption><strong>图 2｜交叉回路三步化简图（题 2-17(d)）</strong> 只动中间那一条交叉支路 H2（左前移除 G1、右后移除 G3），左右两个独立内环立刻显现。</figcaption>
+</figure>
+<p><strong>变式提示</strong>：① 如果题里 \(H_1\) 或 \(H_3\) 接成<strong>正反馈</strong>（<code>+</code> 号），只需把对应内环分母的 <code>+</code> 改成 <code>−</code>，不要死背模板；② 如果引出点跨过两个串联方框 \(G_a, G_b\)，等价于连续除两次，支路乘 \(\dfrac{1}{G_a G_b}\)；③ 遇到多处并联前馈（如 <code>2-17(a)/(c)/(f)</code>），优先把<strong>比较点移到同一位置</strong>再合并并联支路。</p>
+<h3 id="kp-1-2">1.2 双输入（参考 \(R(s)\) + 扰动 \(N(s)\)）系统与叠加原理</h3>
+<p><strong>一句话</strong>：有两个开关同时控制灯泡亮度时，先关掉 B 只测 A，再关掉 A 只测 B，最后把两份亮度加起来。</p>
+<p><strong>定义与公式</strong>：</p>
+<p>线性定常系统满足<strong>叠加原理</strong>：当系统同时受到参考输入 \(R(s)\) 和扰动输入 \(N(s)\) 作用（零初始条件）时，总输出等于两个输入<strong>各自单独作用</strong>产生的输出之和：</p>
+<div class="formula">\[
+C(s) = C_R(s) + C_N(s) = \Phi_R(s) R(s) + \Phi_N(s) N(s)
+\]</div>
+<p>其中：</p>
+<div class="formula">\[
+\Phi_R(s) = \left.\frac{C(s)}{R(s)}\right|_{N(s)=0}, \qquad \Phi_N(s) = \left.\frac{C(s)}{N(s)}\right|_{R(s)=0}
+\]</div>
+<p><strong>考场 3 步黄金流程（零失误）</strong>：</p>
+<ol class="list-tight"><li><strong>求 \(C(s)/R(s)\) 时令 \(N(s) = 0\)</strong>：直接把 \(N(s)\) 箭头擦掉！若 \(N(s)\) 进了某个比较点，那一个比较点只剩另一路信号，变成直导线（<strong>注意：若那一路前面有负号，别把负号擦丢！</strong>）。</li><li><strong>求 \(C(s)/N(s)\) 时令 \(R(s) = 0\)</strong>：把 \(R(s)\) 擦掉，<strong>从 \(N(s)\) 画到 \(C(s)\) 重新拉直</strong>！原本左边的反馈比较点若只剩反馈支路从负端进入，等价于多了一个<strong>负号环节 <code>−1</code></strong>，绝不能漏掉。</li><li><strong>分母必查铁律</strong>：因为令某输入为 0 <strong>从不切断系统内部的任何闭环回路</strong>，所以 <mark>\(\Phi_R(s)\) 与 \(\Phi_N(s)\) 化简到最简未约分前，分母必须完全相同！</mark>（如果两个分母长不一样，100% 是哪里漏了负号或漏了一支回路！）</li></ol>
+<p><strong>考法与得分点</strong>：大题常见两问：① 分别求 \(C(s)/R(s)\) 和 \(C(s)/N(s)\)（各 5 分）；② 写出总输出 \(C(s)\) 或讨论如何令扰动响应为 0（<strong>扰动补偿条件</strong>，2 分）。</p>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 218" role="img" aria-labelledby="t4 d4">
+  <title id="t4">双输入系统结构图（题 2-18(a)）</title>
+  <desc id="d4">展示参考输入 R(s) 与扰动输入 N(s) 同时作用的双回路控制系统结构图，扰动经前馈 G3 进入 G2 前比较点，同时以负号直接进入输出端比较点。</desc>
+  <defs>
+    <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="210" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <!-- R(s) -->
+  <line x1="22" y1="112" x2="72" y2="112" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <text x="38" y="102" font-size="13" fill="#2C3027" font-weight="700">R(s)</text>
+  <!-- s1 -->
+  <circle cx="84" cy="112" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="84" y="116" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s1</text>
+  <text x="90" y="135" font-size="14" fill="#A36552" font-weight="700">−</text>
+  <line x1="95" y1="112" x2="140" y2="112" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <!-- s2 -->
+  <circle cx="152" cy="112" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="152" y="116" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s2</text>
+  <text x="158" y="135" font-size="14" fill="#A36552" font-weight="700">−</text>
+  <line x1="163" y1="112" x2="206" y2="112" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <!-- G1 -->
+  <rect x="208" y="94" width="66" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="241" y="117" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G1(s)</text>
+  <line x1="274" y1="112" x2="322" y2="112" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <!-- s3 -->
+  <circle cx="334" cy="112" r="11" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="334" y="116" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">s3</text>
+  <text x="342" y="97" font-size="12" fill="#7B6843" font-weight="700">+</text>
+  <line x1="345" y1="112" x2="394" y2="112" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <!-- G2 -->
+  <rect x="396" y="94" width="66" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="429" y="117" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G2(s)</text>
+  <line x1="462" y1="112" x2="546" y2="112" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <circle cx="504" cy="112" r="4" fill="#4E5739"/>
+  <!-- s4 -->
+  <circle cx="558" cy="112" r="11" fill="#FCFBF7" stroke="#A36552" stroke-width="1.8"/>
+  <text x="558" y="116" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">s4</text>
+  <text x="566" y="97" font-size="14" fill="#A36552" font-weight="700">−</text>
+  <line x1="569" y1="112" x2="668" y2="112" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <circle cx="614" cy="112" r="4" fill="#4E5739"/>
+  <text x="652" y="102" font-size="13" fill="#2C3027" font-weight="700">C(s)</text>
+
+  <!-- N(s) and G3 -->
+  <line x1="558" y1="26" x2="558" y2="99" stroke="#A36552" stroke-width="1.7" marker-end="url(#arr4r)"/>
+  <circle cx="558" cy="46" r="4" fill="#A36552"/>
+  <text x="570" y="29" font-size="13" fill="#A36552" font-weight="700">N(s)</text>
+  <polyline points="558,46 462,46" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <rect x="396" y="28" width="64" height="36" rx="4" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="428" y="51" text-anchor="middle" font-size="13" fill="#7B6843" font-weight="700">G3(s)</text>
+  <polyline points="396,46 334,46 334,99" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr4)"/>
+
+  <!-- Inner feedback H1 -->
+  <polyline points="504,112 504,158 370,158" fill="none" stroke="#4E5739" stroke-width="1.5" marker-end="url(#arr4)"/>
+  <rect x="304" y="140" width="64" height="34" rx="4" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.5"/>
+  <text x="336" y="162" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">H1(s)</text>
+  <polyline points="304,158 152,158 152,125" fill="none" stroke="#4E5739" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+  <!-- Outer unity feedback -->
+  <polyline points="614,112 614,192 84,192 84,125" fill="none" stroke="#4E5739" stroke-width="1.5" marker-end="url(#arr4)"/>
+  <text x="336" y="206" text-anchor="middle" font-size="12" fill="#6D7161">单位主负反馈（反馈增益 H = 1，返回 s1 负端）</text>
+</svg>
+<figcaption><strong>图 4｜双输入系统结构图（题 2-18(a)）</strong> 求 C/R 时令 N(s)=0；求 C/N 时令 R(s)=0，注意 N(s) 经两条通道影响输出（G3 正入 s3，负号直入 s4）。</figcaption>
+</figure>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：</span></div>
+<div class="mother-body">
+<p>来源：教材课后题 2-18(a)（图 2-57(a)，已对照习题解析第三版及 <code>2-20(1)</code> 复核）</p>
+<p><strong>题目：</strong>如图 4 所示的双输入复合控制系统，求传递函数 \(\dfrac{C(s)}{R(s)}\) 与 \(\dfrac{C(s)}{N(s)}\)，并写出同时作用时的总输出 \(C(s)\)。</p>
+<p><strong>思路：</strong>严格执行叠加原理“关一个、开一个”。先关 \(N(s)=0\)，这时图上只剩一个干净的“内环套外环”；再关 \(R(s)=0\)，<strong>千万别慌，直接按节点方程把 \(C\) 与 \(N\) 的线性关系写出来</strong>——因为 \(N\) 有两条路（经 \(G_3 G_2\) 正入，以及 <code>−1</code> 直入），用代数消元比硬挪方框还不容易漏负号！</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li><strong>令 \(N(s) = 0\)，求 \(\dfrac{C(s)}{R(s)}\)</strong>：擦除 \(N(s)\) 和 \(G_3\) 支路后，内环由前向 \(G_1 G_2\) 和负反馈 \(H_1\) 组成，其等效传函为：</li></ol>
+<div class="formula">\[
+G_{\text{in}}(s) = \frac{G_1 G_2}{1 + G_1 G_2 H_1}
+\]</div>
+<p>外环为单位主负反馈（\(H = 1\)），套用反馈公式并分子分母同乘 \((1 + G_1 G_2 H_1)\)：</p>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{G_{\text{in}}}{1 + G_{\text{in}}}
+= \frac{\dfrac{G_1 G_2}{1 + G_1 G_2 H_1}}{1 + \dfrac{G_1 G_2}{1 + G_1 G_2 H_1}}
+= \frac{G_1 G_2}{1 + G_1 G_2 + G_1 G_2 H_1}
+\]</div>
+<ol class="steps"><li><strong>令 \(R(s) = 0\)，求 \(\dfrac{C(s)}{N(s)}\)</strong>：写出图 4 各比较点与方框的精确关系（记 \(G_2\) 输出为 \(y_2\)）：</li></ol>
+<div class="formula">\[
+\begin{aligned}
+s_1 &amp;= -C, \qquad s_2 = s_1 - H_1 y_2 = -C - H_1 y_2 \\
+s_3 &amp;= G_1 s_2 + G_3 N, \qquad y_2 = G_2 s_3, \qquad C = y_2 - N
+\end{aligned}
+\]</div>
+<p>由 \(C = y_2 - N\) 反解出 <mark>\(y_2 = C + N\)</mark>，依次代入前两式消去中间变量 \(s_1, s_2, s_3, y_2\)：</p>
+<div class="formula">\[
+\begin{aligned}
+C + N &amp;= G_2\bigl[G_1(-C - H_1(C + N)) + G_3 N\bigr] \\
+C + N &amp;= -G_1 G_2 C - G_1 G_2 H_1 C - G_1 G_2 H_1 N + G_2 G_3 N
+\end{aligned}
+\]</div>
+<p>把所有含 \(C\) 的项移到左边、含 \(N\) 的项移到右边：</p>
+<div class="formula">\[
+\bigl(1 + G_1 G_2 + G_1 G_2 H_1\bigr)C = \bigl(G_2 G_3 - 1 - G_1 G_2 H_1\bigr)N
+\]</div>
+<p>两边同除得出：</p>
+<div class="formula">\[
+\frac{C(s)}{N(s)} = \frac{G_2 G_3 - 1 - G_1 G_2 H_1}{1 + G_1 G_2 + G_1 G_2 H_1}
+= -\frac{1 - G_2 G_3 + G_1 G_2 H_1}{1 + G_1 G_2 + G_1 G_2 H_1}
+\]</div>
+<p>（核对说明：<code>答案1.md</code> 在题 <code>2-18(1)</code> 处遗漏粘贴了该最终公式行，但本结果与 <code>答案1.md</code> 题 <code>2-20(1)</code> 完全一致，并已通过 Python 30 组复数验算。）</p>
+<ol class="steps"><li><strong>叠加写总输出</strong>：</li></ol>
+<div class="formula">\[
+C(s) = \frac{G_1 G_2}{1 + G_1 G_2 + G_1 G_2 H_1}R(s) + \frac{G_2 G_3 - 1 - G_1 G_2 H_1}{1 + G_1 G_2 + G_1 G_2 H_1}N(s)
+\]</div>
+<p><strong>数值秒验</strong>：取 \(G_1=2,\; G_2=3,\; G_3=1,\; H_1=0.5\)，则分母 \(= 1 + 6 + 3 = 10\)，\(\dfrac{C}{R} = \dfrac{6}{10} = 0.6\)，\(\dfrac{C}{N} = \dfrac{3 - 1 - 3}{10} = -0.1\)。代入原图检查（令 \(R=0,\; N=1,\; C=-0.1\)）：\(y_2 = C+N = 0.9\)，\(s_2 = -C - 0.5 y_2 = 0.1 - 0.45 = -0.35\)，\(s_3 = 2(-0.35) + 1(1) = 0.3\)，\(G_2 s_3 = 3\times 0.3 = 0.9 = y_2\) ✓！</p>
+<p class="score-point"><strong>得分点：</strong>① 明确写出“令 \(N(s)=0\)”并求对 \(C/R\)（4 分）；② 明确写出“令 \(R(s)=0\)”并保留 <code>s4</code> 处负号求对 \(C/N\)（6 分）；③ 合并写出 \(C(s)\) 叠加式（2 分）。</p>
+<p class="self-check"><strong>自查：</strong>看两个分母——都是 \(1 + G_1 G_2 + G_1 G_2 H_1\)，完全一致！再看物理意义：若要<strong>完全消除扰动影响</strong>（令 \(C(s)/N(s) = 0\)），只需让分子等于 0，即 \(G_3 = \dfrac{1 + G_1 G_2 H_1}{G_2}\)，这就是工程里的“前馈全补偿”。</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：有时题目会在第 3 问追问“设计前馈环节 \(G_3(s)\) 使输出完全不受扰动 \(N(s)\) 影响”——不要重新算一遍，直接令 \(\Phi_N(s)\) 的分子 \(= 0\) 反解 \(G_3(s)\) 即可！</p>
+<h3 id="kp-1-3">1.3 结构图转信号流图 + 梅森增益公式</h3>
+<p><strong>一句话</strong>：梅森公式就是不用动手拆线的“一键透视仪”——数清所有前进的路和绕圈的路，直接写出总传递函数。</p>
+<p><strong>定义与公式</strong>：</p>
+<ol class="list-tight"><li><strong>结构图 10 秒变信号流图（三对应原则）</strong>：</li></ol>
+<ul class="list-tight"><li>原结构图中的每个<strong>比较点、引出点、输入端、输出端</strong> → 画成一个小圆圈（<strong>节点</strong>）；</li><li>原结构图中的每个<strong>方框 \(G(s)\) 或 \(H(s)\)</strong> → 画成一条<strong>带箭头的线段（支路）</strong>，方框增益写在箭头旁；</li><li><strong>关键防错</strong>：比较点有 <strong><code>−</code> 号</strong> 时，一定要把负号挂在对应进入支路的增益上（例如 <code>-H1</code>）；如果一个引出点紧跟在比较点右侧（两者之间没有任何方框），可以合并成<strong>同一个节点</strong>！</li></ul>
+<ol class="list-tight"><li><strong>梅森（Mason）增益公式（第 2 章核心大杀器）</strong>：</li></ol>
+<div class="formula">\[
+P = \frac{C(s)}{R(s)} = \frac{1}{\Delta} \sum_{k=1}^{n} P_k \Delta_k
+\]</div>
+<p>把公式里的每一个零件拆开看透：</p>
+<ul class="list-tight"><li><strong>\(P_k\)（第 \(k\) 条前向通路增益）</strong>：从输入节点 \(R(s)\) 顺着箭头走到输出节点 \(C(s)\)，<strong>绝不走回头路、每个节点最多经过 1 次</strong>，把沿途支路增益全乘起来。</li><li><strong>\(L_a\)（单独回路增益）</strong>：从某个节点出发顺着箭头绕一圈又回到该节点，<strong>其余节点最多经过 1 次</strong>，把一圈增益（<strong>含正负号！</strong>）全乘起来。</li><li><strong>\(\Delta\)（流图特征式，固定正负交替）</strong>：</li></ul>
+<div class="formula">\[
+\Delta = 1 - \sum L_a + \sum L_b L_c - \sum L_d L_e L_f + \cdots
+\]</div>
+<p>口诀：<strong>“1 减单，加两不接触，减三不接触，正负交替！”</strong></p>
+<ul class="list-tight"><li>\(\sum L_a\)：所有单独回路增益之和；</li><li>\(\sum L_b L_c\)：所有<strong>两两互不接触</strong>（没有任何公共节点）回路增益的乘积之和；</li><li>\(\sum L_d L_e L_f\)：所有<strong>三个互不接触</strong>回路增益的乘积之和。</li><li><strong>\(\Delta_k\)（第 \(k\) 条前向通路的余子式）</strong>：拿手指盖住 \(P_k\) 经过的所有节点，把<strong>所有碰到这些节点（接触）的回路</strong>从 \(\Delta\) 中划掉（包含它们参与的两两/三三不接触乘积项），剩下的就是 \(\Delta_k\)！如果所有回路都碰到了 \(P_k\)，那么 \(\Delta_k = 1\)。</li></ul>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 358" role="img" aria-labelledby="t3 d3">
+  <title id="t3">结构图与信号流图回路着色对照图（题 2-19(d)）</title>
+  <desc id="d3">上半部分为题 2-17(d) 双交叉结构图，下半部分为对应的题 2-19(d) 信号流图，用统一颜色高亮前向通路 P1 与三个单独回路 L1、L2、L3，并直观展示 L1 与 L3 无公共节点。</desc>
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr3r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+    <marker id="arr3g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B6843"/>
+    </marker>
+    <marker id="arr3m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#747C5A"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="350" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+
+  <!-- Top: Block diagram -->
+  <rect x="14" y="14" width="692" height="128" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+  <text x="26" y="34" font-size="12.5" fill="#4E5739" font-weight="700">结构图（题 2-17(d)）—— 找到 4 个关键节点：x1(=s1)、x2(=s2)、x3(=s3)、x4(=C)</text>
+
+  <line x1="34" y1="86" x2="96" y2="86" stroke="#4E5739" stroke-width="2" marker-end="url(#arr3)"/>
+  <text x="50" y="77" font-size="12" fill="#2C3027">R(s)</text>
+  <circle cx="108" cy="86" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="108" y="90" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">x1</text>
+  <text x="114" y="109" font-size="13" fill="#A36552" font-weight="700">−</text>
+  <line x1="119" y1="86" x2="170" y2="86" stroke="#4E5739" stroke-width="2" marker-end="url(#arr3)"/>
+  <rect x="172" y="70" width="54" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="199" y="91" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G1</text>
+  <line x1="226" y1="86" x2="282" y2="86" stroke="#4E5739" stroke-width="2" marker-end="url(#arr3)"/>
+  <circle cx="294" cy="86" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="294" y="90" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">x2</text>
+  <text x="300" y="71" font-size="13" fill="#7B6843" font-weight="700">−</text>
+  <line x1="305" y1="86" x2="352" y2="86" stroke="#4E5739" stroke-width="2" marker-end="url(#arr3)"/>
+  <circle cx="328" cy="86" r="4" fill="#A36552"/>
+  <rect x="354" y="70" width="54" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="381" y="91" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G2</text>
+  <line x1="408" y1="86" x2="462" y2="86" stroke="#4E5739" stroke-width="2" marker-end="url(#arr3)"/>
+  <circle cx="474" cy="86" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="474" y="90" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">x3</text>
+  <text x="480" y="109" font-size="13" fill="#747C5A" font-weight="700">−</text>
+  <line x1="485" y1="86" x2="536" y2="86" stroke="#4E5739" stroke-width="2" marker-end="url(#arr3)"/>
+  <circle cx="510" cy="86" r="4" fill="#7B6843"/>
+  <rect x="538" y="70" width="54" height="32" rx="3" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.8"/>
+  <text x="565" y="91" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G3</text>
+  <line x1="592" y1="86" x2="674" y2="86" stroke="#4E5739" stroke-width="2" marker-end="url(#arr3)"/>
+  <circle cx="634" cy="86" r="4" fill="#747C5A"/>
+  <text x="664" y="77" font-size="12" fill="#2C3027">C(s)</text>
+
+  <polyline points="328,86 328,124 224,124" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr3r)"/>
+  <rect x="178" y="112" width="44" height="24" rx="3" fill="#FCFBF7" stroke="#A36552" stroke-width="1.6"/>
+  <text x="200" y="128" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">H1</text>
+  <polyline points="178,124 108,124 108,99" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr3r)"/>
+
+  <polyline points="510,86 510,54 406,54" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr3g)"/>
+  <rect x="360" y="42" width="44" height="24" rx="3" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="382" y="58" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">H2</text>
+  <polyline points="360,54 294,54 294,73" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr3g)"/>
+
+  <polyline points="634,86 634,124 584,124" fill="none" stroke="#747C5A" stroke-width="1.6" marker-end="url(#arr3m)"/>
+  <rect x="538" y="112" width="44" height="24" rx="3" fill="#FCFBF7" stroke="#747C5A" stroke-width="1.6"/>
+  <text x="560" y="128" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">H3</text>
+  <polyline points="538,124 474,124 474,99" fill="none" stroke="#747C5A" stroke-width="1.6" marker-end="url(#arr3m)"/>
+
+  <!-- Connector text -->
+  <text x="360" y="160" text-anchor="middle" font-size="12.5" fill="#4E5739" font-weight="700">↓ 比较点与紧邻引出点合并为同一节点，负号挂到支路增益上 ↓</text>
+
+  <!-- Bottom: Signal flow graph -->
+  <rect x="14" y="168" width="692" height="176" rx="5" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+  <text x="26" y="188" font-size="12.5" fill="#4E5739" font-weight="700">信号流图（题 2-19(d)）—— 颜色一一对应：L1（陶土红）· L2（沙金）· L3（橄榄绿）</text>
+
+  <!-- Nodes: R(60), x1(160), x2(300), x3(450), x4(590), C(675) -->
+  <!-- Forward path P1 -->
+  <line x1="60" y1="248" x2="152" y2="248" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr3)"/>
+  <line x1="160" y1="248" x2="292" y2="248" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr3)"/>
+  <line x1="300" y1="248" x2="442" y2="248" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr3)"/>
+  <line x1="450" y1="248" x2="582" y2="248" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr3)"/>
+  <line x1="590" y1="248" x2="668" y2="248" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr3)"/>
+
+  <text x="108" y="239" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">1</text>
+  <text x="228" y="239" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">G1</text>
+  <text x="374" y="239" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">G2</text>
+  <text x="518" y="239" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">G3</text>
+  <text x="632" y="239" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">1</text>
+
+  <!-- Loop arcs -->
+  <path d="M 300 255 Q 230 302 164 256" fill="none" stroke="#A36552" stroke-width="2" marker-end="url(#arr3r)"/>
+  <text x="230" y="294" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">−H1（L1 = −G1H1）</text>
+
+  <path d="M 450 241 Q 375 194 304 240" fill="none" stroke="#7B6843" stroke-width="2" marker-end="url(#arr3g)"/>
+  <text x="375" y="210" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">−H2（L2 = −G2H2）</text>
+
+  <path d="M 590 255 Q 520 302 454 256" fill="none" stroke="#747C5A" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr3m)"/>
+  <text x="520" y="294" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">−H3（L3 = −G3H3）</text>
+
+  <!-- Nodes circles -->
+  <circle cx="60" cy="248" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="160" cy="248" r="6" fill="#FCFBF7" stroke="#A36552" stroke-width="2"/>
+  <circle cx="300" cy="248" r="6" fill="#FCFBF7" stroke="#A36552" stroke-width="2"/>
+  <circle cx="450" cy="248" r="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="2"/>
+  <circle cx="590" cy="248" r="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="2"/>
+  <circle cx="675" cy="248" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+
+  <text x="60" y="271" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">R(s)</text>
+  <text x="160" y="269" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">x1</text>
+  <text x="300" y="269" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">x2</text>
+  <text x="450" y="269" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">x3</text>
+  <text x="590" y="269" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">x4</text>
+  <text x="675" y="271" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">C(s)</text>
+
+  <!-- Summary pill -->
+  <rect x="26" y="308" width="668" height="28" rx="4" fill="#4E5739"/>
+  <text x="360" y="326" text-anchor="middle" font-size="12.5" fill="#FCFBF7" font-weight="700">L1 占节点 {x1, x2}，L3 占节点 {x3, x4} → 交集为空！互不接触 → Δ = 1−(L1+L2+L3)+L1L3</text>
+</svg>
+<figcaption><strong>图 3｜结构图↔信号流图回路着色对照图（题 2-19(d)）</strong> 用“节点集合求交集”判断接触与否：{x1,x2} ∩ {x3,x4} = ∅，一眼揪出不接触回路对 L1L3。</figcaption>
+</figure>
+<p><strong>考法与得分点</strong>：大题常要求“① 画出对应信号流图（3 分）；② 列出全部前向通路、单独回路、互不接触回路及余子式（5 分）；③ 代入梅森公式写出最简传函（4 分）”。<strong>即使最终通分不小心抄错符号，把清单完整列出来也能稳拿 80% 步骤分！</strong></p>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：</span></div>
+<div class="mother-body">
+<p>来源：教材课后题 2-19(d) 与 2-20(1)（已对照习题解析第三版）</p>
+<p><strong>题目：</strong>（1）用梅森增益公式重算母题 <code>1.1</code>（题 <code>2-17(d)</code>，信号流图见图 3）；（2）画出母题 <code>1.2</code>（题 <code>2-18(a)</code>，结构图见图 4）对应的信号流图，并用梅森增益公式求 \(\dfrac{C(s)}{R(s)}\) 与 \(\dfrac{C(s)}{N(s)}\)。</p>
+<p><strong>思路：</strong>这就是梅森公式最爽的地方——<strong>双交叉结构图 <code>2-17(d)</code> 连一次节点都不用搬</strong>，标出 4 个节点直接读出 \(L_1, L_2, L_3\) 和一对不接触回路 \(L_1 L_3\)，十秒钟写出跟方才完全一样的结果！做第（2）问双输入时，切记<strong>先画同一张底图，只换“起点节点”分别数前向通路</strong>（特征式 \(\Delta\) 完全不变！）。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<p><strong>（1）题 <code>2-19(d)</code> 求解（对照图 3）</strong>：</p>
+<ol class="steps"><li><strong>列前向通路</strong>：从 \(R(s)\) 到 \(C(s)\) 只有 1 条不重复节点的路径：</li></ol>
+<div class="formula">\[
+P_1 = 1 \cdot G_1 \cdot G_2 \cdot G_3 \cdot 1 = G_1 G_2 G_3
+\]</div>
+<ol class="steps"><li><strong>列单独回路（写出每个回路占据的节点集合！）</strong>：</li></ol>
+<ul class="list-tight"><li>\(L_1\)（\(x_1 \to x_2 \to x_1\)）：节点 \(\{x_1, x_2\}\)，增益 \(L_1 = -G_1 H_1\)；</li><li>\(L_2\)（\(x_2 \to x_3 \to x_2\)）：节点 \(\{x_2, x_3\}\)，增益 \(L_2 = -G_2 H_2\)；</li><li>\(L_3\)（\(x_3 \to x_4 \to x_3\)）：节点 \(\{x_3, x_4\}\)，增益 \(L_3 = -G_3 H_3\)。</li></ul>
+<ol class="steps"><li><strong>查互不接触回路对</strong>：两两求节点集合交集：</li></ol>
+<ul class="list-tight"><li>\(L_1 \cap L_2 = \{x_2\}\)（接触）；</li><li>\(L_2 \cap L_3 = \{x_3\}\)（接触）；</li><li>\(L_1 \cap L_3 = \varnothing\)（<strong>互不接触！</strong>），乘积 \(L_1 L_3 = (-G_1 H_1)(-G_3 H_3) = +G_1 H_1 G_3 H_3\)。</li></ul>
+<p>无三个互不接触回路。</p>
+<ol class="steps"><li><strong>写特征式 \(\Delta\) 与余子式 \(\Delta_1\)</strong>：</li></ol>
+<div class="formula">\[
+\begin{aligned}
+\Delta &amp;= 1 - (L_1 + L_2 + L_3) + L_1 L_3 = 1 + G_1 H_1 + G_2 H_2 + G_3 H_3 + G_1 H_1 G_3 H_3 \\
+\Delta_1 &amp;= 1 \quad (\text{因 } P_1 \text{ 经过 } \{x_1, x_2, x_3, x_4\}\text{，触及全部回路})
+\end{aligned}
+\]</div>
+<ol class="steps"><li><strong>代入梅森公式</strong>：</li></ol>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{P_1 \Delta_1}{\Delta} = \frac{G_1 G_2 G_3}{1 + G_1 H_1 + G_2 H_2 + G_3 H_3 + G_1 H_1 G_3 H_3}
+\]</div>
+<p>与母题 <code>1.1</code> 结构图等效变换结果 <strong>100% 相同</strong>！</p>
+<p><strong>（2）题 <code>2-20(1)</code> 求解（对照图 4 建立节点）</strong>： 设信号流图节点为 \(R, N, x_1(=s_1), x_2(=s_2), x_3(=s_3), x_4(=y_2), C(=s_4)\)，支路增益依次为： \(R \xrightarrow{1} x_1\)，\(x_1 \xrightarrow{1} x_2 \xrightarrow{G_1} x_3 \xrightarrow{G_2} x_4 \xrightarrow{1} C\)； \(x_4 \xrightarrow{-H_1} x_2\)；\(C \xrightarrow{-1} x_1\)； \(N \xrightarrow{G_3} x_3\)；\(N \xrightarrow{-1} C\)。</p>
+<ol class="steps"><li><strong>公共单独回路与特征式 \(\Delta\)</strong>：</li></ol>
+<ul class="list-tight"><li>\(L_1\)（\(x_2 \to x_3 \to x_4 \to x_2\)）：节点 \(\{x_2, x_3, x_4\}\)，增益 \(L_1 = -G_1 G_2 H_1\)；</li><li>\(L_2\)（\(x_1 \to x_2 \to x_3 \to x_4 \to C \to x_1\)）：节点 \(\{x_1, x_2, x_3, x_4, C\}\)，增益 \(L_2 = -G_1 G_2\)。</li></ul>
+<p>两回路共用 \(\{x_2, x_3, x_4\}\)，无不接触回路，故：</p>
+<div class="formula">\[
+\Delta = 1 - (L_1 + L_2) = 1 + G_1 G_2 H_1 + G_1 G_2
+\]</div>
+<ol class="steps"><li><strong>求 \(\dfrac{C(s)}{R(s)}\)（起点 \(R\)，终点 \(C\)）</strong>：仅有 1 条前向通路 \(P_1 = G_1 G_2\)（节点 \(\{R, x_1, x_2, x_3, x_4, C\}\)，触及全部回路，\(\Delta_1 = 1\)）：</li></ol>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{G_1 G_2}{1 + G_1 G_2 H_1 + G_1 G_2}
+\]</div>
+<ol class="steps"><li><strong>求 \(\dfrac{C(s)}{N(s)}\)（起点 \(N\)，终点 \(C\)）</strong>：共有 <strong>2 条</strong>前向通路：</li></ol>
+<ul class="list-tight"><li>第 1 条直接支路：\(N \xrightarrow{-1} C\)，节点 \(\{N, C\}\)，增益 \(P_1 = -1\)。核对接触：\(L_1\) 的节点是 \(\{x_2, x_3, x_4\}\)，<mark>与 \(\{N, C\}\) 无公共节点</mark>！而 \(L_2\) 含 \(C\)（接触）。所以 <mark>\(\Delta_1 = 1 - L_1 = 1 + G_1 G_2 H_1\)</mark>！</li><li>第 2 条前馈通路：\(N \xrightarrow{G_3} x_3 \xrightarrow{G_2} x_4 \xrightarrow{1} C\)，节点 \(\{N, x_3, x_4, C\}\)，增益 \(P_2 = G_2 G_3\)，触及 \(L_1\) 和 \(L_2\)，故 \(\Delta_2 = 1\)。</li></ul>
+<p>代入梅森公式：</p>
+<div class="formula">\[
+\frac{C(s)}{N(s)} = \frac{P_1 \Delta_1 + P_2 \Delta_2}{\Delta}
+= \frac{-1 \cdot (1 + G_1 G_2 H_1) + G_2 G_3 \cdot 1}{1 + G_1 G_2 H_1 + G_1 G_2}
+= \frac{G_2 G_3 - 1 - G_1 G_2 H_1}{1 + G_1 G_2 + G_1 G_2 H_1}
+\]</div>
+<p>与母题 <code>1.2</code> 结构图代数法结果 <strong>100% 相同</strong>！</p>
+<p class="score-point"><strong>得分点：</strong>① 节点集合写清且负号挂载正确（3 分）；② 正确找出 <code>L1</code> 与 <code>L3</code> 不接触、以及 <code>P1=-1</code> 与 <code>L1</code> 不接触并写出余子式 \(\Delta_1 = 1 + G_1 G_2 H_1\)（5 分）；③ 两次结果化简正确（4 分）。</p>
+<p class="self-check"><strong>自查：</strong>遇到“直接从输入连到输出”的旁路前向通路（如 \(P_1 = -1\) 或 \(G_4\)），第一反应立刻检查它<strong>是不是绕开了所有内部回路</strong>——绝大多数时候它的余子式 \(\Delta_k\) 都<strong>不等于 1</strong>！</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果问的是误差传函 \(\dfrac{E(s)}{R(s)}\)（而不是 \(C/R\)），同样只需要把<strong>终点节点</strong>换成 \(E(s)\)，\(\Delta\) 依然原封不动照抄！</p>
+<h3 id="kp-1-4">1.4 复杂信号流图“防漏回路清单法”</h3>
+<p><strong>一句话</strong>：数复杂回路最怕“凭眼睛瞎扫”——像按电话号码本查人一样按编号顺序逐个打勾，一个都跑不掉。</p>
+<p><strong>定义与公式</strong>：</p>
+<p>当信号流图超过 5 个节点、有多条跨接反馈或前馈支路时，最容易漏掉两类东西：<strong>① 藏得深的“跨层大回路”</strong>；<strong>② 某条旁路前向通路对应的非 1 余子式 \(\Delta_k\)</strong>。考场统一执行下面这套 <strong>5 步“防漏回路清单法”</strong>：</p>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">步骤</th>
+<th>固定动作</th>
+<th>防漏自检问句</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">第 1 步</td>
+<td><strong>顺序标节点</strong>：从左到右标 \(x_1, x_2, \dots, x_m\)</td>
+<td>有没有漏标哪条分支汇合点或自环节点？</td>
+</tr>
+<tr>
+<td class="num">第 2 步</td>
+<td><strong>列前向通路 \(P_k\)</strong>：用“分支树”从起点出发穷举到达终点且不重复节点的路径</td>
+<td>有没有跳过中间节点直接飞到终点的<strong>旁路</strong>（如 \(G_6\)）？</td>
+</tr>
+<tr>
+<td class="num">第 3 步</td>
+<td><strong>按“最小编号节点”列单回路 \(L_a\)</strong>：先找所有含 \(x_1\) 的回路，再划掉 \(x_1\) 找所有含 \(x_2\) 的回路……依次推进</td>
+<td><strong>每条反向箭头（负号支路）至少属于 1 个回路吗？</strong></td>
+</tr>
+<tr>
+<td class="num">第 4 步</td>
+<td><strong>用节点集合两两配对找不接触</strong>：只保留 \(V(L_i) \cap V(L_j) = \varnothing\) 的组合，再看有无三三不接触</td>
+<td>是否记得“\(+L_b L_c\)”前面是加号，且负负得正？</td>
+</tr>
+<tr>
+<td class="num">第 5 步</td>
+<td><strong>逐条遮节点算 \(\Delta_k\)</strong>：对每个 \(P_k\) 划掉与 \(V(P_k)\) 有交集的回路，写出剩余 \(\Delta_k\)</td>
+<td>旁路前向通路的 \(\Delta_k\) 有没有漏写成 <code>1</code>？</td>
+</tr>
+</tbody></table></div>
+<blockquote><p><strong>范围说明</strong>：教材课后题 <code>2-22(2)</code>（图 2-59(b)）多达 9 个单独回路、6 对不接触回路和 1 组三不接触回路，<strong>课堂录音已明确说明 <code>2-22(2)</code> 过于复杂可以不做</strong>，本讲义严格遵守范围要求，不将其作为母题或必做题，只把结构经典、考试真正会考的 <code>2-22(1)</code> 作母题、<code>2-22(3)/(4)</code> 作强化练习。</p></blockquote>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" role="img" aria-labelledby="t5 d5">
+  <title id="t5">复杂信号流图防漏编号版（题 2-22(1) / 图 2-59(a)）</title>
+  <desc id="d5">按从左到右顺序标注 x1 至 x6 共 6 个内部节点，上方画出旁路前向通路 G6，下方画出三条负反馈支路 -H1、-H2、-H3，清晰显示三条回路全部经过节点 x3 与 x4。</desc>
+  <defs>
+    <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+    <marker id="arr5g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B6843"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="218" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <text x="20" y="26" font-size="12.5" fill="#4E5739" font-weight="700">题 2-22(1) 防漏清单编号版：主链 x1→x2→x3→x4→x5→x6 + 旁路 G6 + 3 条反馈</text>
+
+  <!-- Main chain: R(44), x1(112), x2(204), x3(304), x4(408), x5(508), x6(602), C(672) -->
+  <line x1="44" y1="112" x2="104" y2="112" stroke="#4E5739" stroke-width="2" marker-end="url(#arr5)"/>
+  <line x1="112" y1="112" x2="196" y2="112" stroke="#4E5739" stroke-width="2" marker-end="url(#arr5)"/>
+  <line x1="204" y1="112" x2="296" y2="112" stroke="#4E5739" stroke-width="2" marker-end="url(#arr5)"/>
+  <line x1="304" y1="112" x2="400" y2="112" stroke="#4E5739" stroke-width="2" marker-end="url(#arr5)"/>
+  <line x1="408" y1="112" x2="500" y2="112" stroke="#4E5739" stroke-width="2" marker-end="url(#arr5)"/>
+  <line x1="508" y1="112" x2="594" y2="112" stroke="#4E5739" stroke-width="2" marker-end="url(#arr5)"/>
+  <line x1="602" y1="112" x2="664" y2="112" stroke="#4E5739" stroke-width="2" marker-end="url(#arr5)"/>
+
+  <text x="78" y="103" text-anchor="middle" font-size="12" fill="#2C3027">1</text>
+  <text x="158" y="103" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">G1</text>
+  <text x="254" y="103" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">G2</text>
+  <text x="356" y="103" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">G3</text>
+  <text x="458" y="103" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">G4</text>
+  <text x="555" y="103" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">G5</text>
+  <text x="637" y="103" text-anchor="middle" font-size="12" fill="#2C3027">1</text>
+
+  <!-- Feedforward G6: x1 -> x6 -->
+  <path d="M 112 106 Q 357 18 597 104" fill="none" stroke="#7B6843" stroke-width="2" marker-end="url(#arr5g)"/>
+  <text x="357" y="54" text-anchor="middle" font-size="13" fill="#7B6843" font-weight="700">G6（旁路 P2：不碰 x2, x3, x4, x5！）</text>
+
+  <!-- Feedback -H3: x5 -> x3 (upper arc below G6) -->
+  <path d="M 508 106 Q 406 60 309 105" fill="none" stroke="#747C5A" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arr5)"/>
+  <text x="408" y="79" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">−H3</text>
+
+  <!-- Feedback -H1: x4 -> x3 -->
+  <path d="M 408 118 Q 356 164 309 120" fill="none" stroke="#A36552" stroke-width="1.9" marker-end="url(#arr5r)"/>
+  <text x="356" y="154" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">−H1</text>
+
+  <!-- Feedback -H2: x4 -> x2 -->
+  <path d="M 408 118 Q 306 202 208 120" fill="none" stroke="#A36552" stroke-width="1.9" stroke-dasharray="5,3" marker-end="url(#arr5r)"/>
+  <text x="278" y="182" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">−H2</text>
+
+  <!-- Shared node highlight -->
+  <rect x="292" y="96" width="128" height="32" rx="16" fill="none" stroke="#A36552" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="485" y="176" font-size="12" fill="#6D7161">三条回路全部共用 {x3, x4} → 无不接触回路</text>
+
+  <!-- Nodes -->
+  <circle cx="44" cy="112" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="112" cy="112" r="6" fill="#FCFBF7" stroke="#7B6843" stroke-width="2"/>
+  <circle cx="204" cy="112" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="304" cy="112" r="6" fill="#FCFBF7" stroke="#A36552" stroke-width="2"/>
+  <circle cx="408" cy="112" r="6" fill="#FCFBF7" stroke="#A36552" stroke-width="2"/>
+  <circle cx="508" cy="112" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="602" cy="112" r="6" fill="#FCFBF7" stroke="#7B6843" stroke-width="2"/>
+  <circle cx="672" cy="112" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+
+  <text x="44" y="135" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">R(s)</text>
+  <text x="112" y="133" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">x1</text>
+  <text x="204" y="133" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">x2</text>
+  <text x="304" y="133" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">x3</text>
+  <text x="408" y="133" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">x4</text>
+  <text x="508" y="133" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">x5</text>
+  <text x="602" y="133" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">x6</text>
+  <text x="672" y="135" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">C(s)</text>
+</svg>
+<figcaption><strong>图 5｜题 2-22(1) 防漏清单编号版</strong> 虚线椭圆圈出的 G3 支路（x3→x4）被三条回路共同穿过，所以零对不接触回路；旁路 G6 绕开全部三条回路，所以 Δ2 = Δ！</figcaption>
+</figure>
+<p><strong>考法与得分点</strong>：此类题最爱在旁路余子式 \(\Delta_2\) 处设坑（写错直接扣 3–4 分），或者在某条回路漏写负号。清单表格化作答最稳，阅卷老师一眼给满分。</p>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：</span></div>
+<div class="mother-body">
+<p>来源：教材课后题 2-22(1)（图 2-59(a)，已对照习题解析第三版；注：课堂录音说明 <code>2-22(2)</code> 不做）</p>
+<p><strong>题目：</strong>如图 5 所示的信号流图，试用梅森增益公式求系统传递函数 \(\dfrac{C(s)}{R(s)}\)。</p>
+<p><strong>思路：</strong>严格按 5 步清单填表！最吸睛的陷阱是上面的大跨桥 \(G_6\)：它直接从 \(x_1\) 飞到 \(x_6\)，<strong>一个内部反馈节点都没碰</strong>，所以它的余子式 \(\Delta_2\) 不是 1，而是整个特征式 \(\Delta\)，最后 \(\dfrac{P_2 \Delta_2}{\Delta}\) 正好约成独立的 \(+G_6\)！</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li><strong>定节点（图 5）</strong>：自左向右依次标为 \(R, x_1, x_2, x_3, x_4, x_5, x_6, C\)。</li><li><strong>列前向通路（共 2 条）</strong>：</li></ol>
+<ul class="list-tight"><li>\(P_1\)：\(R \xrightarrow{1} x_1 \xrightarrow{G_1} x_2 \xrightarrow{G_2} x_3 \xrightarrow{G_3} x_4 \xrightarrow{G_4} x_5 \xrightarrow{G_5} x_6 \xrightarrow{1} C\)，节点 \(\{R, x_1, x_2, x_3, x_4, x_5, x_6, C\}\)，增益 \(P_1 = G_1 G_2 G_3 G_4 G_5\)。</li><li>\(P_2\)：\(R \xrightarrow{1} x_1 \xrightarrow{G_6} x_6 \xrightarrow{1} C\)，节点 \(\{R, x_1, x_6, C\}\)，增益 \(P_2 = G_6\)。</li></ul>
+<ol class="steps"><li><strong>按最小编号节点列单独回路（共 3 条，逐条打勾核对反向箭头）</strong>：</li></ol>
+<ul class="list-tight"><li>含 \(x_1\) 的回路：无（\(x_1\) 无进入的反馈箭头）；</li><li>含 \(x_2\)（不含 \(x_1\)）：\(L_2\) = \(x_2 \xrightarrow{G_2} x_3 \xrightarrow{G_3} x_4 \xrightarrow{-H_2} x_2\)，节点 \(\{x_2, x_3, x_4\}\)，增益 \(L_2 = -G_2 G_3 H_2\)（已用掉 <code>-H2</code> ✓）；</li><li>含 \(x_3\)（不含 \(x_1, x_2\)）：</li><li>\(L_1\) = \(x_3 \xrightarrow{G_3} x_4 \xrightarrow{-H_1} x_3\)，节点 \(\{x_3, x_4\}\)，增益 \(L_1 = -G_3 H_1\)（已用掉 <code>-H1</code> ✓）；</li><li>\(L_3\) = \(x_3 \xrightarrow{G_3} x_4 \xrightarrow{G_4} x_5 \xrightarrow{-H_3} x_3\)，节点 \(\{x_3, x_4, x_5\}\)，增益 \(L_3 = -G_3 G_4 H_3\)（已用掉 <code>-H3</code> ✓）；</li><li>含 \(x_4, x_5, x_6\) 且不含前序节点的回路：无。所有 3 条反向箭头全部打勾用完！</li></ul>
+<ol class="steps"><li><strong>查互不接触回路</strong>：\(L_1, L_2, L_3\) 全部包含公共节点 \(\{x_3, x_4\}\)，所以<strong>两两互不接触的回路对数为 0</strong>，特征式为：</li></ol>
+<div class="formula">\[
+\Delta = 1 - (L_1 + L_2 + L_3) = 1 + G_3 H_1 + G_2 G_3 H_2 + G_3 G_4 H_3
+\]</div>
+<ol class="steps"><li><strong>逐条求余子式并代入梅森公式</strong>：</li></ol>
+<ul class="list-tight"><li>\(P_1\) 经过全部节点，触及 \(L_1, L_2, L_3\)，故 \(\Delta_1 = 1\)；</li><li>\(P_2\) 仅经过 \(\{R, x_1, x_6, C\}\)，与 \(L_1, L_2, L_3\) 的节点集合交集全为空！一条回路都不删，故 <mark>\(\Delta_2 = \Delta = 1 + G_3 H_1 + G_2 G_3 H_2 + G_3 G_4 H_3\)</mark>。</li></ul>
+<div class="formula">\[
+\begin{aligned}
+\frac{C(s)}{R(s)} &amp;= \frac{P_1 \Delta_1 + P_2 \Delta_2}{\Delta}
+= \frac{G_1 G_2 G_3 G_4 G_5 \cdot 1 + G_6 \cdot \Delta}{\Delta} \\
+&amp;= \frac{G_1 G_2 G_3 G_4 G_5}{1 + G_3 H_1 + G_2 G_3 H_2 + G_3 G_4 H_3} + G_6
+\end{aligned}
+\]</div>
+<p><strong>数值秒验</strong>：令 \(G_1=1,\; G_2=2,\; G_3=3,\; G_4=1,\; G_5=2,\; G_6=5,\; H_1=1,\; H_2=0.5,\; H_3=1\)，得 \(P_1 = 12\)，\(\Delta = 1 + 3 + 3 + 3 = 10\)，\(\dfrac{C}{R} = \dfrac{12}{10} + 5 = 6.2\)。如果有人把 \(\Delta_2\) 误写成 <code>1</code>，就会算成 \(\dfrac{12+5}{10} = 1.7\)，直接错到离谱！</p>
+<p class="score-point"><strong>得分点：</strong>① 准确写出 2 条前向通路与 3 条单独回路（5 分）；② 正确判断无不接触回路并写出 \(\Delta\)（3 分）；③ 正确写出 \(\Delta_2 = \Delta\) 并给出最简结果（4 分）。</p>
+<p class="self-check"><strong>自查：</strong>把整张图当成物理系统看——\(G_6\) 是一条从输入端直连输出端的<strong>独立并联前馈通道</strong>，它根本不受内部任何反馈的影响，所以最终传函一定是“内部闭环结果 <strong>直接加上</strong> \(G_6\)”！这正好印证了 \(\Delta_2 = \Delta\) 的物理意义。</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果图里还带一个<strong>自环</strong>（箭头从一个节点出发立刻回到自己，如练习 7 的 <code>−0.5</code>），它也是一个合法的单独回路 \(L_i\)，不要漏数！并且任何不经过该自环节点的前向通路，其余子式里都会保留 \((1 - L_i)\) 这一项。</p>
+<p>---</p>
+</section>
+<section id="sec-2">
+<h2><span class="sec">SECTION 02</span>简答必背</h2>
+<h3 id="kp-2-1">2.1 Q3 梅森增益公式表达式、各项含义与叠加原理求扰动传函步骤</h3>
+<ul class="list-tight"><li><strong>标准采分答题模板（10 分结构）</strong>：</li></ul>
+<ol class="list-tight"><li><strong>梅森增益公式表达式（2 分）</strong>：对于线性定常系统的信号流图，从输入节点 \(R(s)\) 到输出节点 \(C(s)\) 的总传递函数为：</li></ol>
+<div class="formula">\[
+P = \frac{C(s)}{R(s)} = \frac{1}{\Delta} \sum_{k=1}^{n} P_k \Delta_k
+\]</div>
+<ol class="list-tight"><li><strong>各项物理与拓扑含义（5 分）</strong>：</li></ol>
+<ul class="list-tight"><li>① <strong>\(P_k\)</strong>：从输入节点到输出节点的第 \(k\) 条<mark>前向通路增益</mark>（即沿箭头方向经过的各支路增益之积，且每个节点最多经过一次）；</li><li>② <strong>\(\Delta\)</strong>：流图<mark>特征式</mark>，定义为：</li></ul>
+<div class="formula">\[
+\Delta = 1 - \sum L_a + \sum L_b L_c - \sum L_d L_e L_f + \cdots
+\]</div>
+<p>其中 \(\sum L_a\) 为所有<mark>单独回路增益</mark>之和；\(\sum L_b L_c\) 为所有两两<mark>互不接触回路</mark>增益乘积之和；\(\sum L_d L_e L_f\) 为所有三个互不接触回路增益乘积之和（以此类推，正负交替）；</p>
+<ul class="list-tight"><li>③ <strong>\(\Delta_k\)</strong>：第 \(k\) 条前向通路的<mark>余子式</mark>，即在流图特征式 \(\Delta\) 中<strong>去掉所有与第 \(k\) 条前向通路相接触（有公共节点）的回路增益项</strong>后剩下的表达式。</li></ul>
+<ol class="list-tight"><li><strong>叠加原理求双输入系统扰动传函步骤（3 分）</strong>：</li></ol>
+<ul class="list-tight"><li>① <strong>适用前提</strong>：线性定常系统在零初始条件下满足叠加原理；</li><li>② <strong>逐一单独置零</strong>：求参考输入传递函数 \(\dfrac{C(s)}{R(s)}\) 时，令扰动输入 <mark>\(N(s) = 0\)</mark>；求扰动传递函数 \(\dfrac{C(s)}{N(s)}\) 时，令参考输入 <mark>\(R(s) = 0\)</mark>（保留比较点负号，系统内部闭环回路不变，两者分母 \(\Delta\) 相同）；</li><li>③ <strong>线性叠加</strong>：将各输入单独作用产生的输出相加，即 <mark>\(C(s) = \Phi_R(s) R(s) + \Phi_N(s) N(s)\)</mark>。</li><li><strong>30 秒闭卷复述口诀</strong>：“总增益等于德尔塔分之一乘求和 \(P_k\Delta_k\)；\(P_k\) 是第 \(k\) 条前向通路；\(\Delta\) 是一减单、加两不接触、减三不接触正负交替；\(\Delta_k\) 是删掉与 \(P_k\) 接触回路的余式；多输入置其余为零，分别求完再线性叠加。”</li></ul>
+<p>---</p>
+</section>
+<section id="sec-3">
+<h2><span class="sec">SECTION 03</span>易错点与考场技巧</h2>
+<h3 id="kp-3-1">3.1 易错点</h3>
+<ol class="list-tight"><li><strong>移动方向口诀记反</strong>：中文教材约定<strong>前移 = 逆箭头向左</strong>、<strong>后移 = 顺箭头向右</strong>。死记 <mark>“比前引后除 G，比后引前乘 G”</mark>，拿不准时在草稿纸上写个小数字 <code>x=2, G=3, y=6</code> 一试便知。</li><li><strong>反馈正负号弄丢或变号</strong>：负反馈闭环分母是 \(1 + GH\)，<strong>正反馈闭环分母是 \(1 - GH\)</strong>；把结构图转信号流图时，负号一定要写到对应反馈支路增益上（例如 <code>-H1</code>），绝不能只画线不写负号。</li><li><strong>双输入令 \(R=0\) 时擦掉负号</strong>：左端主比较点原本算 \(R - C\)，令 \(R=0\) 后剩下 <strong><code>-C</code></strong>，绝对不是 <code>+C</code>！</li><li><strong>“交叉无公共点”判断失误</strong>：判断两个回路是不是互不接触，<strong>唯一标准是看它们经过的节点集合有没有交集</strong>。哪怕只碰了一个节点（如共享一个比较点），也算<strong>接触</strong>！</li><li><strong>旁路前向通路余子式 \(\Delta_k\) 习惯性写 1</strong>：像 <code>2-22(1)</code> 的 \(G_6\)、<code>2-20(1)</code> 的 <code>-1</code> 这种直接跳过去的支路，往往绕开部分或全部内部回路，<strong>余子式通常不等于 1</strong>。</li><li><strong>把“隐形大回路”漏掉</strong>：在含前馈支路的信号流图里（例如练习 8 的 \(e\) 支路），除了挨个紧贴的小回路，还要专门顺着每条前馈箭头往右走、再顺着反馈箭头往左绕，检查能否闭合出大回路！</li></ol>
+<h3 id="kp-3-2">3.2 得分技巧</h3>
+<ol class="list-tight"><li><strong>双法交叉验算（题型② 满分护身符）</strong>：如果题目要求“用结构图等效变换求传函”，按规范画完变换步骤后，花 30 秒在草稿纸上<strong>用梅森公式重数一遍</strong>；反之亦然。两边结果哪怕差一个正负号，立刻定位排错！</li><li><strong>双输入“分母相同”秒查</strong>：任何双输入系统，\(\Phi_R(s) = C/R\) 与 \(\Phi_N(s) = C/N\) 在约分前的<strong>分母必须完全一样</strong>。</li><li><strong>小数字代入终极验算</strong>：化简完成后，给 \(G_1, G_2, H_1\) 等随便赋 <code>1, 2, 0.5</code> 之类的好算数字，代回原始节点方程验证等式成立——30 秒能抓出 99% 的符号与漏项错误。</li><li><strong>退化边界检验</strong>：令某条反馈支路 \(H_i = 0\) 或某条前馈支路 \(G_4 = 0\)，看看最终公式是否退化成一眼能看懂的简单串并联闭环。</li><li><strong>梅森题强制列表书写</strong>：先写“前向通路 \(P_k\)”、再写“单独回路 \(L_a\)（附节点集合）”、再写“不接触回路组合”、再写“\(\Delta\) 与 \(\Delta_k\)”，阅卷老师采分又快又准。</li><li><strong>每条反向箭头打勾核销</strong>：数完所有单独回路后，逐一核对图上每一条负反馈/左指箭头，确保每条反向支路都至少被用过一次。</li></ol>
+<p>---</p>
+</section>
+<section id="sec-4">
+<h2><span class="sec">SECTION 04</span>限时练习（8 题）</h2>
+<blockquote><p>建议闭卷计时 <strong>40 分钟</strong>（概念题 5 min + 必做计算 35 min）。本节不含答案，全部做完后再翻到第 6 节逐题核对与订正。计算题 3～8 的完整结构图/信号流图均已附在本节下方，可离线独立作答。</p></blockquote>
+<h3 id="kp-4-1">4.1 概念选择/填空</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q1</span><span class="qtag">选择</span><span class="qtag">2 分</span><span class="qtag">来源：改编自教材第 2 章结构图等效变换规则</span></div>
+<p>在单向信号流过方框 \(G(s)\) 的结构图中，关于比较点与引出点移动时的等效补偿因子，下列说法中<strong>正确</strong>的是（　）。</p>
+<p class="quiz-options">A. 比较点从 \(G(s)\) 输出端<strong>前移</strong>到输入端时，待移支路应乘以 \(G(s)\)</p>
+<p class="quiz-options">B. 引出点从 \(G(s)\) 输出端<strong>前移</strong>到输入端时，待引支路应乘以 \(G(s)\)</p>
+<p class="quiz-options">C. 引出点从 \(G(s)\) 输入端<strong>后移</strong>到输出端时，待引支路应乘以 \(G(s)\)</p>
+<p class="quiz-options">D. 比较点从 \(G(s)\) 输入端<strong>后移</strong>到输出端时，待移支路应乘以 \(\dfrac{1}{G(s)}\)</p>
+<p class="hint">建议用时：2 min</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q2</span><span class="qtag">选择</span><span class="qtag">2 分</span><span class="qtag">来源：改编自教材第 2 章信号流图与梅森公式</span></div>
+<p>关于信号流图与梅森增益公式 \(P = \dfrac{1}{\Delta}\sum P_k \Delta_k\)，下列说法中<strong>错误</strong>的是（　）。</p>
+<p class="quiz-options">A. 互不接触回路是指彼此之间没有任何公共节点的回路</p>
+<p class="quiz-options">B. 流图特征式 \(\Delta\) 中，“两两互不接触回路增益乘积之和”前面取加号（<code>+</code>）</p>
+<p class="quiz-options">C. 某条前向通路的余子式 \(\Delta_k\) 一定等于 <code>1</code></p>
+<p class="quiz-options">D. 同一双输入线性系统的 \(\dfrac{C(s)}{R(s)}\) 与 \(\dfrac{C(s)}{N(s)}\) 具有相同的流图特征式 \(\Delta\)</p>
+<p class="hint">建议用时：3 min</p>
+</div>
+<h3 id="kp-4-2">4.2 必做计算</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q3</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：教材课后题 2-17(b</span></div>
+<p>（已对照习题解析第三版），结构图化简①）如图 6 所示控制系统结构图，其中 \(H_1\) 返回最左端比较点 <code>s1</code> 为<strong>正反馈</strong>（<code>+</code>），\(H_2\) 返回下端比较点 <code>s2</code> 为<strong>负反馈</strong>（<code>−</code>）。试通过结构图等效变换求系统传递函数 \(\dfrac{C(s)}{R(s)}\)。</p>
+<p class="hint">建议用时：5 min</p>
+</div>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 198" role="img" aria-labelledby="t6 d6">
+  <title id="t6">练习 3 系统结构图（题 2-17(b)）</title>
+  <desc id="d6">前向通路为 G1 与 G2 串联，G1 输出引出进入下端比较点 s2 正端，经 H1 输出分成两路：一路正反馈返回 G1 前比较点 s1，另一路经 H2 负反馈返回比较点 s2。</desc>
+  <defs>
+    <marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr6r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="190" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <text x="20" y="25" font-size="12.5" fill="#4E5739" font-weight="700">练习 3（题 2-17(b)）：注意 s1 处无负号（正反馈），s2 处有负号（负反馈）</text>
+
+  <line x1="78" y1="68" x2="152" y2="68" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr6)"/>
+  <text x="96" y="59" font-size="13" fill="#2C3027" font-weight="700">R(s)</text>
+  <circle cx="164" cy="68" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.7"/>
+  <text x="164" y="72" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s1</text>
+  <text x="171" y="90" font-size="13" fill="#4E5739" font-weight="700">+</text>
+  <line x1="175" y1="68" x2="256" y2="68" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr6)"/>
+  <rect x="258" y="50" width="84" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="300" y="73" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G1(s)</text>
+  <line x1="342" y1="68" x2="474" y2="68" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr6)"/>
+  <circle cx="408" cy="68" r="4" fill="#4E5739"/>
+  <rect x="476" y="50" width="84" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="518" y="73" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G2(s)</text>
+  <line x1="560" y1="68" x2="646" y2="68" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr6)"/>
+  <text x="620" y="59" font-size="13" fill="#2C3027" font-weight="700">C(s)</text>
+
+  <!-- down to s2 -->
+  <line x1="408" y1="68" x2="408" y2="105" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr6)"/>
+  <circle cx="408" cy="118" r="11" fill="#FCFBF7" stroke="#A36552" stroke-width="1.7"/>
+  <text x="408" y="122" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">s2</text>
+  <text x="415" y="141" font-size="14" fill="#A36552" font-weight="700">−</text>
+  <!-- H1 -->
+  <line x1="397" y1="118" x2="342" y2="118" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr6)"/>
+  <rect x="258" y="100" width="82" height="36" rx="4" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="299" y="123" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">H1(s)</text>
+  <!-- split node -->
+  <polyline points="258,118 164,118 164,81" fill="none" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr6)"/>
+  <circle cx="164" cy="118" r="4" fill="#A36552"/>
+  <!-- H2 -->
+  <polyline points="164,118 164,166 256,166" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr6r)"/>
+  <rect x="258" y="148" width="82" height="36" rx="4" fill="#FCFBF7" stroke="#A36552" stroke-width="1.6"/>
+  <text x="299" y="171" text-anchor="middle" font-size="13" fill="#A36552" font-weight="700">H2(s)</text>
+  <polyline points="340,166 408,166 408,131" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr6r)"/>
+</svg>
+<figcaption><strong>图 6｜练习 3 结构图（题 2-17(b)）</strong> 看准 H1 与 H2 组成的局部小负反馈环，就能不移节点一步化开！</figcaption>
+</figure>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q4</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：教材课后题 2-17(e</span></div>
+<p>（已对照习题解析第三版），结构图化简②）如图 7 所示控制系统结构图，含前馈通道 \(G_4(s)\) 以及共用的反馈支路 \(H_1(s)\)（同时以 <strong><code>+</code></strong> 号进入 <code>s1</code>、以 <strong><code>−</code></strong> 号进入 <code>s2</code>）。试通过结构图等效变换求系统传递函数 \(\dfrac{C(s)}{R(s)}\)。</p>
+<p class="hint">建议用时：6 min</p>
+</div>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 222" role="img" aria-labelledby="t7 d7">
+  <title id="t7">练习 4 系统结构图（题 2-17(e)）</title>
+  <desc id="d7">主前向通路为 G1、G2、G3 串联，外加前馈支路 G4 直接连到输出端比较点 s3；G2 输出经 H1 分为两路，一路正入 s1，一路负入 s2；G3 输出经 H2 负入 s2。</desc>
+  <defs>
+    <marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr7r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+    <marker id="arr7g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B6843"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="214" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <text x="20" y="25" font-size="12.5" fill="#4E5739" font-weight="700">练习 4（题 2-17(e)）：H1 从 G2 后引出，正入 s1、负入 s2；H2 负入 s2；G4 为独立前馈</text>
+
+  <line x1="28" y1="92" x2="108" y2="92" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr7)"/>
+  <circle cx="60" cy="92" r="4" fill="#7B6843"/>
+  <text x="30" y="82" font-size="13" fill="#2C3027" font-weight="700">R(s)</text>
+
+  <circle cx="120" cy="92" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.7"/>
+  <text x="120" y="96" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s1</text>
+  <text x="126" y="114" font-size="13" fill="#4E5739" font-weight="700">+</text>
+  <line x1="131" y1="92" x2="178" y2="92" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr7)"/>
+  <rect x="180" y="74" width="60" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="210" y="97" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G1</text>
+  <line x1="240" y1="92" x2="294" y2="92" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr7)"/>
+  <circle cx="306" cy="92" r="11" fill="#FCFBF7" stroke="#A36552" stroke-width="1.7"/>
+  <text x="306" y="96" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">s2</text>
+  <text x="313" y="76" font-size="14" fill="#A36552" font-weight="700">−</text>
+  <text x="313" y="115" font-size="14" fill="#A36552" font-weight="700">−</text>
+  <line x1="317" y1="92" x2="366" y2="92" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr7)"/>
+  <rect x="368" y="74" width="60" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="398" y="97" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G2</text>
+  <line x1="428" y1="92" x2="488" y2="92" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr7)"/>
+  <circle cx="458" cy="92" r="4" fill="#A36552"/>
+  <rect x="490" y="74" width="60" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="520" y="97" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G3</text>
+  <line x1="550" y1="92" x2="606" y2="92" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr7)"/>
+  <circle cx="578" cy="92" r="4" fill="#4E5739"/>
+  <circle cx="618" cy="92" r="11" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.7"/>
+  <text x="618" y="96" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">s3</text>
+  <text x="624" y="114" font-size="13" fill="#7B6843" font-weight="700">+</text>
+  <line x1="629" y1="92" x2="686" y2="92" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr7)"/>
+  <text x="668" y="82" font-size="13" fill="#2C3027" font-weight="700">C(s)</text>
+
+  <!-- H2 upper loop -->
+  <polyline points="578,92 578,52 468,52" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr7r)"/>
+  <rect x="410" y="38" width="56" height="28" rx="4" fill="#FCFBF7" stroke="#A36552" stroke-width="1.6"/>
+  <text x="438" y="57" text-anchor="middle" font-size="13" fill="#A36552" font-weight="700">H2</text>
+  <polyline points="410,52 306,52 306,79" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr7r)"/>
+
+  <!-- H1 lower loop -->
+  <polyline points="458,92 458,144 412,144" fill="none" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr7)"/>
+  <rect x="354" y="130" width="56" height="28" rx="4" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="382" y="149" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">H1</text>
+  <polyline points="354,144 120,144 120,105" fill="none" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr7)"/>
+  <circle cx="306" cy="144" r="4" fill="#A36552"/>
+  <line x1="306" y1="144" x2="306" y2="105" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr7r)"/>
+
+  <!-- G4 feedforward -->
+  <polyline points="60,92 60,188 308,188" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr7g)"/>
+  <rect x="310" y="172" width="66" height="32" rx="4" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="343" y="193" text-anchor="middle" font-size="13" fill="#7B6843" font-weight="700">G4</text>
+  <polyline points="376,188 618,188 618,105" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr7g)"/>
+</svg>
+<figcaption><strong>图 7｜练习 4 结构图（题 2-17(e)）</strong> 提示：先将 s1 后移越过 G1（支路乘 G1），再合并 G2 内环与 G3 外环，最后加上前馈 G4。</figcaption>
+</figure>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q5</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：教材课后题 2-18(b</span></div>
+<p>（已对照习题解析第三版），双输入系统）如图 8 所示的双输入控制系统结构图，试利用叠加原理求传递函数 \(\dfrac{C(s)}{R(s)}\)、\(\dfrac{C(s)}{N(s)}\)，并写出同时作用时的总输出 \(C(s)\)。（做完可对照 <code>2-20(2)</code> 用梅森公式自验！）</p>
+<p class="hint">建议用时：6 min</p>
+</div>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 218" role="img" aria-labelledby="t8 d8">
+  <title id="t8">练习 5 双输入系统结构图（题 2-18(b)）</title>
+  <desc id="d8">参考输入 R(s) 一路经 G1 前馈进入 s1，另一路进单位主负反馈比较点 s0 得偏差 e；偏差经 s1、G2 进入 s2 与扰动 N(s) 相加，同时经 G3 前馈进入 s3 相加，再经 G4 输出 C(s)。</desc>
+  <defs>
+    <marker id="arr8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr8r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+    <marker id="arr8g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B6843"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="210" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <text x="20" y="25" font-size="12.5" fill="#4E5739" font-weight="700">练习 5（题 2-18(b)）：只有最左端 s0 负反馈，其余汇总点均为“+”</text>
+
+  <line x1="28" y1="108" x2="108" y2="108" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr8)"/>
+  <circle cx="64" cy="108" r="4" fill="#7B6843"/>
+  <text x="30" y="98" font-size="13" fill="#2C3027" font-weight="700">R(s)</text>
+
+  <circle cx="120" cy="108" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.7"/>
+  <text x="120" y="112" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s0</text>
+  <text x="126" y="130" font-size="14" fill="#A36552" font-weight="700">−</text>
+  <line x1="131" y1="108" x2="210" y2="108" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr8)"/>
+  <circle cx="170" cy="108" r="4" fill="#4E5739"/>
+  <text x="170" y="99" text-anchor="middle" font-size="12" fill="#6D7161">e</text>
+
+  <circle cx="222" cy="108" r="11" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.7"/>
+  <text x="222" y="112" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">s1</text>
+  <line x1="233" y1="108" x2="284" y2="108" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr8)"/>
+  <rect x="286" y="90" width="60" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="316" y="113" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G2</text>
+  <line x1="346" y1="108" x2="394" y2="108" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr8)"/>
+
+  <circle cx="406" cy="108" r="11" fill="#FCFBF7" stroke="#A36552" stroke-width="1.7"/>
+  <text x="406" y="112" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">s2</text>
+  <text x="414" y="92" font-size="13" fill="#A36552" font-weight="700">+</text>
+  <line x1="417" y1="108" x2="466" y2="108" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr8)"/>
+
+  <circle cx="478" cy="108" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.7"/>
+  <text x="478" y="112" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s3</text>
+  <text x="486" y="130" font-size="13" fill="#4E5739" font-weight="700">+</text>
+  <line x1="489" y1="108" x2="540" y2="108" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr8)"/>
+  <rect x="542" y="90" width="60" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="572" y="113" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G4</text>
+  <line x1="602" y1="108" x2="682" y2="108" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr8)"/>
+  <circle cx="642" cy="108" r="4" fill="#4E5739"/>
+  <text x="664" y="98" font-size="13" fill="#2C3027" font-weight="700">C(s)</text>
+
+  <!-- G1 feedforward from R to s1 -->
+  <polyline points="64,108 64,54 128,54" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr8g)"/>
+  <rect x="130" y="38" width="58" height="32" rx="4" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="159" y="59" text-anchor="middle" font-size="13" fill="#7B6843" font-weight="700">G1</text>
+  <polyline points="188,54 222,54 222,95" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr8g)"/>
+
+  <!-- N(s) into s2 -->
+  <line x1="406" y1="42" x2="406" y2="95" stroke="#A36552" stroke-width="1.7" marker-end="url(#arr8r)"/>
+  <text x="418" y="52" font-size="13" fill="#A36552" font-weight="700">N(s)</text>
+
+  <!-- G3 feedforward from e to s3 -->
+  <polyline points="170,108 170,158 284,158" fill="none" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr8)"/>
+  <rect x="286" y="142" width="60" height="32" rx="4" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="316" y="163" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">G3</text>
+  <polyline points="346,158 478,158 478,121" fill="none" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr8)"/>
+
+  <!-- Unity feedback -->
+  <polyline points="642,108 642,194 120,194 120,121" fill="none" stroke="#4E5739" stroke-width="1.6" marker-end="url(#arr8)"/>
+  <text x="372" y="208" text-anchor="middle" font-size="12" fill="#6D7161">单位主负反馈（H = 1，返回 s0 负端）</text>
+</svg>
+<figcaption><strong>图 8｜练习 5 双输入结构图（题 2-18(b)）</strong> 令 N=0 与令 R=0 分别化简，写完检查两个传函的分母是否完全相同。</figcaption>
+</figure>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q6</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：教材课后题 2-19(c</span></div>
+<p>（已对照习题解析第三版），梅森单输入①）如图 9 所示控制系统结构图（原题 <code>2-17(c)</code>），要求<strong>先绘制对应的信号流图</strong>（写清节点与支路正负号），再用<strong>梅森增益公式</strong>求系统传递函数 \(\dfrac{C(s)}{R(s)}\)。</p>
+<p class="hint">建议用时：5 min</p>
+</div>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 214" role="img" aria-labelledby="t9 d9">
+  <title id="t9">练习 6 系统结构图（题 2-19(c) / 图 2-56(c)）</title>
+  <desc id="d9">参考输入 R(s) 经 G3 前馈进入 s2，同时经 s1 与 G1 进入 s2；s2 后接 G2 输出 C(s)；C(s) 经 H1 负反馈至 s2，经 H2 负反馈至 s1。</desc>
+  <defs>
+    <marker id="arr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr9r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+    <marker id="arr9g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B6843"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="206" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <text x="20" y="25" font-size="12.5" fill="#4E5739" font-weight="700">练习 6（题 2-19(c)）：转成信号流图后数清前向通路与单独回路，再用梅森公式</text>
+
+  <line x1="36" y1="98" x2="146" y2="98" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr9)"/>
+  <circle cx="90" cy="98" r="4" fill="#7B6843"/>
+  <text x="38" y="88" font-size="13" fill="#2C3027" font-weight="700">R(s)</text>
+
+  <circle cx="158" cy="98" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.7"/>
+  <text x="158" y="102" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s1</text>
+  <text x="165" y="121" font-size="14" fill="#A36552" font-weight="700">−</text>
+  <line x1="169" y1="98" x2="228" y2="98" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr9)"/>
+  <rect x="230" y="80" width="74" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="267" y="103" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G1(s)</text>
+  <line x1="304" y1="98" x2="362" y2="98" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr9)"/>
+
+  <circle cx="374" cy="98" r="11" fill="#FCFBF7" stroke="#4E5739" stroke-width="1.7"/>
+  <text x="374" y="102" text-anchor="middle" font-size="12" fill="#4E5739" font-weight="700">s2</text>
+  <text x="382" y="82" font-size="13" fill="#7B6843" font-weight="700">+</text>
+  <text x="382" y="121" font-size="14" fill="#A36552" font-weight="700">−</text>
+  <line x1="385" y1="98" x2="438" y2="98" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr9)"/>
+  <rect x="440" y="80" width="74" height="36" rx="4" fill="#F0F2E8" stroke="#4E5739" stroke-width="1.6"/>
+  <text x="477" y="103" text-anchor="middle" font-size="13" fill="#2C3027" font-weight="700">G2(s)</text>
+  <line x1="514" y1="98" x2="664" y2="98" stroke="#4E5739" stroke-width="1.7" marker-end="url(#arr9)"/>
+  <circle cx="576" cy="98" r="4" fill="#A36552"/>
+  <circle cx="614" cy="98" r="4" fill="#A36552"/>
+  <text x="646" y="88" font-size="13" fill="#2C3027" font-weight="700">C(s)</text>
+
+  <!-- G3 feedforward -->
+  <polyline points="90,98 90,50 228,50" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr9g)"/>
+  <rect x="230" y="34" width="74" height="32" rx="4" fill="#FCFBF7" stroke="#7B6843" stroke-width="1.6"/>
+  <text x="267" y="55" text-anchor="middle" font-size="13" fill="#7B6843" font-weight="700">G3(s)</text>
+  <polyline points="304,50 374,50 374,85" fill="none" stroke="#7B6843" stroke-width="1.6" marker-end="url(#arr9g)"/>
+
+  <!-- H1 feedback -->
+  <polyline points="576,98 576,144 516,144" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr9r)"/>
+  <rect x="440" y="128" width="74" height="32" rx="4" fill="#FCFBF7" stroke="#A36552" stroke-width="1.6"/>
+  <text x="477" y="149" text-anchor="middle" font-size="13" fill="#A36552" font-weight="700">H1(s)</text>
+  <polyline points="440,144 374,144 374,111" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr9r)"/>
+
+  <!-- H2 feedback -->
+  <polyline points="614,98 614,186 420,186" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr9r)"/>
+  <rect x="344" y="170" width="74" height="32" rx="4" fill="#FCFBF7" stroke="#A36552" stroke-width="1.6"/>
+  <text x="381" y="191" text-anchor="middle" font-size="13" fill="#A36552" font-weight="700">H2(s)</text>
+  <polyline points="344,186 158,186 158,111" fill="none" stroke="#A36552" stroke-width="1.6" marker-end="url(#arr9r)"/>
+</svg>
+<figcaption><strong>图 9｜练习 6 结构图（题 2-19(c)）</strong> 两路前向支路分别经过 G1G2 和 G3G2，两条反馈回路共同经过 G2。</figcaption>
+</figure>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q7</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：教材课后题 2-22(3</span></div>
+<p>（已对照习题解析第三版），梅森单输入②）如图 10 所示数值型信号流图（含顶部自环 <code>−0.5</code>），试用梅森增益公式求系统总增益 \(\dfrac{C(s)}{R(s)}\)（<strong>同时写出最简精确分数与 4 位有效数字小数</strong>，小数除法请使用科学计算器）。</p>
+<p class="hint">建议用时：6 min</p>
+</div>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 218" role="img" aria-labelledby="t10 d10">
+  <title id="t10">练习 7 数值信号流图（题 2-22(3) / 图 2-59(c)）</title>
+  <desc id="d10">包含主链 R→x1→x2→x3→x4→C（权值 1,5,10,1,1），上方支路 x1→x5→x4（权值 10,2）及 x5 处自环 -0.5，下方反馈 x3→x2（-1）与 x4→x3（-2）。</desc>
+  <defs>
+    <marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr10r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+    <marker id="arr10g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B6843"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="210" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <text x="20" y="25" font-size="12.5" fill="#4E5739" font-weight="700">练习 7（题 2-22(3)）：别漏顶部节点 x5 的自环 L1 = −0.5！</text>
+
+  <!-- Main chain: R(56), x1(152), x2(288), x3(424), x4(560), C(660) -->
+  <line x1="56" y1="138" x2="144" y2="138" stroke="#4E5739" stroke-width="2" marker-end="url(#arr10)"/>
+  <line x1="152" y1="138" x2="280" y2="138" stroke="#4E5739" stroke-width="2" marker-end="url(#arr10)"/>
+  <line x1="288" y1="138" x2="416" y2="138" stroke="#4E5739" stroke-width="2" marker-end="url(#arr10)"/>
+  <line x1="424" y1="138" x2="552" y2="138" stroke="#4E5739" stroke-width="2" marker-end="url(#arr10)"/>
+  <line x1="560" y1="138" x2="652" y2="138" stroke="#4E5739" stroke-width="2" marker-end="url(#arr10)"/>
+
+  <text x="102" y="129" text-anchor="middle" font-size="12" fill="#2C3027">1</text>
+  <text x="220" y="129" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">5</text>
+  <text x="356" y="129" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">10</text>
+  <text x="492" y="129" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">1</text>
+  <text x="610" y="129" text-anchor="middle" font-size="12" fill="#2C3027">1</text>
+
+  <!-- Upper triangle x1->x5->x4 -->
+  <line x1="152" y1="138" x2="350" y2="78" stroke="#7B6843" stroke-width="2" marker-end="url(#arr10g)"/>
+  <text x="236" y="96" font-size="13" fill="#7B6843" font-weight="700">10</text>
+  <line x1="356" y1="76" x2="554" y2="136" stroke="#7B6843" stroke-width="2" marker-end="url(#arr10g)"/>
+  <text x="466" y="96" font-size="13" fill="#7B6843" font-weight="700">2</text>
+
+  <!-- Self loop at x5 -->
+  <path d="M 351 71 C 322 22, 390 22, 362 71" fill="none" stroke="#A36552" stroke-width="2" marker-end="url(#arr10r)"/>
+  <text x="394" y="45" font-size="13" fill="#A36552" font-weight="700">−0.5（自环 L1）</text>
+
+  <!-- Feedback arcs -->
+  <path d="M 424 144 Q 356 196 293 145" fill="none" stroke="#A36552" stroke-width="1.9" marker-end="url(#arr10r)"/>
+  <text x="356" y="186" text-anchor="middle" font-size="13" fill="#A36552" font-weight="700">−1</text>
+  <path d="M 560 144 Q 492 196 429 145" fill="none" stroke="#A36552" stroke-width="1.9" marker-end="url(#arr10r)"/>
+  <text x="492" y="186" text-anchor="middle" font-size="13" fill="#A36552" font-weight="700">−2</text>
+
+  <!-- Nodes -->
+  <circle cx="56" cy="138" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="152" cy="138" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="288" cy="138" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="424" cy="138" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="560" cy="138" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="660" cy="138" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="356" cy="76" r="6" fill="#FCFBF7" stroke="#A36552" stroke-width="2"/>
+
+  <text x="56" y="160" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">R(s)</text>
+  <text x="152" y="160" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">x1</text>
+  <text x="288" y="160" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">x2</text>
+  <text x="424" y="160" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">x3</text>
+  <text x="560" y="160" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">x4</text>
+  <text x="660" y="160" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">C(s)</text>
+  <text x="356" y="96" text-anchor="middle" font-size="12" fill="#A36552" font-weight="700">x5</text>
+</svg>
+<figcaption><strong>图 10｜练习 7 数值信号流图（题 2-22(3)）</strong> 注意节点集合：两条前向通路各有一条回路与其不接触，余子式均不等于 1！</figcaption>
+</figure>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q8</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：教材课后题 2-22(4</span></div>
+<p>（已对照习题解析第三版），梅森防漏专练）如图 11 所示信号流图（边权为字母 \(a\sim h\)，<strong>全部为正号</strong>），请使用“防漏回路清单法”完整列出全部前向通路、全部单独回路（含节点集合）、全部互不接触回路对与余子式，并求系统传递函数 \(\dfrac{C(s)}{R(s)}\)。</p>
+<p class="hint">建议用时：7 min</p>
+</div>
+<figure class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-labelledby="t11 d11">
+  <title id="t11">练习 8 字母信号流图（题 2-22(4) / 图 2-59(d)）</title>
+  <desc id="d11">主链 R→x1→x2→x3→x4→C（权值 1,a,b,c,d），上方前馈 e 从 x1 指向 x4，另有三条反向支路：x2→x1 权值 f，x3→x2 权值 g，x4→x3 权值 h，共同围成一条隐形大回路 efgh。</desc>
+  <defs>
+    <marker id="arr11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5739"/>
+    </marker>
+    <marker id="arr11r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A36552"/>
+    </marker>
+    <marker id="arr11g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B6843"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="712" height="212" rx="6" fill="#FCFBF7" stroke="#747C5A" stroke-width="1"/>
+  <text x="20" y="25" font-size="12.5" fill="#4E5739" font-weight="700">练习 8（题 2-22(4)）：全图无负号！顺着箭头仔细查，别漏掉跨全图的第 4 个回路！</text>
+
+  <!-- Main chain: R(56), x1(152), x2(288), x3(424), x4(560), C(660) -->
+  <line x1="56" y1="126" x2="144" y2="126" stroke="#4E5739" stroke-width="2" marker-end="url(#arr11)"/>
+  <line x1="152" y1="126" x2="280" y2="126" stroke="#4E5739" stroke-width="2" marker-end="url(#arr11)"/>
+  <line x1="288" y1="126" x2="416" y2="126" stroke="#4E5739" stroke-width="2" marker-end="url(#arr11)"/>
+  <line x1="424" y1="126" x2="552" y2="126" stroke="#4E5739" stroke-width="2" marker-end="url(#arr11)"/>
+  <line x1="560" y1="126" x2="652" y2="126" stroke="#4E5739" stroke-width="2" marker-end="url(#arr11)"/>
+
+  <text x="102" y="116" text-anchor="middle" font-size="12" fill="#2C3027">1</text>
+  <text x="220" y="116" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">a</text>
+  <text x="356" y="116" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">b</text>
+  <text x="492" y="116" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">c</text>
+  <text x="610" y="116" text-anchor="middle" font-size="13" fill="#4E5739" font-weight="700">d</text>
+
+  <!-- Forward arc e: x1 -> x4 -->
+  <path d="M 152 120 Q 356 20 555 119" fill="none" stroke="#7B6843" stroke-width="2" marker-end="url(#arr11g)"/>
+  <text x="356" y="57" text-anchor="middle" font-size="13" fill="#7B6843" font-weight="700">e（向右）</text>
+
+  <!-- Feedback arcs: g (x3->x2 upper), f (x2->x1 lower), h (x4->x3 lower) -->
+  <path d="M 424 120 Q 356 76 293 119" fill="none" stroke="#A36552" stroke-width="1.9" marker-end="url(#arr11r)"/>
+  <text x="356" y="92" text-anchor="middle" font-size="13" fill="#A36552" font-weight="700">g（向左）</text>
+
+  <path d="M 288 132 Q 220 184 157 133" fill="none" stroke="#A36552" stroke-width="1.9" marker-end="url(#arr11r)"/>
+  <text x="220" y="176" text-anchor="middle" font-size="13" fill="#A36552" font-weight="700">f（向左）</text>
+
+  <path d="M 560 132 Q 492 184 429 133" fill="none" stroke="#A36552" stroke-width="1.9" marker-end="url(#arr11r)"/>
+  <text x="492" y="176" text-anchor="middle" font-size="13" fill="#A36552" font-weight="700">h（向左）</text>
+
+  <!-- Nodes -->
+  <circle cx="56" cy="126" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="152" cy="126" r="6" fill="#FCFBF7" stroke="#7B6843" stroke-width="2"/>
+  <circle cx="288" cy="126" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="424" cy="126" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+  <circle cx="560" cy="126" r="6" fill="#FCFBF7" stroke="#7B6843" stroke-width="2"/>
+  <circle cx="660" cy="126" r="6" fill="#FCFBF7" stroke="#4E5739" stroke-width="2"/>
+
+  <text x="56" y="148" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">R(s)</text>
+  <text x="152" y="148" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">x1</text>
+  <text x="288" y="148" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">x2</text>
+  <text x="424" y="148" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">x3</text>
+  <text x="560" y="148" text-anchor="middle" font-size="12" fill="#7B6843" font-weight="700">x4</text>
+  <text x="660" y="148" text-anchor="middle" font-size="12" fill="#2C3027" font-weight="700">C(s)</text>
+
+  <text x="356" y="203" text-anchor="middle" font-size="12" fill="#6D7161">提示：用“最小编号节点”顺序检查，尤其盯紧 x1 → x4 之后往哪儿走！</text>
+</svg>
+<figcaption><strong>图 11｜练习 8 字母信号流图（题 2-22(4)）</strong> 经典“防漏回路”考题：4 条单回路 + 1 对不接触回路 + 1 个非 1 余子式。</figcaption>
+</figure>
+<p>---</p>
+</section>
+<section id="sec-5">
+<h2><span class="sec">SECTION 05</span>闭卷复盘清单</h2>
+<p>完成第 4 节练习并对完第 6 节答案后，逐项勾选确认：</p>
+<ul class="check-list"><li><input type="checkbox"><span>能闭卷画出比较点/引出点移动四格图，并准确说出“比前引后除 \(G\)，比后引前乘 \(G\)”。</span></li><li><input type="checkbox"><span>能不看笔记默写出负反馈公式 \(\dfrac{G}{1+GH}\) 与正反馈公式 \(\dfrac{G}{1-GH}\)。</span></li><li><input type="checkbox"><span>能独立完成 <code>2-17(d)</code> 双交叉结构图的三步等效化简（比较点前移 + 引出点后移 + 双内环外环合并）。</span></li><li><input type="checkbox"><span>遇到双输入系统时，已养成“分别置零、保留负号、检查两分母完全相同”的固定习惯。</span></li><li><input type="checkbox"><span>能闭卷默写简答 <strong>Q3</strong> 的梅森公式 \(P = \dfrac{1}{\Delta}\sum P_k \Delta_k\)、特征式 \(\Delta\) 与余子式 \(\Delta_k\) 定义，以及叠加原理步骤。</span></li><li><input type="checkbox"><span>能把任意结构图规范转换成信号流图，确保比较点负号都挂到对应支路增益上。</span></li><li><input type="checkbox"><span>能熟练用“节点集合求交集”判断两回路是否互不接触，绝不凭感觉漏掉 <code>L1L3</code> 类组合。</span></li><li><input type="checkbox"><span>每次遇到跳过内部回路的旁路前向通路（如 <code>G6</code>、<code>-1</code>、<code>e</code>），都主动检查并写出非 1 余子式 \(\Delta_k\)。</span></li><li><input type="checkbox"><span>用“按最小编号节点”扫图法完成 <code>2-22(1)</code> 与 <code>2-22(4)</code>，零遗漏找出隐形大回路 <code>efgh</code>。</span></li><li><input type="checkbox"><span>今日 8 道限时练习得分率达 <strong>≥80%</strong>，错题已写明“漏的是哪条回路 / 哪个负号 / 哪个补偿因子”。</span></li></ul>
+<p>---</p>
+</section>
+<section id="sec-6">
+<h2><span class="sec">SECTION 06</span>参考答案与解析</h2>
+<h3 id="kp-6-1">6.1 概念题答案</h3>
+<details>
+<summary>第 1 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>1. <strong>B</strong></p>
+<p><strong>解析：</strong>对照四条铁律“比前引后除 \(G\)，比后引前乘 \(G\)”：</p>
+<ul class="list-tight"><li>A 错：比较点<strong>前移</strong>（右 → 左）支路应乘 \(\dfrac{1}{G}\)，不是 \(G\)；</li><li>B 对：引出点<strong>前移</strong>（右 → 左）支路应乘 \(G\)（移前引出 \(Gx\)，移后摸到 \(x\)，补乘 \(G\) 才能还原）；</li><li>C 错：引出点<strong>后移</strong>（左 → 右）支路应乘 \(\dfrac{1}{G}\)；</li><li>D 错：比较点<strong>后移</strong>（左 → 右）支路应乘 \(G\)。</li></ul>
+<p><strong>关键步骤：</strong>逐项对照“前移=右→左，后移=左→右”并用口诀过滤。</p>
+<p><strong>易错提醒：</strong>考试最爱把“前移”和“后移”跟直觉的左右搞混，务必先标箭头方向再套口诀。</p>
+</div>
+</details>
+<details>
+<summary>第 2 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>2. <strong>C</strong></p>
+<p><strong>解析：</strong></p>
+<ul class="list-tight"><li>A 对：哪怕只共用一个节点（如引出点/比较点），都算<strong>接触</strong>；</li><li>B 对：\(\Delta = 1 - \sum L_a + \sum L_b L_c - \sum L_d L_e L_f + \cdots\)，两两不接触乘积项前为 <code>+</code>；</li><li>C 错：只有当该前向通路<strong>接触了流图里的全部回路</strong>时，余子式 \(\Delta_k\) 才等于 <code>1</code>；若存在与它无公共节点的回路（如 <code>2-22(1)</code> 的旁路 <code>G6</code>），则 \(\Delta_k \neq 1\)；</li><li>D 对：更换输入节点不改变系统内部反馈拓扑，特征式 \(\Delta\) 完全相同。</li></ul>
+<p><strong>关键步骤：</strong>抓取 C 中的绝对词“一定等于 <code>1</code>”，举出母题 <code>2-22(1)</code> 的反例 \(\Delta_2 = \Delta\)。</p>
+<p><strong>易错提醒：</strong>写完 \(\Delta_k = 1\) 之前，强制用手指在图上找一找还有没有没被盖住的圈！</p>
+</div>
+</details>
+<h3 id="kp-6-2">6.2 必做计算答案</h3>
+<details>
+<summary>第 3 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>3. \(\dfrac{C(s)}{R(s)} = \dfrac{G_1 G_2 (1 + H_1 H_2)}{1 + H_1 H_2 - G_1 H_1}\)</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>识别隐藏的局部负反馈环</strong>：盯着图 6 下半部分，把 <code>s2</code> 的输入看作 \(y_1\)（即 \(G_1\) 输出），输出 <code>b</code> 取在 \(H_1\) 输出端（返回 <code>s1</code> 的信号）：</li></ol>
+<div class="formula">\[
+s_2 = y_1 - H_2 b, \qquad b = H_1 s_2
+\]</div>
+<p>代入消元得 \(b = H_1(y_1 - H_2 b) \implies (1 + H_1 H_2)b = H_1 y_1\)，即从 \(y_1\) 到 \(b\) 是一个标准的<strong>负反馈环节</strong>：</p>
+<div class="formula">\[
+H_{\text{eq}}(s) = \frac{b}{y_1} = \frac{H_1}{1 + H_1 H_2}
+\]</div>
+<ol class="steps"><li><strong>化简主正反馈环</strong>：此时 <code>s1</code> 处的反馈增益为 \(H_{\text{eq}}\)，且 <code>s1</code> 处为<strong>正反馈</strong>（<code>+</code> 号），套用正反馈公式（分母用 <strong><code>−</code></strong> 号！）：</li></ol>
+<div class="formula">\[
+\frac{y_1}{R} = \frac{G_1}{1 - G_1 H_{\text{eq}}}
+= \frac{G_1}{1 - \dfrac{G_1 H_1}{1 + H_1 H_2}}
+= \frac{G_1(1 + H_1 H_2)}{1 + H_1 H_2 - G_1 H_1}
+\]</div>
+<ol class="steps"><li><strong>串联 \(G_2\) 得总传函</strong>：</li></ol>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{y_1}{R} \cdot G_2 = \frac{G_1 G_2 (1 + H_1 H_2)}{1 + H_1 H_2 - G_1 H_1}
+\]</div>
+<p><strong>梅森公式秒验</strong>：节点 \(R, s_1, y_1, s_2, b, C\)；前向通路 \(P_1 = G_1 G_2\)（只经过 \(s_1, y_1\)）；回路 \(L_1 = +G_1 H_1\)（占 \(\{s_1, y_1, s_2, b\}\)）、\(L_2 = -H_1 H_2\)（占 \(\{s_2, b\}\)，不碰 \(P_1\)！）；两回路共用 \(\{s_2, b\}\) 无不接触组合。得 \(\Delta = 1 - G_1 H_1 + H_1 H_2\)，\(\Delta_1 = 1 - L_2 = 1 + H_1 H_2\)，结果完全一致！</p>
+<p><strong>关键步骤：</strong>看穿 \(H_1\) 与 \(H_2\) 构成倒置负反馈环 \(H_1/(1+H_1H_2)\)，再与 \(G_1\) 构成正反馈环。</p>
+<p><strong>易错提醒：</strong>最常错在 <code>s1</code> 处误用负反馈公式写成 \(1 + H_1 H_2 + G_1 H_1\)——题目原图 <code>s1</code> 处没有任何负号，必须用 <strong><code>−</code></strong>！</p>
+</div>
+</details>
+<details>
+<summary>第 4 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>4. \(\dfrac{C(s)}{R(s)} = \dfrac{G_1 G_2 G_3}{1 + G_2(G_3 H_2 + H_1 - G_1 H_1)} + G_4\)</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>先剥离独立前馈 \(G_4\)</strong>：记 \(G_3\) 的输出为 \(y_3\)，则 \(C = y_3 + G_4 R\)，因此只需要求内系统 \(\dfrac{y_3}{R}\)，最后直接加上 \(G_4\)。</li><li><strong>比较点 <code>s1</code> 后移越过 \(G_1\)</strong>：把原本返回 <code>s1</code> 正端的 \(+H_1 y_2\)（\(y_2\) 为 \(G_2\) 输出）顺箭头向右移到 <code>s2</code> 处。套用“比后乘 \(G\)”，支路乘 \(G_1\)，变成进入 <code>s2</code> 的 <strong><code>+G1 H1 y2</code></strong>！ 核对 <code>s2</code> 输出：移前 \(s_2 = G_1(R + H_1 y_2) - H_1 y_2 - H_2 y_3\)；移后 \(s_2 = G_1 R + G_1 H_1 y_2 - H_1 y_2 - H_2 y_3\)，完全相等！</li><li><strong>合并 <code>G2</code> 处的两条并联反馈</strong>：进入 <code>s2</code> 的两个来自 \(y_2\) 的反馈分别为 <code>-H1 y2</code> 和 <code>+G1 H1 y2</code>，合并成负反馈支路 \(H_a = H_1 - G_1 H_1\)（写在负端）。此时 <code>G2</code> 构成标准负反馈内环：</li></ol>
+<div class="formula">\[
+G_{\text{in}} = \frac{G_2}{1 + G_2(H_1 - G_1 H_1)}
+\]</div>
+<ol class="steps"><li><strong>串联 \(G_3\) 并合并负反馈 \(H_2\)</strong>：</li></ol>
+<div class="formula">\[
+\frac{y_3}{G_1 R} = \frac{G_{\text{in}} G_3}{1 + G_{\text{in}} G_3 H_2}
+= \frac{\dfrac{G_2 G_3}{1 + G_2(H_1 - G_1 H_1)}}{1 + \dfrac{G_2 G_3 H_2}{1 + G_2(H_1 - G_1 H_1)}}
+= \frac{G_2 G_3}{1 + G_2(H_1 - G_1 H_1 + G_3 H_2)}
+\]</div>
+<ol class="steps"><li><strong>乘上最前面的 \(G_1\) 并加上前馈 \(G_4\)</strong>：</li></ol>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{G_1 G_2 G_3}{1 + G_2(G_3 H_2 + H_1 - G_1 H_1)} + G_4
+\]</div>
+<p><strong>梅森公式秒验</strong>：单回路 \(L_1 = -G_2 H_1\)、\(L_2 = +G_1 G_2 H_1\)、\(L_3 = -G_2 G_3 H_2\)（均共享 \(G_2\) 两端，无不接触回路），前向 \(P_1 = G_1 G_2 G_3\)（\(\Delta_1 = 1\)）、\(P_2 = G_4\)（\(\Delta_2 = \Delta\)），结果完全一致！</p>
+<p><strong>关键步骤：</strong>将 <code>s1</code> 后移越过 <code>G1</code>，把两条 \(H_1\) 反馈收归到同一个比较点 <code>s2</code> 下合并为 \((H_1 - G_1 H_1)\)。</p>
+<p><strong>易错提醒：</strong>合并 <code>+G1 H1</code> 和 <code>-H1</code> 时若统一放进负端括号，应为 <code>−(H1 − G1 H1)</code>，展开到分母 <code>1 + G2(…)</code> 里就是 <strong><code>+G2 H1 − G1 G2 H1</code></strong>，千万别把两项符号写反！</p>
+</div>
+</details>
+<details>
+<summary>第 5 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>5. \(\dfrac{C(s)}{R(s)} = \dfrac{G_4(G_1 G_2 + G_2 + G_3)}{1 + G_2 G_4 + G_3 G_4}\)，\(\dfrac{C(s)}{N(s)} = \dfrac{G_4}{1 + G_2 G_4 + G_3 G_4}\)，\(C(s) = \dfrac{G_4(G_1 G_2 + G_2 + G_3)R(s) + G_4 N(s)}{1 + G_2 G_4 + G_3 G_4}\)</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>令 \(N(s) = 0\)，求 \(\dfrac{C(s)}{R(s)}\)</strong>：擦去 \(N(s)\) 后，把比较点 <code>s1</code>（注入 \(G_1 R\)）<strong>后移越过 \(G_2\)</strong>，支路乘 \(G_2\) 得到 \(G_1 G_2 R\) 并进入 <code>s3</code>（<code>s2</code> 此时变直导线）。此时 <code>e</code> 到 <code>s3</code> 变成 \(G_2\) 与 \(G_3\) <strong>并联</strong>，总前向传函为 \((G_2 + G_3)\)！ 直接按关系写方程：</li></ol>
+<div class="formula">\[
+C = G_4\bigl[G_1 G_2 R + (G_2 + G_3)(R - C)\bigr]
+\]</div>
+<p>展开移项：</p>
+<div class="formula">\[
+\bigl[1 + G_4(G_2 + G_3)\bigr]C = G_4(G_1 G_2 + G_2 + G_3)R
+\]</div>
+<p>得：</p>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{G_4(G_1 G_2 + G_2 + G_3)}{1 + G_2 G_4 + G_3 G_4}
+\]</div>
+<ol class="steps"><li><strong>令 \(R(s) = 0\)，求 \(\dfrac{C(s)}{N(s)}\)</strong>：擦去 \(R(s)\) 和 \(G_1\) 支路后，<code>s0</code> 输出为 \(e = -C\)，<code>s1</code> 变直导线，从 <code>e</code> 到 <code>s3</code> 依然是并联 \((G_2 + G_3)\) 反馈回 <code>s3</code>（带上负号进入）：</li></ol>
+<div class="formula">\[
+C = G_4\bigl[N + (G_2 + G_3)(-C)\bigr]
+\implies \bigl[1 + G_4(G_2 + G_3)\bigr]C = G_4 N
+\]</div>
+<p>得：</p>
+<div class="formula">\[
+\frac{C(s)}{N(s)} = \frac{G_4}{1 + G_2 G_4 + G_3 G_4}
+\]</div>
+<ol class="steps"><li><strong>线性叠加</strong>：</li></ol>
+<div class="formula">\[
+C(s) = \frac{G_4(G_1 G_2 + G_2 + G_3)}{1 + G_2 G_4 + G_3 G_4}R(s) + \frac{G_4}{1 + G_2 G_4 + G_3 G_4}N(s)
+\]</div>
+<p><strong>关键步骤：</strong>令 <code>N=0</code> 时把 <code>s1</code> 后移越过 <code>G2</code> 让 <code>G2</code> 与 <code>G3</code> 直接并联；令 <code>R=0</code> 时保留 <code>e = -C</code> 负号。</p>
+<p><strong>易错提醒：</strong>检查两个传函的分母——都是 <code>1 + G2 G4 + G3 G4</code>，完全一致！另外注意 <code>G1</code> 不在任何反馈环里，只影响分子 <code>C/R</code>，<strong>不出现在分母里，也不出现在 <code>C/N</code> 里</strong>。</p>
+</div>
+</details>
+<details>
+<summary>第 6 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>6. \(\dfrac{C(s)}{R(s)} = \dfrac{G_2(G_1 + G_3)}{1 + G_2 H_1 + G_1 G_2 H_2}\)</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>绘制信号流图（节点与支路描述）</strong>：设节点依次为 \(R, x_1(=s_1), x_2(=s_2), C\)：</li></ol>
+<ul class="list-tight"><li>前向支路：\(R \xrightarrow{1} x_1 \xrightarrow{G_1} x_2 \xrightarrow{G_2} C\)；</li><li>前馈支路：\(R \xrightarrow{G_3} x_2\)；</li><li>反馈支路：\(C \xrightarrow{-H_1} x_2\)；\(C \xrightarrow{-H_2} x_1\)。</li></ul>
+<ol class="steps"><li><strong>列出全部前向通路（共 2 条）</strong>：</li></ol>
+<ul class="list-tight"><li>\(P_1\)（\(R \to x_1 \to x_2 \to C\)）：\(P_1 = G_1 G_2\)，节点 \(\{R, x_1, x_2, C\}\)；</li><li>\(P_2\)（\(R \to x_2 \to C\)）：\(P_2 = G_2 G_3\)，节点 \(\{R, x_2, C\}\)。</li></ul>
+<ol class="steps"><li><strong>列出全部单独回路（共 2 条）</strong>：</li></ol>
+<ul class="list-tight"><li>\(L_1\)（\(x_2 \to C \to x_2\)）：节点 \(\{x_2, C\}\)，增益 \(L_1 = -G_2 H_1\)；</li><li>\(L_2\)（\(x_1 \to x_2 \to C \to x_1\)）：节点 \(\{x_1, x_2, C\}\)，增益 \(L_2 = -G_1 G_2 H_2\)。</li></ul>
+<p>两回路共用 \(\{x_2, C\}\)，<strong>无不接触回路</strong>。</p>
+<ol class="steps"><li><strong>计算 \(\Delta\)、\(\Delta_1\)、\(\Delta_2\)</strong>：</li></ol>
+<ul class="list-tight"><li>\(\Delta = 1 - (L_1 + L_2) = 1 + G_2 H_1 + G_1 G_2 H_2\)；</li><li>\(P_1\) 与 \(L_1, L_2\) 均接触（共用 \(x_2, C\)），故 \(\Delta_1 = 1\)；</li><li>\(P_2\) 也经过 \(\{x_2, C\}\)，同样与 \(L_1, L_2\) 均接触，故 \(\Delta_2 = 1\)。</li></ul>
+<ol class="steps"><li><strong>代入梅森公式</strong>：</li></ol>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{P_1 \Delta_1 + P_2 \Delta_2}{\Delta}
+= \frac{G_1 G_2 + G_2 G_3}{1 + G_2 H_1 + G_1 G_2 H_2}
+= \frac{G_2(G_1 + G_3)}{1 + G_2(H_1 + G_1 H_2)}
+\]</div>
+<p>与 <code>答案1.md</code> 题 <code>2-17(c)</code> 结构图等效变换结果完全一致！</p>
+<p><strong>关键步骤：</strong>把 <code>G3</code> 引出点直接接自 <code>R</code>，合并 <code>s2</code> 与输出引出点，正确读出 2 条前向通路和 2 条负反馈回路。</p>
+<p><strong>易错提醒：</strong>别以为 \(P_2 = G_2 G_3\) 绕开了 <code>G1</code> 就不碰 \(L_2\)——\(L_2\) 经过节点 \(x_2\) 和 \(C\)，而 \(P_2\) 也经过 \(x_2\) 和 \(C\)，所以它们<strong>是接触的</strong>，\(\Delta_2 = 1\)！</p>
+</div>
+</details>
+<details>
+<summary>第 7 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>7. \(\dfrac{C(s)}{R(s)} = \dfrac{590}{39} \approx 15.13\)（精确小数 \(15.1282\cdots\)）</p>
+<p><strong>解析：</strong></p>
+<ol class="steps"><li><strong>列前向通路（共 2 条）</strong>：</li></ol>
+<ul class="list-tight"><li>\(P_1\)（主链 \(R \to x_1 \to x_2 \to x_3 \to x_4 \to C\)）：\(P_1 = 1 \times 5 \times 10 \times 1 \times 1 = 50\)，节点 \(\{R, x_1, x_2, x_3, x_4, C\}\)；</li><li>\(P_2\)（上三角 \(R \to x_1 \to x_5 \to x_4 \to C\)）：\(P_2 = 1 \times 10 \times 2 \times 1 = 20\)，节点 \(\{R, x_1, x_5, x_4, C\}\)。</li></ul>
+<ol class="steps"><li><strong>列单独回路（共 3 条，含自环！）</strong>：</li></ol>
+<ul class="list-tight"><li>\(L_1\)（\(x_5\) 自环）：节点 \(\{x_5\}\)，增益 \(L_1 = -0.5\)；</li><li>\(L_2\)（\(x_2 \to x_3 \to x_2\)）：节点 \(\{x_2, x_3\}\)，增益 \(L_2 = 10 \times (-1) = -10\)；</li><li>\(L_3\)（\(x_3 \to x_4 \to x_3\)）：节点 \(\{x_3, x_4\}\)，增益 \(L_3 = 1 \times (-2) = -2\)。</li></ul>
+<ol class="steps"><li><strong>查互不接触回路对（共 2 对）</strong>：</li></ol>
+<ul class="list-tight"><li>\(L_1 \cap L_2 = \{x_5\} \cap \{x_2, x_3\} = \varnothing\)（<strong>不接触</strong>），\(L_1 L_2 = (-0.5)(-10) = +5\)；</li><li>\(L_1 \cap L_3 = \{x_5\} \cap \{x_3, x_4\} = \varnothing\)（<strong>不接触</strong>），\(L_1 L_3 = (-0.5)(-2) = +1\)；</li><li>\(L_2 \cap L_3 = \{x_3\}\)（接触）。无三不接触组合。</li></ul>
+<ol class="steps"><li><strong>算特征式 \(\Delta\)</strong>：</li></ol>
+<div class="formula">\[
+\Delta = 1 - (L_1 + L_2 + L_3) + (L_1 L_2 + L_1 L_3)
+= 1 - (-0.5 - 10 - 2) + (5 + 1)
+= 1 + 12.5 + 6 = 19.5 = \frac{39}{2}
+\]</div>
+<ol class="steps"><li><strong>算两条前向通路余子式（核心得分点！）</strong>：</li></ol>
+<ul class="list-tight"><li>\(P_1\) 不含 \(x_5\)，所以与自环 \(L_1\) <strong>不接触</strong>！得 <mark>\(\Delta_1 = 1 - L_1 = 1 - (-0.5) = 1.5\)</mark>；</li><li>\(P_2\) 不含 \(x_2, x_3\)，所以与 \(L_2\) <strong>不接触</strong>（但含 \(x_5\) 碰 \(L_1\)、含 \(x_4\) 碰 \(L_3\)）！得 <mark>\(\Delta_2 = 1 - L_2 = 1 - (-10) = 11\)</mark>。</li></ul>
+<ol class="steps"><li><strong>代入梅森公式</strong>：</li></ol>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{P_1 \Delta_1 + P_2 \Delta_2}{\Delta}
+= \frac{50 \times 1.5 + 20 \times 11}{19.5}
+= \frac{75 + 220}{19.5}
+= \frac{295}{19.5} = \frac{590}{39} \approx 15.13
+\]</div>
+<p>【计算器核算】\(590 \div 39 = 15.128205\cdots\)，保留 4 位有效数字为 <code>15.13</code>（与 <code>答案1.md</code> 所记 <code>15.128</code> 保留三位小数一致）。</p>
+<p><strong>关键步骤：</strong>不漏自环 \(L_1 = -0.5\)，准确找出两对不接触组合 \(L_1 L_2, L_1 L_3\)，并分别算出 \(\Delta_1 = 1.5\) 与 \(\Delta_2 = 11\)。</p>
+<p><strong>易错提醒：</strong>最常错在忘记 <code>L1</code> 与 <code>L2</code> 两个负号相乘得 <strong><code>+5</code></strong>（以及 \(\Delta\) 前面又是 <code>+</code>），或者把 \(\Delta_2\) 误算成把 \(L_3\) 也留下——其实 \(P_2\) 的终点前经过了 \(x_4\)，而 \(L_3\) 包含 \(x_4\)，所以 \(L_3\) 必须删掉！</p>
+</div>
+</details>
+<details>
+<summary>第 8 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>8. \(\dfrac{C(s)}{R(s)} = \dfrac{abcd + de(1 - bg)}{1 - af - bg - ch - efgh + acfh}\)</p>
+<p><strong>解析：</strong>严格执行 5 步“防漏回路清单法”：</p>
+<ol class="steps"><li><strong>定节点</strong>：自左向右标 \(R, x_1, x_2, x_3, x_4, C\)。</li><li><strong>列前向通路（共 2 条）</strong>：</li></ol>
+<ul class="list-tight"><li>\(P_1\)（\(R \to x_1 \to x_2 \to x_3 \to x_4 \to C\)）：\(P_1 = abcd\)，节点 \(\{R, x_1, x_2, x_3, x_4, C\}\)；</li><li>\(P_2\)（\(R \to x_1 \to x_4 \to C\)）：\(P_2 = de\)，节点 \(\{R, x_1, x_4, C\}\)。</li></ul>
+<ol class="steps"><li><strong>按“最小编号节点”列全部单独回路（共 4 条！）</strong>：</li></ol>
+<ul class="list-tight"><li>含 \(x_1\) 的回路（从 \(x_1\) 出发有两条出边：<code>a</code> 和 <code>e</code>，<strong>逐条排查！</strong>）：</li><li>走 <code>a</code>：\(x_1 \xrightarrow{a} x_2 \xrightarrow{f} x_1\)，得 \(L_1 = af\)，节点 \(\{x_1, x_2\}\)；</li><li>走 <code>e</code>：\(x_1 \xrightarrow{e} x_4 \xrightarrow{h} x_3 \xrightarrow{g} x_2 \xrightarrow{f} x_1\)，得 <mark>\(L_4 = efgh\)</mark>，节点 \(\{x_1, x_2, x_3, x_4\}\)！（<strong>这就是最容易漏掉的“隐形大回路”！</strong>）</li><li>含 \(x_2\)（划掉 \(x_1\)）：\(x_2 \xrightarrow{b} x_3 \xrightarrow{g} x_2\)，得 \(L_2 = bg\)，节点 \(\{x_2, x_3\}\)；</li><li>含 \(x_3\)（划掉 \(x_1, x_2\)）：\(x_3 \xrightarrow{c} x_4 \xrightarrow{h} x_3\)，得 \(L_3 = ch\)，节点 \(\{x_3, x_4\}\)；</li><li>反向箭头核销：<code>f</code>（在 \(L_1, L_4\)）、<code>g</code>（在 \(L_2, L_4\)）、<code>h</code>（在 \(L_3, L_4\)），全部打勾 ✓！</li></ul>
+<ol class="steps"><li><strong>查互不接触回路对</strong>：</li></ol>
+<ul class="list-tight"><li>\(L_1 \cap L_3 = \{x_1, x_2\} \cap \{x_3, x_4\} = \varnothing\)（<strong>唯一一对不接触！</strong>），乘积 \(L_1 L_3 = afch = acfh\)；</li><li>其余任意两回路均相交（\(L_4\) 占满全部节点，与所有回路都接触）。</li></ul>
+<p>特征式为：</p>
+<div class="formula">\[
+\Delta = 1 - (L_1 + L_2 + L_3 + L_4) + L_1 L_3 = 1 - af - bg - ch - efgh + acfh
+\]</div>
+<ol class="steps"><li><strong>求余子式并代入梅森公式</strong>：</li></ol>
+<ul class="list-tight"><li>\(P_1\) 经过全部节点，接触全部 4 个回路，故 \(\Delta_1 = 1\)；</li><li>\(P_2\) 只经过 \(\{R, x_1, x_4, C\}\)，核对交集：\(L_1\) 含 \(x_1\)（删）、\(L_3\) 含 \(x_4\)（删）、\(L_4\) 含 \(x_1, x_4\)（删）、<strong>\(L_2\) 为 \(\{x_2, x_3\}\) 无交集（留！）</strong>。故 <mark>\(\Delta_2 = 1 - L_2 = 1 - bg\)</mark>。</li></ul>
+<div class="formula">\[
+\frac{C(s)}{R(s)} = \frac{P_1 \Delta_1 + P_2 \Delta_2}{\Delta}
+= \frac{abcd + de(1 - bg)}{1 - af - bg - ch - efgh + acfh}
+\]</div>
+<p>（注意本题全图边权均为<strong>正号</strong>，因此特征式里所有单回路前都是 <strong><code>−</code></strong>，只有 <code>+acfh</code> 是 <strong><code>+</code></strong>！）</p>
+<p><strong>关键步骤：</strong>从节点 \(x_1\) 的<strong>两条出边 <code>a</code> 与 <code>e</code> 分别出发</strong>穷举，稳稳抓住隐形大回路 \(L_4 = efgh\)，并正确判定 \(\Delta_2 = 1 - bg\)。</p>
+<p><strong>易错提醒：</strong>平时做习惯了负反馈题（分母全是加号），遇到本题这种全正支路图时最容易顺手把 <code>-af - bg - ch</code> 错写成 <code>+af + bg + ch</code>！永远牢记：是 <strong><code>1 − (带符号的回路增益之和)</code></strong>。</p>
+</div>
+</details>
+<p>---</p>
+</section>
+<section id="sec-7">
+<h2><span class="sec">SECTION 07</span>重点复习与速记</h2>
+<h3 id="kp-7-1">7.1 必背公式与结论速记表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">徽章</th>
+<th>考点项</th>
+<th>核心公式 / 结论</th>
+<th>适用前提 / 避坑</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">★</td>
+<td>反馈等效连接</td>
+<td>\(\Phi(s) = \dfrac{G(s)}{1 \pm G(s)H(s)}\)</td>
+<td><strong>负反馈分母用 <code>+</code>，正反馈分母用 <code>−</code></strong></td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>梅森增益公式</td>
+<td>\(P = \dfrac{1}{\Delta}\sum_{k} P_k \Delta_k\)</td>
+<td>\(\Delta_k\) 去掉与 \(P_k\) 有公共节点的回路</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>流图特征式 \(\Delta\)</td>
+<td>\(\Delta = 1 - \sum L_a + \sum L_b L_c - \sum L_d L_e L_f + \cdots\)</td>
+<td><mark>正负交替，回路增益自带符号</mark></td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>比较点 / 引出点移动</td>
+<td>比前除 \(G\)、比后乘 \(G\)；引前乘 \(G\)、引后除 \(G\)</td>
+<td>前移 = 逆箭头向左；后移 = 顺箭头向右</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>双输入叠加原理</td>
+<td>\(C(s) = \Phi_R(s)R(s) + \Phi_N(s)N(s)\)</td>
+<td><mark>\(\Phi_R\) 与 \(\Phi_N\) 约分前分母完全相同</mark></td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>接触 vs 不接触</td>
+<td>仅看两回路<strong>节点集合交集</strong>是否为空</td>
+<td>共用 1 个节点就算接触</td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>旁路 \(\Delta_k\) vs 主链 \(\Delta_1\)</td>
+<td>旁路绕开内部回路时 \(\Delta_k \neq 1\)（可等于 \(\Delta\)）</td>
+<td>拿手指遮 \(P_k\) 节点后再读剩余圈</td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>结构图化简 vs 梅森公式</td>
+<td>复杂双交叉用梅森更快；考题要求化简时两者互验</td>
+<td><code>2-22(2)</code> 录音明确不做</td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-7-2">7.2 口诀</h3>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>移动四铁律口诀</strong>：前移逆箭向左挪，后移顺箭向右走；<strong>比前引后除个 \(G\)，比后引前乘个 \(G\)</strong>。</p></div></div>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>梅森五步口诀</strong>：一标节点二前向，三按编号找单圈，四看交集找不碰，五遮路径写余式；一减单、加两碰、减三碰，负号一定带进圈！</p></div></div>
+<h3 id="kp-7-3">7.3 最易错 4 条</h3>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>正反馈还写 <code>1 + GH</code></strong>：如练习 3（<code>2-17(b)</code>）的 <code>s1</code> 处无负号，必须写 <mark>\(1 - G_1 H_{\text{eq}}\)</mark>！</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>双输入置零擦掉负号</strong>：求 \(C/N\) 令 \(R=0\) 时，左端负反馈进比较点得到 <strong><code>-C</code></strong>，绝不能漏掉负号。</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>全正权流图顺手写加号</strong>：如练习 8（<code>2-22(4)</code>）所有支路都为正，特征式单回路项前全部是 <mark><code>−</code></mark>，切忌习惯性全写成 <code>+</code>。</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>漏掉隐形大回路或旁路余子式</strong>：从多出边节点逐边排查防漏 <code>efgh</code>；见到跨越前馈（如 <code>G6</code>、<code>e</code>、<code>-1</code>）立刻重查 <mark>\(\Delta_k\)</mark> 是否不等于 <code>1</code>。</p></div></div>
+<h3 id="kp-7-4">7.4 考前 30 秒自问自答</h3>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：引出点从方框 \(G\) 右边前移到左边，支路要乘什么？</strong> 答：移前摸到 \(Gx\)，移后只摸到 \(x\)，必须补乘 <mark>\(G\)</mark>（“引前乘 \(G\)”）。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：双输入系统求完 \(C/R\) 和 \(C/N\)，最快的 1 秒自查法是什么？</strong> 答：核对两者的<strong>分母（未约分前）是否完全相同</strong>；同时若要求“完全抗扰”，直接令 \(C/N\) 的分子等于 0。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：两个回路只共用一个比较点，算互不接触回路吗？</strong> 答：<strong>不算！</strong> 节点集合交集不为空就是接触，不能放进 \(+\sum L_b L_c\)。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：梅森公式里特征式 \(\Delta\) 的符号规律是什么？</strong> 答：<mark>1 − (单回路和) + (两两不接触乘积和) − (三三不接触乘积和) + …</mark>，正负严格交替，且每个回路增益本身要带正负号。</p></div></div>
+</section>
+<div class="footer-note">《自动控制原理》7 天 21 小时零基础冲 90 分离线讲义 · Day 2 ｜ 全部结构图化简与梅森增益公式结果均已通过 Python 复数线性方程组独立复算（30 组随机复数，误差 < 1e-12）并与《自动控制原理习题解析（第三版）》核对 ｜ 零外部 CDN，支持手机、平板与 A4 打印展开答案。</div>
+  </article>
+
+  <aside aria-label="本日速记">
+    <div class="side-card">
+      <h4>TODAY AT A GLANCE</h4>
+      <div class="side-title">Day 2 题型② 通关卡</div>
+      <p>今天只打透一件事：不用死磕微分方程，用<strong>结构图等效变换</strong>和<strong>梅森增益公式</strong>两条路独立求出同一个传递函数并互相验算。</p>
+      <div class="side-rule"></div>
+      <p class="side-note">建议节奏：回炉 15 min → 精讲 90 min → Q3 20 min → 练习 40 min → 复盘 15 min。</p>
+    </div>
+    <div class="side-card">
+      <h4>NODE MOVE RULES</h4>
+      <div class="side-formula">\(\text{比前引后 } \div G,\quad \text{比后引前 } \times G\)</div>
+      <table class="mini-table">
+        <thead><tr><th>操作（相对框 G）</th><th>方向</th><th>支路补偿</th></tr></thead>
+        <tbody>
+          <tr><td>比较点前移</td><td>右 → 左</td><td>\(1/G\)</td></tr>
+          <tr><td>比较点后移</td><td>左 → 右</td><td>\(G\)</td></tr>
+          <tr><td>引出点前移</td><td>右 → 左</td><td>\(G\)</td></tr>
+          <tr><td>引出点后移</td><td>左 → 右</td><td>\(1/G\)</td></tr>
+        </tbody>
+      </table>
+      <p class="side-note">记住方向定义：<strong>前移</strong> = 逆箭头向左；<strong>后移</strong> = 顺箭头向右。</p>
+    </div>
+    <div class="side-card">
+      <h4>MASON'S FORMULA</h4>
+      <div class="side-formula">\(P = \dfrac{1}{\Delta}\sum_{k} P_k \Delta_k\)</div>
+      <p><strong>特征式：</strong>\(\Delta = 1 - \sum L_a + \sum L_b L_c - \cdots\)</p>
+      <p><strong>余子式：</strong>\(\Delta_k\) = 去掉与 \(P_k\) 有公共节点的回路后的 \(\Delta\)。</p>
+      <p class="side-note">回路增益<strong>自带符号</strong>：负反馈一定要写负号！</p>
+    </div>
+    <div class="side-card">
+      <h4>QUICK JUMP</h4>
+      <div class="side-title">考前 30 秒速记</div>
+      <p>含四条移动铁律表、梅森防漏 4 步清单、双输入叠加口诀与最易错 4 条。</p>
+      <p><a href="#sec-7">→ 直达第 7 节 重点复习与速记</a></p>
+    </div>
+  </aside>
+</div>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "\\[", right: "\\]", display: true},
+    {left: "$$", right: "$$", display: true},
+    {left: "\\(", right: "\\)", display: false}
+  ],
+  throwOnError: false,
+  strict: false
+});
+</script>
+</body>
+</html>

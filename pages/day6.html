@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冲刺讲义 Day 6｜题型⑤ 频率特性 + 奈氏判据（补弧/逆用）+ 伯德图与稳定裕度</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234E5739'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='16' fill='%23FCFBF7' font-family='serif'%3E%E6%8E%A7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+:root{
+  --c-bg:#F2F1EA;
+  --c-surface:#FCFBF7;
+  --c-surface-alt:#F7F6EF;
+  --c-text:#2C3027;
+  --c-muted:#6D7161;
+  --c-border:#DADBCB;
+  --c-primary:#747C5A;
+  --c-primary-strong:#4E5739;
+  --c-primary-soft:#E3E7D7;
+  --c-primary-tint:#F0F2E8;
+  --c-point:#5C6545;
+  --c-pitfall:#A36552;
+  --c-memo:#4E623F;
+  --c-example:#7B6843;
+  --c-quiz:#6A705D;
+  --c-highlight:#E6DFA8;
+  --c-table-head:#E1E5D5;
+  --c-table-stripe:#F8F7F1;
+  --shadow:0 8px 22px rgba(71,76,55,.06);
+  --radius:8px;
+  --font-serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",Georgia,serif;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"SFMono-Regular","Cascadia Code",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:var(--font-sans);font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--c-primary-strong);text-decoration:none}
+a:hover{text-decoration:underline}
+.katex{overflow-wrap:normal;word-break:normal;font-size:1.03em}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:6px 2px;margin:.35em 0}
+.katex-display>.katex{white-space:nowrap}
+.masthead{border-bottom:1px solid var(--c-border);background:var(--c-surface)}
+.masthead-inner{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.12em;font-weight:700;color:var(--c-primary-strong)}
+.brand-seal{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--c-primary-strong);border-radius:50%;font-family:var(--font-serif);font-size:15px;letter-spacing:0}
+.issue{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-muted)}
+.hero-wrap{max-width:1180px;margin:0 auto;padding:38px 28px 30px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:34px;align-items:center}
+.hero-num{font-family:var(--font-serif);font-size:132px;line-height:.85;color:var(--c-primary);letter-spacing:-.06em;border-right:1px solid var(--c-border);padding-right:24px}
+.hero-num span{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--c-muted);margin-top:14px;padding-left:6px}
+.hero-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;color:var(--c-muted);margin:0 0 10px}
+h1{font-family:var(--font-serif);font-size:clamp(28px,3.8vw,44px);line-height:1.25;margin:0 0 12px;color:#252C1F;font-weight:700}
+.lede{font-size:15.5px;color:var(--c-muted);margin:0 0 16px;max-width:680px}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px}
+.meta{font-size:12.5px;color:#49513A;background:rgba(255,255,255,.55);border:1px solid var(--c-border);padding:4px 10px;border-radius:4px}
+.navbar{position:sticky;top:0;z-index:25;background:rgba(242,241,234,.95);backdrop-filter:blur(10px);border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border)}
+.navbar-inner{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.navbar-inner::-webkit-scrollbar{display:none}
+.navbar a{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--c-muted);padding:13px 14px;white-space:nowrap;border-bottom:2px solid transparent}
+.navbar a:hover{color:var(--c-primary-strong);text-decoration:none;background:rgba(255,255,255,.35)}
+.navbar a.active{color:var(--c-primary-strong);border-bottom-color:var(--c-primary)}
+.navbar a.recap-link{color:var(--c-example);font-weight:700}
+.layout{max-width:1180px;margin:0 auto;padding:36px 28px 84px;display:grid;grid-template-columns:minmax(0,780px) 292px;gap:42px;align-items:start;justify-content:center}
+article{min-width:0}
+section{scroll-margin-top:74px;margin-bottom:48px}
+h2{font-family:var(--font-serif);font-size:27px;line-height:1.3;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid var(--c-primary-strong);color:#252E1F;display:flex;align-items:baseline;gap:12px;scroll-margin-top:74px}
+h2 .sec{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--c-primary);font-weight:500}
+h3{font-size:18.5px;margin:34px 0 10px;color:#303A27;line-height:1.45;font-weight:700;scroll-margin-top:74px}
+h3:first-of-type{margin-top:4px}
+h4{font-size:16.5px;margin:20px 0 8px;color:#3A442F;line-height:1.5}
+p{margin:0 0 13px}
+.callout{margin:16px 0 20px;padding:13px 16px 13px 18px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);border-radius:0 4px 4px 0;min-width:0;max-width:100%}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin-bottom:0}
+.callout .callout-label{display:inline-block;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--c-point);padding:2px 7px;margin-right:8px;border-radius:2px;vertical-align:1px}
+.callout.pitfall{background:#FBF3EF;border-left-color:var(--c-pitfall)}
+.callout.pitfall .callout-label{background:var(--c-pitfall)}
+.callout.memo{background:#F3F7EF;border-left-color:var(--c-memo)}
+.callout.memo .callout-label{background:var(--c-memo)}
+.formula{margin:14px 0;padding:10px 14px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-primary);text-align:center;color:#303C27;overflow-x:auto;overflow-y:hidden;white-space:normal;max-width:100%;line-height:1.6}
+.mother{margin:22px 0 26px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px double var(--c-example);border-radius:4px;padding:0 0 2px;box-shadow:var(--shadow);min-width:0;max-width:100%}
+.mother-head{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 18px 10px;border-bottom:1px dashed var(--c-border);background:#FBF9F2}
+.tag{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;background:var(--c-example);color:#fff;padding:3px 8px;border-radius:2px}
+.source{font-family:var(--font-mono);font-size:11.5px;color:var(--c-muted);letter-spacing:.02em}
+.mother-body{padding:16px 18px 18px;min-width:0}
+.mother-body p{margin:0 0 9px}
+.field-label{margin:0 0 4px!important}
+.steps{margin:8px 0 14px;padding-left:22px}
+.steps li{margin:8px 0;min-width:0}
+.answer-final{margin:14px 0;padding:11px 14px;border-left:3px solid var(--c-memo);background:var(--c-primary-soft);color:#2E3D28;font-weight:700;overflow-x:auto}
+.self-check{margin:10px 0 0!important;padding:9px 11px;background:var(--c-surface-alt);border:1px dashed var(--c-border);font-size:13.5px;color:var(--c-muted)}
+.score-point{margin:8px 0 6px!important;padding:8px 11px;background:var(--c-primary-tint);border-left:3px solid var(--c-point);font-size:14.5px}
+.figure{margin:20px 0 24px;padding:16px 12px 12px;background:var(--c-surface);border:1px solid var(--c-border);text-align:center;overflow-x:auto;max-width:100%}
+.figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.figcaption,figcaption{font-size:12.5px;color:var(--c-muted);margin-top:8px;line-height:1.6}
+figcaption strong{color:var(--c-primary-strong)}
+.table-caption{font-size:13px;color:var(--c-muted);margin:18px 0 -8px;font-family:var(--font-mono);letter-spacing:.02em}
+.table-wrap{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--c-border);border-radius:4px;background:var(--c-surface);max-width:100%}
+table.striped{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55}
+table.striped th{background:var(--c-table-head);color:#313B26;text-align:left;font-size:13px;letter-spacing:.03em;padding:10px 13px;border-bottom:2px solid #BFC6AE;white-space:nowrap}
+table.striped td{padding:9px 13px;border-bottom:1px solid #E7E7DA;vertical-align:top}
+table.striped tbody tr:nth-child(even){background:var(--c-table-stripe)}
+table.striped tbody tr:last-child td{border-bottom:0}
+.num{text-align:right!important;font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.time-table td:first-child,.time-table th:first-child{white-space:nowrap}
+.list-tight{margin:4px 0 14px;padding-left:20px}
+.list-tight li{margin:5px 0}
+.quiz{margin:14px 0;padding:14px 16px;background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-quiz);border-radius:2px;min-width:0;max-width:100%}
+.quiz-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.qno{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#fff;background:var(--c-quiz);padding:2px 6px;border-radius:2px}
+.qtag{font-family:var(--font-mono);font-size:11px;color:var(--c-muted);border:1px solid var(--c-border);padding:1px 7px;border-radius:2px;background:var(--c-surface-alt)}
+.qtag.bonus{color:#fff;background:var(--c-example);border-color:var(--c-example);font-weight:700}
+.quiz p{margin:0 0 5px}
+.quiz-options{font-size:14.5px}
+.hint{font-size:12.5px;color:var(--c-muted)}
+details{margin:11px 0;background:var(--c-surface);border:1px solid var(--c-border);border-radius:3px;min-width:0;max-width:100%}
+details summary{cursor:pointer;list-style:none;padding:12px 15px;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c-primary-strong);font-size:14.5px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--c-primary);font-size:12px}
+details[open] summary::before{content:"▾"}
+.details-body{padding:13px 16px;border-top:1px dashed var(--c-border);min-width:0}
+.details-body p:last-child{margin-bottom:0}
+.check-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--c-border)}
+.check-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--c-border)}
+.check-list input{margin-top:6px;accent-color:var(--c-primary);width:16px;height:16px;flex:0 0 auto}
+#sec-7 h2{border-bottom-color:var(--c-example)}
+#sec-7 h2 .sec{color:var(--c-example)}
+.recap-item{position:relative;margin:14px 0;padding:13px 16px 13px 50px;background:var(--c-surface);border:1px solid var(--c-border);border-left:4px solid var(--c-memo);border-radius:4px 8px 8px 4px;min-width:0;max-width:100%}
+.recap-item p{margin:0 0 6px}
+.recap-item p:last-child{margin-bottom:0}
+.recap-sym{position:absolute;left:14px;top:12px;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;background:var(--c-memo);line-height:1}
+.recap-item.recap-must{border-left-color:var(--c-memo);background:#F3F7EF}
+.recap-item.recap-must .recap-sym{background:var(--c-memo)}
+.recap-item.recap-confuse{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-confuse .recap-sym{background:var(--c-pitfall)}
+.recap-item.recap-mnemonic{border-left-color:var(--c-example);background:#FBF9F2}
+.recap-item.recap-mnemonic .recap-sym{background:var(--c-example)}
+.recap-item.recap-qa{border-left-color:var(--c-point);background:var(--c-primary-tint)}
+.recap-item.recap-qa .recap-sym{background:var(--c-point)}
+.recap-item.recap-pitfall{border-left-color:var(--c-pitfall);background:#FBF3EF}
+.recap-item.recap-pitfall .recap-sym{background:var(--c-pitfall)}
+#sec-7 .table-wrap table.striped td:first-child{font-weight:700;color:var(--c-memo);white-space:nowrap}
+#sec-7 .recap-item strong{color:#2E3D28}
+code{font-family:var(--font-mono);font-size:.9em;background:#EEEEDF;padding:1px 4px;border-radius:2px}
+mark{background:var(--c-highlight);padding:0 2px;border-radius:2px}
+aside{position:sticky;top:74px;display:flex;flex-direction:column;gap:16px}
+.side-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:5px;padding:16px 16px 15px;box-shadow:var(--shadow)}
+.side-card h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;color:var(--c-primary);margin:0 0 10px;text-transform:uppercase}
+.side-title{font-family:var(--font-serif);font-size:18px;line-height:1.35;color:#2B3524;margin:0 0 10px}
+.side-formula{font-size:14.5px;text-align:center;padding:10px 6px;background:var(--c-primary-tint);border:1px dashed #CDD3BD;margin:8px 0 10px;overflow-x:auto}
+.side-card p{font-size:13.5px;line-height:1.7;margin:0 0 8px}
+.side-card p:last-child{margin-bottom:0}
+.mini-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.mini-table th,.mini-table td{padding:6px 4px;border-bottom:1px solid #E5E6D8;text-align:left}
+.mini-table th{font-weight:700;color:#4C563E;background:transparent}
+.mini-table td:last-child,.mini-table th:last-child{text-align:right;font-family:var(--font-mono)}
+.side-rule{height:1px;background:var(--c-border);margin:10px 0}
+.side-note{font-size:12.5px;color:var(--c-muted)}
+.footer-note{margin-top:40px;padding:15px 17px;border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);font-size:12.5px;color:var(--c-muted)}
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:26px 22px 64px}
+  aside{position:static;order:-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .side-card:first-child{grid-column:1/-1}
+  .hero-wrap{grid-template-columns:120px minmax(0,1fr);gap:22px;padding:28px 22px 24px}
+  .hero-num{font-size:92px;padding-right:16px}
+  .masthead-inner,.navbar-inner{padding-left:22px;padding-right:22px}
+}
+@media (max-width:720px){
+  body{font-size:15.5px;line-height:1.8;overflow-x:clip}
+  .layout,article,aside,.side-card,.table-wrap,.mother,.quiz,.callout,.recap-item{min-width:0;max-width:100%}
+  code{overflow-wrap:anywhere;word-break:break-word}
+  .katex{overflow-wrap:normal;word-break:normal;font-size:.98em}
+  h1,.lede{max-width:100%;overflow-wrap:anywhere}
+  .hero-wrap{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 16px 20px}
+  .hero-num{font-size:64px;border-right:0;border-bottom:1px solid var(--c-border);padding:0 0 8px;width:100%}
+  .hero-num span{display:inline;font-size:13px;font-family:var(--font-mono);letter-spacing:.1em;margin:0 0 0 10px;padding-left:0;vertical-align:middle}
+  .masthead-inner{padding:10px 16px}.issue{display:none}
+  .navbar-inner{padding:0 12px}
+  .navbar a{padding:11px 10px;font-size:11px}
+  .layout{padding:20px 16px 52px}
+  aside{grid-template-columns:1fr}
+  h2{font-size:22px;flex-direction:column;gap:4px}
+  h3{font-size:17px}
+  .mother-body{padding:14px 14px 16px}
+  table.striped{font-size:13.5px}
+  table.striped th,table.striped td{padding:8px 9px}
+  .formula{padding:9px 8px}
+  .recap-item{padding:12px 12px 12px 46px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.55}
+  .masthead,.navbar,aside{display:none!important}
+  .hero-wrap{display:block;padding:0 0 14px;max-width:none}
+  .hero-num{display:none}
+  .layout{display:block;max-width:none;padding:0}
+  section{margin-bottom:20px;break-inside:auto}
+  .mother,.formula,.figure,.table-wrap,.quiz,.side-card,.recap-item{box-shadow:none}
+  details{display:block!important;break-inside:auto}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  details>*:not(summary){display:block!important}
+  details summary{display:none!important}
+  .details-body{display:block!important;border-top:0;padding:8px 12px}
+  h2,h3{break-after:avoid}
+  tr,.figure,.formula,.recap-item{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+.home-back{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--c-primary-strong);border:1px solid var(--c-border);background:var(--c-primary-tint);padding:4px 10px;border-radius:4px;white-space:nowrap;text-decoration:none}.home-back:hover{background:var(--c-primary-soft);text-decoration:none}@media print{.home-back{display:none!important}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="brand-seal">控</span><span>自动控制原理 · 7 天 90 分冲刺讲义</span></div>
+    <a class="home-back" href="../index.html">← 返回目录</a>
+    <div class="issue">VOL. 06 / 2027-01-03 / 橄榄手册</div>
+  </div>
+</header>
+
+<div class="hero-wrap">
+  <div class="hero-num">06<span>DAY / 07</span></div>
+  <div>
+    <p class="hero-kicker">DAY 6 / 7 · 橄榄手册 · 90 分冲刺</p>
+    <h1>题型⑤ 频率特性 + 奈氏判据（补弧/逆用）+ 伯德图与稳定裕度</h1>
+    <p class="lede">攻克第 5 章频域核心大题：掌握频率特性代数求法与 7 种典型环节，打通 0/I/II 型奈氏图补大圆弧、奈氏判据正/负/半次穿越及逆用求稳定参数范围，并拿下必选知识点——伯德图对应关系与 5-4 稳定裕度（相角裕度与幅值裕度）。</p>
+    <div class="meta-row">
+      <span class="meta">日期：2027-01-03</span>
+      <span class="meta">范围：第 5 章 5-1～5-4</span>
+      <span class="meta">用时：180 min</span>
+      <span class="meta">练习：8 题（概念 3 + 计算 3 + 附加 2）</span>
+      <span class="meta">简答：Q9 / Q10</span>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="章节导航">
+  <div class="navbar-inner">
+    <a href="#sec-0" class="active">00 / 本日导航</a>
+    <a href="#sec-1">01 / 核心考点与母题</a>
+    <a href="#sec-2">02 / 简答必背</a>
+    <a href="#sec-3">03 / 易错与技巧</a>
+    <a href="#sec-4">04 / 限时练习</a>
+    <a href="#sec-5">05 / 闭卷复盘</a>
+    <a href="#sec-6">06 / 答案与解析</a>
+    <a href="#sec-7" class="recap-link">07 / 重点复习速记</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <article>
+<section id="sec-0">
+<h2><span class="sec">SECTION 00</span>本日导航</h2>
+<h3 id="kp-0-1">0.1 时间分配与回炉小测</h3>
+<div class="table-wrap"><table class="striped time-table">
+<thead><tr>
+<th>时段</th>
+<th class="num">用时</th>
+<th>学习任务</th>
+<th>产出/标准</th>
+</tr></thead><tbody>
+<tr>
+<td>0–15 min</td>
+<td class="num">15 min</td>
+<td>回炉小测（Day 5 根轨迹虚轴交点 + 出射角）</td>
+<td>闭卷默写两套公式</td>
+</tr>
+<tr>
+<td>15–105 min</td>
+<td class="num">90 min</td>
+<td>4 个核心考点精讲（1.1–1.4）+ 紧跟 4 道母题演练</td>
+<td>零跳步走完每道母题</td>
+</tr>
+<tr>
+<td>105–125 min</td>
+<td class="num">20 min</td>
+<td>简答 Q9、Q10 采分关键词背诵与 30 秒闭卷复述</td>
+<td>关键句命中 ≥80%</td>
+</tr>
+<tr>
+<td>125–165 min</td>
+<td class="num">40 min</td>
+<td>限时练习 8 题（概念 3 + 必做计算 3 + 附加题 2）</td>
+<td>闭卷计时独立完成</td>
+</tr>
+<tr>
+<td>165–180 min</td>
+<td class="num">15 min</td>
+<td>对照第 6 节订正、勾选第 5 节复盘清单、速览第 7 节</td>
+<td>错因归类并写订正</td>
+</tr>
+</tbody></table></div>
+<p><strong>回炉小测（5 分钟热身，独立完成后再往下读）</strong>：</p>
+<ol class="list-tight"><li>常规 \(180^\circ\) 根轨迹求虚轴交点的常用方法是什么？如果根轨迹在 \(s = \pm \mathrm{j}\omega_0\) 处穿过虚轴，劳斯表中会出现什么特征？</li><li>复数极点 \(p_1 = -1 + \mathrm{j}\) 的出射角 \(\theta_{p1}\) 计算公式是什么？算反正切时计算器应切到什么模式？</li></ol>
+<aside class="callout kp">
+<p><span class="callout-label">考点</span>Day 5 的“虚轴交点频率 \(\omega_0\)”其实就是今天 Day 6 奈氏曲线穿过负实轴时的“穿越频率 \(\omega_x\)”！两者对应同一临界稳定状态：闭环极点刚好落在虚轴上。</p>
+</aside>
+<h3 id="kp-0-2">0.2 今日必会题型</h3>
+<ul class="list-tight"><li><strong>频率特性反求题</strong>：给定单位阶跃响应 \(c(t)\) 或传函，求 \(A(\omega)\)（幅频）和 \(\varphi(\omega)\)（相频），并代入具体 \(\omega\) 数值（母题 <code>5-2</code>）。</li><li><strong>奈氏图绘制与补弧判稳题</strong>：识别 0/I/II 型与右半平面极点，掌握补无穷大虚圆弧法则，正确数出 \(N_+\)、\(N_-\) 与 \(Z = P - 2(N_+ - N_-)\)（母题 <code>5-14</code>）。</li><li><strong>奈氏判据逆用题</strong>：分离实部与虚部，令 \(\operatorname{Im} = 0\) 求 \(\omega_x\)，代入求实轴交点，反解稳定参数 \(K\) 或 \(T\) 范围，并用劳斯判据交叉验证（母题 <code>5-16</code>）。</li><li><strong>伯德图读图与稳定裕度题（必选 5-4）</strong>：熟练转换奈氏图单位圆/负实轴与伯德图 \(0\,\mathrm{dB}\)/\(-180^\circ\) 线，会算 \(\omega_c, \gamma, \omega_x, h, h(\mathrm{dB})\) 并判稳（母题改编自 <code>5-17</code>/<code>5-18</code> 与教材 <code>例 5-12</code>）。</li></ul>
+<h3 id="kp-0-3">0.3 验收标准</h3>
+<ul class="list-tight"><li>能脱稿写出 7 种最小相位典型环节的幅频/相频及 \(\omega = 0^+\)、\(\omega \to +\infty\) 极值。</li><li>独立做对 <code>5-2</code> 阶跃响应反求频率特性题，复数模与幅角（DEG 模式）零符号错。</li><li>0/I/II 型奈氏图起点象限与补弧方向 100% 正确，能准确解释“画笔逆时针补作”与“闭合方向顺时针扫向 \(\omega=0^+\)”的关系。</li><li>独立写出 \(Z = P - R = P - 2(N_+ - N_-)\)，正/负/半次穿越判别零失误，<code>5-16</code> 稳定范围与劳斯判据结果完全一致。</li><li>能由伯德图直接读出或算出 \(\gamma\) 与 \(h\)（含 dB 形式）并判断最小相位系统稳定性。</li><li>简答 Q9、Q10 关键词命中 ≥80%；8 题限时练习正确率 ≥80%。</li></ul>
+<h3 id="kp-0-4">0.4 术语与符号约定表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th>符号/术语</th>
+<th>含义</th>
+<th>易混提醒</th>
+</tr></thead><tbody>
+<tr>
+<td>\(G(\mathrm{j}\omega)H(\mathrm{j}\omega)\)</td>
+<td>开环频率特性（令 \(s = \mathrm{j}\omega\)）</td>
+<td>单位反馈时 \(H(s)=1\)，简记为 \(G(\mathrm{j}\omega)\)</td>
+</tr>
+<tr>
+<td>\(A(\omega)\) 或 \(M(\omega)\)</td>
+<td>幅频特性，即 \(\lvert G(\mathrm{j}\omega)\rvert\)</td>
+<td>永远 \(\geqslant 0\)，题目若求闭环幅频记作 \(M(\omega)\)</td>
+</tr>
+<tr>
+<td>\(\varphi(\omega)\) 或 \(\alpha(\omega)\)</td>
+<td>相频特性，即 \(\angle G(\mathrm{j}\omega)\)</td>
+<td>单位写度（\(^\circ\)）时计算器务必用 DEG 模式</td>
+</tr>
+<tr>
+<td>\(L(\omega)\)</td>
+<td>对数幅频特性，\(20\lg A(\omega)\)</td>
+<td>单位为 \(\mathrm{dB}\)；\(\lg\) 是以 10 为底的对数</td>
+</tr>
+<tr>
+<td>\(\Gamma_{GH}\)</td>
+<td>奈氏半闭合曲线（含虚轴极点补弧）</td>
+<td>只需画 \(\operatorname{Im} s \geqslant 0\) 对应的上半支即可数穿越</td>
+</tr>
+<tr>
+<td>\(P, Z, R\)</td>
+<td>开环/闭环右半平面极点数、逆时针包围圈数</td>
+<td>\(P\) <strong>不含</strong>虚轴上的极点（如 \(s=0\)）</td>
+</tr>
+<tr>
+<td>\(N_+, N_-\)</td>
+<td>正穿越、负穿越 \((-1,\mathrm{j}0)\) 左侧负实轴次数</td>
+<td>教材约定：上→下为正，下→上为负</td>
+</tr>
+<tr>
+<td>\(\omega_c, \gamma\)</td>
+<td>截止频率（\(\lvert G\rvert=1\)）与相角裕度</td>
+<td>\(\gamma = 180^\circ + \varphi(\omega_c)\)，注意是加号</td>
+</tr>
+<tr>
+<td>\(\omega_x, h\)</td>
+<td>穿越频率（\(\varphi=-180^\circ\)）与幅值裕度</td>
+<td>\(h = 1/\lvert G(\mathrm{j}\omega_x)\rvert\)，\(h(\mathrm{dB}) = 20\lg h\)</td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-0-5">0.5 素材依据清单</h3>
+<ul class="list-tight"><li><code>图片版本资料/课堂重点/b8d1b5e94a799233943d667a71435a4a_md/b8d1b5e94a799233943d667a71435a4a.md</code>（课后题 <code>5-2</code>）</li><li><code>图片版本资料/课堂重点/21f84cd5c628445afbeb8da3b26664a4_md/21f84cd5c628445afbeb8da3b26664a4.md</code>（奈奎斯特稳定判据表述 + 四连问）</li><li><code>md版本资料/答案md/答案1.md</code>（L7875–L7920 题 <code>5-2</code>；L9002–L9309 题 <code>5-14</code>；L9310–L9525 题 <code>5-16</code>、<code>5-17</code>、<code>5-18</code>）</li><li><code>md版本资料/md课本/自控2.md</code>（5-2 典型环节、5-3 奈氏曲线补弧与穿越约定、5-4 稳定裕度与 <code>例 5-12</code>）</li></ul>
+<p>---</p>
+</section>
+<section id="sec-1">
+<h2><span class="sec">SECTION 01</span>核心考点与母题</h2>
+<h3 id="kp-1-1">1.1 频率特性 \(A(\omega),\varphi(\omega)\) 求法与 7 典型环节速查</h3>
+<p><strong>一句话</strong>：往系统里喂一个正弦波，稳态输出仍是同频率正弦波——幅值缩放倍数叫 \(A(\omega)\)，相位偏移角度叫 \(\varphi(\omega)\)。</p>
+<p><strong>定义与公式</strong>：</p>
+<p>对于稳定的线性定常系统，若输入 \(r(t) = A_r \sin(\omega t)\)，稳态输出必为</p>
+<div class="formula">\[
+c_{ss}(t) = A_r \, A(\omega)\sin\bigl(\omega t + \varphi(\omega)\bigr)
+\]</div>
+<p>其中频率特性就是把传递函数中的复变量 \(s\) 直接替换为纯虚数 \(\mathrm{j}\omega\)（其中 \(\mathrm{j}^2 = -1\)）：</p>
+<div class="formula">\[
+G(\mathrm{j}\omega) = \left. G(s) \right|_{s = \mathrm{j}\omega} = \operatorname{Re}[G(\mathrm{j}\omega)] + \mathrm{j}\operatorname{Im}[G(\mathrm{j}\omega)] = A(\omega)\mathrm{e}^{\mathrm{j}\varphi(\omega)}
+\]</div>
+<p>零基础同学求 \(A(\omega)\) 和 \(\varphi(\omega)\) 时，记住两条复数铁律：</p>
+<ol class="list-tight"><li><strong>模长（幅频特性）</strong>：分子分母先分别拆成单个因式，再各自算 \(\sqrt{\text{实部}^2 + \text{虚部}^2}\)，然后相乘或相除：</li></ol>
+<ul class="list-tight"><li>对任意实系数因式 \((a + \mathrm{j}b)\)，模为 \(\sqrt{a^2 + b^2}\)。</li><li>遇到乘积就相乘，遇到分式就分子模除以分母模。</li></ul>
+<ol class="list-tight"><li><strong>幅角（相频特性）</strong>：分子幅角<strong>相加</strong>，分母幅角<strong>相减</strong>。</li></ol>
+<ul class="list-tight"><li><strong>特别防坑</strong>：若实部 \(a &gt; 0\)，\(\angle(a + \mathrm{j}b) = \arctan(b/a)\)（第四或第一象限）；若实部 \(a &lt; 0\)，必须结合象限加减 \(180^\circ\)，不能盲目只按计算器 <code>atan</code>！</li></ul>
+<ol class="list-tight"><li><strong>分母有理化（画奈氏图求实部、虚部时常用）</strong>：分子分母同乘分母的共轭复数。例如：</li></ol>
+<div class="formula">\[
+\frac{1}{1 + \mathrm{j}T\omega} = \frac{1 - \mathrm{j}T\omega}{(1 + \mathrm{j}T\omega)(1 - \mathrm{j}T\omega)} = \frac{1 - \mathrm{j}T\omega}{1 + T^2\omega^2} = \frac{1}{1 + T^2\omega^2} - \mathrm{j}\frac{T\omega}{1 + T^2\omega^2}
+\]</div>
+<p>把任意最小相位开环传函因式分解后，都由以下 <strong>7 种典型环节</strong>串联而成（参数 \(K, T, \omega_n &gt; 0\)，\(0 \leqslant \zeta &lt; 1\)）：</p>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">编号</th>
+<th>环节名称</th>
+<th>传递函数 \(G(s)\)</th>
+<th>幅频 \(A(\omega)\)</th>
+<th>相频 \(\varphi(\omega)\)</th>
+<th>\(\omega: 0^+ \to \infty\) 相角变化</th>
+<th>对数幅频斜率（\(\mathrm{dB/dec}\)）</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">1</td>
+<td>比例环节</td>
+<td>\(K\)</td>
+<td>\(K\)</td>
+<td>\(0^\circ\)</td>
+<td>\(0^\circ \to 0^\circ\)</td>
+<td>\(0\)（高度 \(20\lg K\)）</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td>积分环节</td>
+<td>\(\dfrac{1}{s}\)</td>
+<td>\(\dfrac{1}{\omega}\)</td>
+<td>\(-90^\circ\)</td>
+<td>\(-90^\circ \to -90^\circ\)</td>
+<td>\(-20\)（过 \(\omega=1\) 为 \(0\,\mathrm{dB}\)）</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td>微分环节</td>
+<td>\(s\)</td>
+<td>\(\omega\)</td>
+<td>\(+90^\circ\)</td>
+<td>\(+90^\circ \to +90^\circ\)</td>
+<td>\(+20\)（过 \(\omega=1\) 为 \(0\,\mathrm{dB}\)）</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td>惯性环节</td>
+<td>\(\dfrac{1}{Ts+1}\)</td>
+<td>\(\dfrac{1}{\sqrt{1+T^2\omega^2}}\)</td>
+<td>\(-\arctan(T\omega)\)</td>
+<td>\(0^\circ \to -90^\circ\)</td>
+<td>转折 \(\omega=1/T\) 后 \(-20\)</td>
+</tr>
+<tr>
+<td class="num">5</td>
+<td>一阶微分</td>
+<td>\(Ts+1\)</td>
+<td>\(\sqrt{1+T^2\omega^2}\)</td>
+<td>\(+\arctan(T\omega)\)</td>
+<td>\(0^\circ \to +90^\circ\)</td>
+<td>转折 \(\omega=1/T\) 后 \(+20\)</td>
+</tr>
+<tr>
+<td class="num">6</td>
+<td>振荡环节</td>
+<td>\(\dfrac{1}{s^2/\omega_n^2+2\zeta s/\omega_n+1}\)</td>
+<td>\(\dfrac{1}{\sqrt{(1-\omega^2/\omega_n^2)^2+(2\zeta\omega/\omega_n)^2}}\)</td>
+<td>\(-\arctan\dfrac{2\zeta\omega/\omega_n}{1-\omega^2/\omega_n^2}\)（注）</td>
+<td>\(0^\circ \to -90^\circ \to -180^\circ\)</td>
+<td>转折 \(\omega=\omega_n\) 后 \(-40\)</td>
+</tr>
+<tr>
+<td class="num">7</td>
+<td>二阶微分</td>
+<td>\(s^2/\omega_n^2+2\zeta s/\omega_n+1\)</td>
+<td>\(\sqrt{(1-\omega^2/\omega_n^2)^2+(2\zeta\omega/\omega_n)^2}\)</td>
+<td>\(+\arctan\dfrac{2\zeta\omega/\omega_n}{1-\omega^2/\omega_n^2}\)（注）</td>
+<td>\(0^\circ \to +90^\circ \to +180^\circ\)</td>
+<td>转折 \(\omega=\omega_n\) 后 \(+40\)</td>
+</tr>
+</tbody></table></div>
+<aside class="callout pitfall">
+<p><span class="callout-label">易错</span>表中振荡环节在 \(\omega &gt; \omega_n\) 时分母 \(1 - \omega^2/\omega_n^2 &lt; 0\)，相频必须写成 \(-180^\circ + \arctan\dfrac{2\zeta\omega/\omega_n}{\omega^2/\omega_n^2 - 1}\)，否则直接按计算器 <code>atan</code> 会跳回正角！此外，<strong>非最小相位惯性环节</strong> \(\dfrac{1}{1-Ts}\)（右半平面极点）的幅频与惯性环节完全相同，但相频是 <strong>\(+\arctan(T\omega)\)</strong>（从 \(0^\circ\) 升到 \(+90^\circ\)，或写成 \(-180^\circ + \arctan(T\omega)\) 取决于负号归属，一定要看实部符号！）。</p>
+</aside>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li>常见问法①：“已知单位阶跃响应 \(c(t)\)，求系统的频率特性。”——破题词是“阶跃响应 + 频率特性”，按 <strong>拉氏变换 \(C(s)\) → 除以 \(R(s)=1/s\) 得 \(\Phi(s)\) → 令 \(s=\mathrm{j}\omega\) → 拆出幅频与相频</strong> 四步给分。</li><li>常见问法②：“某频率 \(\omega_0\) 下的输出稳态表达式。”——算出 \(A(\omega_0)\) 与 \(\varphi(\omega_0)\)，代入 \(A_r A(\omega_0)\sin(\omega_0 t + \varphi(\omega_0))\)。</li><li>得分细则：正确求 \(C(s)\)（3 分）、正确消去 \(1/s\) 得 \(\Phi(s)\)（3 分）、正确写幅频表达式（3 分）、正确写相频表达式且符号全对（3 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：</span></div>
+<div class="mother-body">
+<p>来源：课堂重点图 课后题 5-2（已对照《自动控制原理习题解析（第三版）》）</p>
+<p><strong>题目：</strong>若系统单位阶跃响应为</p>
+<div class="formula">\[
+c(t) = 1 - 1.8\mathrm{e}^{-4t} + 0.8\mathrm{e}^{-9t}
+\]</div>
+<p>试确定系统的频率特性（并顺手计算 \(\omega = 4\,\mathrm{rad/s}\) 与 \(\omega = 6\,\mathrm{rad/s}\) 时的幅值与相角，便于核验）。</p>
+<p><strong>思路：</strong>题目给的是时域输出 \(c(t)\)，没有直接给传函。第一步用 Day 1 学的拉氏变换把 \(c(t)\) 变成 \(C(s)\) 并<strong>通分成一个分式</strong>；第二步记住“单位阶跃输入 \(R(s) = \dfrac{1}{s}\)”，所以 \(\Phi(s) = s\,C(s)\)；第三步把 \(s\) 换成 \(\mathrm{j}\omega\)，按分母模相乘、分母角相减写出幅频和相频。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li>零初始条件下对 \(c(t)\) 取拉氏变换：
+<div class="formula">\[
+C(s) = \mathscr{L}\bigl[1 - 1.8\mathrm{e}^{-4t} + 0.8\mathrm{e}^{-9t}\bigr] = \frac{1}{s} - \frac{1.8}{s+4} + \frac{0.8}{s+9}
+\]</div></li><li>通分合并分子（每项展开写全，不跳步）：
+<div class="formula">\[
+\begin{aligned}
+\text{分子} &amp;= (s+4)(s+9) - 1.8s(s+9) + 0.8s(s+4) \\
+&amp;= (s^2 + 13s + 36) - (1.8s^2 + 16.2s) + (0.8s^2 + 3.2s) \\
+&amp;= (1 - 1.8 + 0.8)s^2 + (13 - 16.2 + 3.2)s + 36 \\
+&amp;= 0\cdot s^2 + 0\cdot s + 36 = 36
+\end{aligned}
+\]</div> 因此：
+<div class="formula">\[
+C(s) = \frac{36}{s(s+4)(s+9)}
+\]</div></li><li>因输入为单位阶跃信号，\(R(s) = \dfrac{1}{s}\)，故系统传递函数为：
+<div class="formula">\[
+\Phi(s) = \frac{C(s)}{R(s)} = s\,C(s) = \frac{36}{(s+4)(s+9)}
+\]</div></li><li>令 \(s = \mathrm{j}\omega\)，得系统频率特性：
+<div class="formula">\[
+\Phi(\mathrm{j}\omega) = \frac{36}{(4 + \mathrm{j}\omega)(9 + \mathrm{j}\omega)}
+\]</div></li><li>分别计算幅频特性与相频特性（分子 \(36 &gt; 0\)，幅角为 \(0^\circ\)）：
+<div class="formula">\[
+M(\omega) = \lvert \Phi(\mathrm{j}\omega)\rvert = \frac{36}{\sqrt{4^2 + \omega^2}\,\sqrt{9^2 + \omega^2}} = \frac{36}{\sqrt{(16 + \omega^2)(81 + \omega^2)}}
+\]</div>
+<div class="formula">\[
+\alpha(\omega) = \angle \Phi(\mathrm{j}\omega) = -\arctan\frac{\omega}{4} - \arctan\frac{\omega}{9}
+\]</div></li><li>数值代入复核（<code>【计算器 DEG 模式】</code>）：</li></ol>
+<ul class="list-tight"><li>当 \(\omega = 4\,\mathrm{rad/s}\) 时：</li></ul>
+<div class="formula">\[
+M(4) = \frac{36}{\sqrt{(16+16)(81+16)}} = \frac{36}{\sqrt{32 \times 97}} = \frac{36}{\sqrt{3104}} \approx \frac{36}{55.7136} \approx 0.6462
+\]</div>
+<div class="formula">\[
+\alpha(4) = -\arctan(1) - \arctan\left(\frac{4}{9}\right) \approx -45^\circ - 23.9625^\circ = -68.9625^\circ
+\]</div>
+<ul class="list-tight"><li>当 \(\omega = 6\,\mathrm{rad/s}\) 时（恰好 \(6 = \sqrt{4\times 9}\)）：</li></ul>
+<div class="formula">\[
+M(6) = \frac{36}{\sqrt{(16+36)(81+36)}} = \frac{36}{\sqrt{52 \times 117}} = \frac{36}{\sqrt{6084}} = \frac{36}{78} = \frac{6}{13} \approx 0.4615
+\]</div>
+<div class="formula">\[
+\alpha(6) = -\arctan(1.5) - \arctan\left(\frac{2}{3}\right) \approx -56.3099^\circ - 33.6901^\circ = -90^\circ
+\]</div>
+<p class="score-point"><strong>得分点：</strong>正确拉氏变换并通分得 \(C(s) = \frac{36}{s(s+4)(s+9)}\)（4 分）；正确求 \(\Phi(s)\)（2 分）；写出 \(M(\omega)\)（3 分）；写出 \(\alpha(\omega)\) 且带负号（3 分）。</p>
+<p class="self-check"><strong>自查：</strong>① 终值检验：\(c(\infty) = 1\)，而 \(M(0) = \dfrac{36}{\sqrt{16 \times 81}} = \dfrac{36}{36} = 1\)，\(\alpha(0) = 0^\circ\)，完全一致！② 初值检验：\(c(0) = 1 - 1.8 + 0.8 = 0\)，分子 \(s^2\) 与 \(s\) 项刚好全抵消，说明通分绝对无误！③ 在 \(\omega = 6 = \sqrt{4\times 9}\) 时，两反正切互为余角（因为 \(1.5 \times \frac{2}{3} = 1\)），相加恰好 \(-90^\circ\)，说明相频符号绝对正确。</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：若题干改成“已知单位<strong>脉冲</strong>响应 \(g(t)\)，求频率特性”，此时 \(R(s) = 1\)，不用再乘 \(s\)，直接 \(\Phi(s) = \mathscr{L}[g(t)]\)；若题干改成“已知 \(c(t)\) 是幅值为 2 的阶跃响应”，则 \(R(s) = \dfrac{2}{s}\)，记得除以 2！</p>
+<p>---</p>
+<h3 id="kp-1-2">1.2 奈氏图手绘四步法 + 积分环节（0/I/II 型）顺时针补大圆弧法则</h3>
+<p><strong>一句话</strong>：把 \(\omega\) 从 \(0^+\) 拨到 \(+\infty\)，画出复平面上 \(G(\mathrm{j}\omega)\) 的轨迹，遇到原点极点就顺时针补大圆弧封口。</p>
+<p><strong>定义与公式</strong>：</p>
+<h4>（1）奈氏图（开环幅相特性曲线）手绘四步法</h4>
+<p>对任意开环传函 \(G(s)H(s)\)，只画 \(\omega: 0^+ \to +\infty\) 这半支曲线即可（负频支与之关于实轴对称）：</p>
+<ol class="list-tight"><li><strong>找起点（\(\omega = 0^+\)）</strong>：先提出积分环节写成标准型 \(G(s)H(s) = \dfrac{K}{s^\nu} G_1(s)\)（\(G_1(0)\) 有限非零），计算 \(A(0_+)\)、\(\varphi(0_+)\)，<strong>特别对 I 型及以上系统必须先做有理化求实部渐近线</strong>，不要只写 \(-\mathrm{j}\infty\)。</li></ol>
+<ul class="list-tight"><li>例如 I 型 \(G(s) = \dfrac{K}{s(T_1s+1)(T_2s+1)}\)：小 \(\omega\) 时把分母乘开为 \(s\bigl[(1-T_1T_2\omega^2)+\mathrm{j}(T_1+T_2)\omega\bigr]\)，分子分母乘共轭得实部极限为 \(-K(T_1+T_2)\)，虚部为 \(-\infty\)。速记：<strong>I 型低频实部渐近线 \(= -K\sum T_{\text{分母}} + K\sum T_{\text{分子}}\)</strong>。</li></ul>
+<ol class="list-tight"><li><strong>找终点（\(\omega \to +\infty\)）</strong>：设分母阶次为 \(n\)、分子阶次为 \(m\)。只要 \(n &gt; m\)，曲线一定收缩到原点，切入角为：</li></ol>
+<div class="formula">\[
+\varphi(\infty) = -90^\circ \times (n - m)
+\]</div>
+<p>（仅限最小相位环节！若分母含右半平面极点 \(Ts-1\)，每个右极点使终点角再多 \(+180^\circ\)，请直接算极限复数验证。）</p>
+<ol class="list-tight"><li><strong>找与实轴、虚轴的交点</strong>：将 \(G(\mathrm{j}\omega) = U(\omega) + \mathrm{j}V(\omega)\) 拆开实部 \(U\) 与虚部 \(V\)：</li></ol>
+<ul class="list-tight"><li>令 \(\operatorname{Im} = V(\omega) = 0\)，解出<strong>穿越频率 \(\omega_x\)</strong>，代回实部得与实轴交点 \(G(\mathrm{j}\omega_x) = U(\omega_x)\)。</li><li>令 \(\operatorname{Re} = U(\omega) = 0\)，解出与虚轴交点（若有）。</li></ul>
+<ol class="list-tight"><li><strong>按型次 \(\nu\) 补画半径无穷大的虚圆弧</strong>：</li></ol>
+<p>为了避开虚轴上的原点极点 \(s = 0\)，我们在 \(s\) 平面右半边画一个半径无穷小的半圆 \(\Gamma_\varepsilon\)：\(s = \varepsilon\mathrm{e}^{\mathrm{j}\theta}\)，\(\theta\) 从 \(-90^\circ \to 0^\circ \to +90^\circ\)（逆时针绕过原点）。把它代入 \(G(s)H(s) \approx \dfrac{G_1(0)}{\varepsilon^\nu}\mathrm{e}^{-\mathrm{j}\nu\theta}\)：</p>
+<ul class="list-tight"><li><strong>上半段（\(\theta: 0^\circ \to +90^\circ\)，即趋向 \(\omega = 0^+\)）</strong>：幅值 \(\to \infty\)，相角从 \(\angle G_1(0)\) <strong>顺时针旋转</strong> \(\nu \times 90^\circ\) 抵达 \(\omega = 0^+\) 起点！</li><li><strong>与教材/习题解析的衔接（极其重要！）</strong>：由于画图时你手里先停在 \(\omega = 0^+\) 的起点上，所以<strong>从 \(\omega = 0^+\) 出发倒着往实轴画虚线时，画笔是逆时针转 \(\nu \times 90^\circ\)；但虚圆弧上的闭合方向箭头永远是从实轴出发、顺时针扫向 \(\omega = 0^+\)！</strong>（记牢这一句，看教材、看习题解析第三版、做考题都不会晕！）</li></ul>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">系统型别</th>
+<th>开环低频形式（设 \(G_1(0)=K&gt;0\)）</th>
+<th>\(\omega = 0^+\) 起点与象限</th>
+<th>虚圆弧补角（闭合方向顺时针扫向 \(\omega=0^+\)）</th>
+</tr></thead><tbody>
+<tr>
+<td class="num"><strong>0 型</strong>（\(\nu=0\)）</td>
+<td>\(K\)</td>
+<td>有限点 \((K,\mathrm{j}0)\)，正实轴</td>
+<td><strong>无需补弧</strong>（\(0^\circ\)）</td>
+</tr>
+<tr>
+<td class="num"><strong>I 型</strong>（\(\nu=1\)）</td>
+<td>\(\dfrac{K}{s}\)</td>
+<td>\(\infty\angle -90^\circ\)（负虚轴趋向，通常在第三象限）</td>
+<td>补 \(\mathbf{90^\circ}\) 大圆弧（\(0^\circ \xrightarrow{\text{顺}} -90^\circ\)）</td>
+</tr>
+<tr>
+<td class="num"><strong>II 型</strong>（\(\nu=2\)）</td>
+<td>\(\dfrac{K}{s^2}\)</td>
+<td>\(\infty\angle -180^\circ\)（负实轴附近）</td>
+<td>补 \(\mathbf{180^\circ}\) 大圆弧（\(0^\circ \xrightarrow{\text{顺}} -90^\circ \xrightarrow{\text{顺}} -180^\circ\)）</td>
+</tr>
+<tr>
+<td class="num"><strong>III 型</strong>（\(\nu=3\)）</td>
+<td>\(\dfrac{K}{s^3}\)</td>
+<td>\(\infty\angle -270^\circ\)（即 \(+90^\circ\) 正虚轴附近）</td>
+<td>补 \(\mathbf{270^\circ}\) 大圆弧（\(0^\circ \xrightarrow{\text{顺}} -180^\circ \xrightarrow{\text{顺}} -270^\circ\)）</td>
+</tr>
+</tbody></table></div>
+<figure class="figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="svg1-title svg1-desc">
+    <title id="svg1-title">图1 0/I/II 型奈氏图起点象限与顺时针补大圆弧方向图</title>
+    <desc id="svg1-desc">三栏对比展示 0 型系统有限起点无需补弧、I 型系统从 0 度顺时针补 90 度大圆弧至 -90 度、II 型系统从 0 度顺时针补 180 度大圆弧至 -180 度，并用实心曲线与虚线圆弧标注闭合箭头方向。</desc>
+    <defs>
+      <marker id="arr-olive-1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <polygon points="0 0, 7 3.5, 0 7" fill="#4E5739"/>
+      </marker>
+      <marker id="arr-terra-1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <polygon points="0 0, 7 3.5, 0 7" fill="#A36552"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="720" height="260" fill="#FCFBF7" rx="6"/>
+    <!-- Panel 1: Type 0 -->
+    <g transform="translate(12,12)">
+      <rect x="0" y="0" width="224" height="236" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="112" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#2C3027">0 型（ν = 0）无需补弧</text>
+      <!-- axes -->
+      <line x1="20" y1="126" x2="206" y2="126" stroke="#6D7161" stroke-width="1.2"/>
+      <line x1="112" y1="42" x2="112" y2="210" stroke="#6D7161" stroke-width="1.2"/>
+      <text x="200" y="120" text-anchor="end" font-size="12" fill="#6D7161">Re</text>
+      <text x="118" y="52" font-size="12" fill="#6D7161">Im</text>
+      <!-- curve: starts at (K,0) in +Re, goes through Q4 -> Q3 -> origin -->
+      <path d="M 184 126 C 184 176, 130 198, 88 182 C 56 170, 56 138, 72 126 C 84 117, 102 120, 111 125" fill="none" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr-olive-1)"/>
+      <circle cx="184" cy="126" r="4" fill="#7B6843"/>
+      <text x="178" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#7B6843">(K, j0)</text>
+      <text x="150" y="198" text-anchor="middle" font-size="12" fill="#4E5739">ω: 0⁺ → ∞</text>
+      <text x="112" y="226" text-anchor="middle" font-size="12" fill="#2C3027">起点在正实轴，无虚圆弧</text>
+    </g>
+    <!-- Panel 2: Type I -->
+    <g transform="translate(248,12)">
+      <rect x="0" y="0" width="224" height="236" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="112" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#2C3027">I 型（ν = 1）补 90° 大圆弧</text>
+      <line x1="20" y1="120" x2="206" y2="120" stroke="#6D7161" stroke-width="1.2"/>
+      <line x1="112" y1="42" x2="112" y2="210" stroke="#6D7161" stroke-width="1.2"/>
+      <text x="200" y="114" text-anchor="end" font-size="12" fill="#6D7161">Re</text>
+      <text x="118" y="52" font-size="12" fill="#6D7161">Im</text>
+      <!-- dashed infinite arc from theta=0 (190,120) clockwise to 90 deg down (112,198) -->
+      <path d="M 190 120 A 78 78 0 0 1 112 198" fill="none" stroke="#A36552" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr-terra-1)"/>
+      <text x="176" y="176" font-size="12" font-weight="bold" fill="#A36552">顺时针 90°</text>
+      <circle cx="190" cy="120" r="3.5" fill="#A36552"/>
+      <text x="180" y="106" text-anchor="middle" font-size="12" fill="#A36552">θ=0°</text>
+      <!-- vertical asymptote line at Re=-KT -->
+      <line x1="80" y1="120" x2="80" y2="204" stroke="#7B6843" stroke-width="1" stroke-dasharray="3,3"/>
+      <!-- real curve from (-KT, -inf) upward through Q3 -> crosses neg real -> Q2 -> origin -->
+      <path d="M 80 198 C 80 156, 70 130, 82 114 C 92 102, 108 108, 111 119" fill="none" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr-olive-1)"/>
+      <text x="64" y="196" text-anchor="end" font-size="12" fill="#4E5739">ω=0⁺</text>
+      <text x="48" y="160" text-anchor="middle" font-size="12" fill="#7B6843">渐近线</text>
+      <text x="112" y="226" text-anchor="middle" font-size="12" fill="#2C3027">箭头从 θ=0° 顺时针扫向 ω=0⁺</text>
+    </g>
+    <!-- Panel 3: Type II -->
+    <g transform="translate(484,12)">
+      <rect x="0" y="0" width="224" height="236" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="112" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#2C3027">II 型（ν = 2）补 180° 大圆弧</text>
+      <line x1="20" y1="120" x2="206" y2="120" stroke="#6D7161" stroke-width="1.2"/>
+      <line x1="112" y1="42" x2="112" y2="210" stroke="#6D7161" stroke-width="1.2"/>
+      <text x="200" y="114" text-anchor="end" font-size="12" fill="#6D7161">Re</text>
+      <text x="118" y="52" font-size="12" fill="#6D7161">Im</text>
+      <!-- dashed semicircle clockwise from (190,120) through bottom (112,198) to (34,120) -->
+      <path d="M 190 120 A 78 78 0 0 1 112 198 A 78 78 0 0 1 34 120" fill="none" stroke="#A36552" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr-terra-1)"/>
+      <text x="148" y="196" font-size="12" font-weight="bold" fill="#A36552">顺时针 180°</text>
+      <circle cx="190" cy="120" r="3.5" fill="#A36552"/>
+      <text x="180" y="106" text-anchor="middle" font-size="12" fill="#A36552">θ=0°</text>
+      <!-- typical K/(s^2(Ts+1)) curve starts in Q2 (-inf, +small), goes to origin -->
+      <path d="M 38 112 C 48 80, 92 78, 111 119" fill="none" stroke="#4E5739" stroke-width="2.4" marker-end="url(#arr-olive-1)"/>
+      <text x="48" y="76" text-anchor="middle" font-size="12" fill="#4E5739">ω=0⁺</text>
+      <circle cx="34" cy="120" r="3.5" fill="#7B6843"/>
+      <text x="112" y="226" text-anchor="middle" font-size="12" fill="#2C3027">补弧抵负实轴左侧，计负穿越</text>
+    </g>
+  </svg>
+  <figcaption><strong>图 1｜0/I/II 型奈氏图起点象限与顺时针补大圆弧方向图</strong> 闭合方向箭头统一沿 \(\Gamma_s\) 从 \(\theta=0^\circ\) 顺时针扫向 \(\omega=0^+\)；若从 \(\omega=0^+\) 倒退回画虚弧则为逆时针方向。</figcaption>
+</figure>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li>给出开环传函（常含积分环节 \(1/s^\nu\) 或右半平面极点 \(1/(Ts-1)\)），要求补全奈氏图并判别闭环稳定性及正实部闭环极点数 \(Z\)。</li><li>得分细则：写出 \(P\)（不含虚轴极点）（2 分）、说明 \(\nu\) 与补弧角度/方向（2 分）、正确标出 \(N_+\) 与 \(N_-\)（含半次穿越）（4 分）、正确代入 \(Z = P - 2(N_+ - N_-)\) 并给出稳定结论（4 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：</span></div>
+<div class="mother-body">
+<p>来源：教材课后题 5-14（精选典型 4 小题，已对照《自动控制原理习题解析（第三版）》）</p>
+<p><strong>题目：</strong>已知以下 4 个系统开环传递函数（参数 \(K, T, T_1, T_2 &gt; 0\)），试用奈氏判据判定各自闭环稳定性，若不稳定，确定 \(s\) 右半平面闭环极点数 \(Z\)：</p>
+<ul class="list-tight"><li>(a)（原题 <code>(2)</code>）\(G(s) = \dfrac{K}{s(T_1s+1)(T_2s+1)}\)（按题 5-14 附图 5-63(b) 所示，增益 \(K\) 较小，曲线与负实轴交点在 \((-1,\mathrm{j}0)\) 右侧）</li><li>(b)（原题 <code>(3)</code>）\(G(s) = \dfrac{K}{s^2(Ts+1)}\)</li><li>(c)（原题 <code>(4)</code>）\(G(s) = \dfrac{K(T_1s+1)}{s^2(T_2s+1)}\)（按题 5-14 附图 5-63(d) 所示，\(T_1 &gt; T_2\)）</li><li>(d)（原题 <code>(10)</code>）\(G(s) = \dfrac{K}{s(Ts-1)}\)</li></ul>
+<p><strong>思路：</strong>每小题统一走“四步判稳模板”：① 先数开环右半平面极点数 \(P\)（记住 \(s=0\) 在虚轴上，<strong>不算进 \(P\)</strong>！）；② 看积分阶次 \(\nu\) 决定补多少度虚圆弧；③ 看 \(\omega = 0^+\) 起点象限和曲线经过负实轴 \((-\infty, -1)\) 的方向，数清 \(N_+\) 和 \(N_-\)；④ 套用 \(Z = P - 2(N_+ - N_-)\)。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<p><strong>(a) \(G(s) = \dfrac{K}{s(T_1s+1)(T_2s+1)}\)</strong>（增益较小情形）</p>
+<ol class="steps"><li>开环极点为 \(0, -1/T_1, -1/T_2\)，无右半平面极点，故 \(P = 0\)。</li><li>因 \(\nu = 1\)，从 \(\theta = 0^\circ\) 顺时针补作 \(90^\circ\) 无穷大虚圆弧至 \(\omega = 0^+\)（等价于从 \(\omega = 0^+\) 起逆时针补作 \(90^\circ\) 虚圆弧）。</li><li>起点 \(\varphi(0_+) = -90^\circ\)、实部渐近线为 \(-K(T_1+T_2)\)，曲线从第三象限上升并穿过负实轴。因题给曲线与负实轴交点位于 \((-1,\mathrm{j}0)\) 的<strong>右侧</strong>，即未穿过 \((-\infty,-1)\) 段，故 \(N_+ = 0, N_- = 0\)。</li><li>\(N = N_+ - N_- = 0\)，\(Z = P - 2N = 0 - 0 = 0\)。<strong>结论：闭环稳定。</strong> （补充提示：若 \(K\) 增大使交点跑到 \((-1,\mathrm{j}0)\) 左侧，则从下向上负穿越 1 次，\(N_-=1, Z=2\)，变不稳定——这正是下节母题 5-16 要算的临界值！）</li></ol>
+<p><strong>(b) \(G(s) = \dfrac{K}{s^2(Ts+1)}\)</strong></p>
+<ol class="steps"><li>开环极点为 \(0, 0, -1/T\)，无右半平面极点，故 \(P = 0\)。</li><li>因 \(\nu = 2\)，闭合方向从 \(\theta = 0^\circ\) 顺时针补作 \(180^\circ\) 无穷大虚圆弧至 \(\omega = 0^+\)（从 \(\omega = 0^+\) 起逆时针补作 \(180^\circ\) 虚圆弧）。</li><li>令 \(s = \mathrm{j}\omega\) 检查象限：
+<div class="formula">\[
+G(\mathrm{j}\omega) = \frac{K}{-\omega^2(1 + \mathrm{j}T\omega)} = \frac{-K(1 - \mathrm{j}T\omega)}{\omega^2(1 + T^2\omega^2)} = -\frac{K}{\omega^2(1+T^2\omega^2)} + \mathrm{j}\frac{KT}{\omega(1+T^2\omega^2)}
+\]</div> 对<strong>任意</strong> \(\omega &gt; 0\)，实部永远 \(&lt; 0\)、虚部永远 \(&gt; 0\)，所以整条 \(\omega \in (0^+, +\infty)\) 曲线全部落在<strong>第二象限</strong>并缩向原点 \(0\angle +90^\circ\)！</li><li>看负实轴 \((-\infty, -1)\) 上的穿越：虚圆弧沿顺时针从 \(\theta=0^\circ\)（正实轴）→ \(-90^\circ\)（负虚轴）→ 第三象限从<strong>下往上</strong>抵达负实轴无穷远（计半次负穿越），接着 \(\omega = 0^+\) 从负实轴无穷远<strong>向上</strong>进入第二象限（再计半次负穿越）。合并起来就是<strong>一次完整负穿越</strong>：\(N_- = 1, N_+ = 0\)。</li><li>\(N = N_+ - N_- = -1\)，\(Z = P - 2N = 0 - 2(-1) = 2\)。<strong>结论：闭环不稳定，有 2 个正实部闭环极点。</strong>（无论 \(K, T &gt; 0\) 取何值都如此，称为结构不稳定系统。）</li></ol>
+<p><strong>(c) \(G(s) = \dfrac{K(T_1s+1)}{s^2(T_2s+1)}\)（\(T_1 &gt; T_2\)）</strong></p>
+<ol class="steps"><li>开环极点为 \(0, 0, -1/T_2\)，故 \(P = 0\)。</li><li>因 \(\nu = 2\)，从 \(\theta = 0^\circ\) 顺时针补作 \(180^\circ\) 无穷大虚圆弧至 \(\omega = 0^+\)（从 \(\omega = 0^+\) 起逆时针补作 \(180^\circ\)）。</li><li>分离实虚部检查象限：
+<div class="formula">\[
+G(\mathrm{j}\omega) = \frac{K(1 + \mathrm{j}T_1\omega)(1 - \mathrm{j}T_2\omega)}{-\omega^2(1 + T_2^2\omega^2)} = -\frac{K(1 + T_1T_2\omega^2)}{\omega^2(1+T_2^2\omega^2)} - \mathrm{j}\frac{K(T_1 - T_2)}{\omega(1+T_2^2\omega^2)}
+\]</div> 因为 \(T_1 &gt; T_2\)，对任意 \(\omega &gt; 0\)，实部永远 \(&lt; 0\)、虚部永远 \(&lt; 0\)！整条实曲线全部待在<strong>第三象限</strong>（负实轴<strong>下方</strong>），既没有从下往上穿过负实轴，也没有离开负实轴向上。</li><li>补作的虚圆弧沿顺时针从 \(\theta = 0^\circ\)（正实轴）→ \(-90^\circ\)（负虚轴）→ \(-180^\circ\)（负实轴<strong>下方</strong>）刚好对接第三象限的 \(\omega = 0^+\) 起点，<strong>全程都在下半平面，一次也没有穿越负实轴！</strong> 故 \(N_+ = 0, N_- = 0\)。</li><li>\(N = 0\)，\(Z = P - 2N = 0\)。<strong>结论：闭环稳定。</strong></li></ol>
+<p><strong>(d) \(G(s) = \dfrac{K}{s(Ts-1)}\)</strong></p>
+<ol class="steps"><li>开环极点为 \(s_1 = 0\)（虚轴上，不计入 \(P\)）和 \(s_2 = +\dfrac{1}{T} &gt; 0\)（右半平面），故 <strong>\(P = 1\)</strong>。</li><li>因 \(\nu = 1\)，在原点附近取 \(s = \varepsilon\mathrm{e}^{\mathrm{j}\theta}\)（\(\theta: 0^\circ \to +90^\circ\)），此时 \(G_1(0) = \dfrac{K}{-1} = -K = K\angle 180^\circ\)。因此虚圆弧从 \(\theta = 0^\circ\)（\(\varphi = 180^\circ\)，负实轴无穷远，在 \((-1,\mathrm{j}0)\) 左侧）出发，顺时针扫过 \(90^\circ\)（\(180^\circ \to +90^\circ\)，经过第二象限）抵达 \(\omega = 0^+\)。</li><li>检查实曲线象限：
+<div class="formula">\[
+G(\mathrm{j}\omega) = \frac{K}{\mathrm{j}\omega(-1 + \mathrm{j}T\omega)} = \frac{K}{-T\omega^2 - \mathrm{j}\omega} = -\frac{KT}{1 + T^2\omega^2} + \mathrm{j}\frac{K}{\omega(1 + T^2\omega^2)}
+\]</div> 对任意 \(\omega &gt; 0\)，实部永远 \(&lt; 0\)、虚部永远 \(&gt; 0\)，整条实曲线停在<strong>第二象限</strong>，终点缩向原点 \(0\angle +180^\circ\)（在 \((-1,\mathrm{j}0)\) 右侧）。</li><li>数穿越：只有虚圆弧起点 \(\theta = 0^\circ\) 处，曲线从负实轴左侧 \((-\infty, -1)\) <strong>向上</strong>离开进入第二象限，贡献<strong>半次负穿越</strong>：\(N_- = \dfrac{1}{2}, N_+ = 0\)。</li><li>代入判据：\(N = N_+ - N_- = -\dfrac{1}{2}\)，\(Z = P - 2N = 1 - 2\times\left(-\dfrac{1}{2}\right) = 2\)。<strong>结论：闭环不稳定，有 2 个正实部闭环极点。</strong></li></ol>
+<p class="score-point"><strong>得分点：</strong>每个小题准确给出 \(P\)、补弧角度、\(N_+\) 与 \(N_-\)、\(Z\) 值及稳定结论，各占 3 分（共 12 分）。</p>
+<p class="self-check"><strong>自查：</strong>用闭环特征方程直接验证！以 (b) 取 \(K=1, T=1\) 为例，\(s^3 + s^2 + 1 = 0\)，劳斯表首列为 \(1, 1, \text{缺失项}\)，展开求根为 \(-1.4656\) 与 \(+0.2328 \pm \mathrm{j}0.7926\)，确实 2 个右半平面极点（\(Z=2\)）；以 (d) 为例，闭环特征方程 \(Ts^2 - s + K = 0\)，一次项系数为负且 \(T, K &gt; 0\)，两根实部之和为 \(+1/T &gt; 0\)、积为 \(K/T &gt; 0\)，必有 <strong>2 个右半平面根</strong>（\(Z=2\)），与奈氏判据 100% 吻合！</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果遇到题 <code>5-14(8)</code> \(G(s) = \dfrac{K}{Ts-1}\)（0 型但 \(P=1\)），\(\omega = 0\) 时起点在 \((-K, \mathrm{j}0)\)：若 \(K &gt; 1\)，起点在 \((-1,\mathrm{j}0)\) 左侧，曲线沿下半平面进入原点，属于<strong>从上向下起于</strong>? 不，从负实轴<strong>向下</strong>进入第四/三象限吗？看虚部：\(\dfrac{K}{-1+\mathrm{j}T\omega} = \dfrac{-K(1+\mathrm{j}T\omega)}{1+T^2\omega^2}\)，虚部 \(&lt; 0\)（第三象限），按 \(\omega=0^-\) 到 \(0^+\) 是穿过 \((-K,0)\) 从<strong>上往下</strong>（正穿越半次 \(N_+ = 1/2\)），故 \(Z = 1 - 2(1/2) = 0\)（稳定）！若 \(K &lt; 1\)，起点在 \((-1,\mathrm{j}0)\) 右侧，\(N=0, Z=1\)（不稳定）！考试遇到含右极点传函，一定要老老实实分离实虚部确认上下象限。</p>
+<p>---</p>
+<h3 id="kp-1-3">1.3 奈氏判据 \(Z = P - R = P - 2(N_+ - N_-)\) 与逆用求稳定 \(K\) 范围</h3>
+<p><strong>一句话</strong>：闭环不稳定极点数 = 开环不稳定极点数 − 半闭合曲线逆时针包围临界点 \((-1,\mathrm{j}0)\) 的圈数。</p>
+<p><strong>定义与公式</strong>：</p>
+<p>这里直接把课堂重点图中的<strong>奈奎斯特稳定判据及“四连问”</strong>全部打通（背熟下面四点就是简答 Q9 + Q10 的满分框架）：</p>
+<aside class="callout memo">
+<p><span class="callout-label">必背</span><strong>奈奎斯特稳定判据完整表述</strong>：反馈控制系统稳定的充分必要条件是，开环半闭合曲线 \(\Gamma_{GH}\) <strong>不穿过</strong> \((-1,\mathrm{j}0)\) 点，且<strong>逆时针</strong>包围临界点 \((-1,\mathrm{j}0)\) 的圈数 \(R\) 等于开环传递函数位于 \(s\) 右半平面的极点数 \(P\)。即：</p>
+<div class="formula">\[
+Z = P - R = P - 2(N_+ - N_-) = 0
+\]</div>
+</aside>
+<p><strong>四连问逐个拆解</strong>：</p>
+<ol class="list-tight"><li><strong>何谓半闭合曲线 \(\Gamma_{GH}\)？</strong> 由两部分组成：① 当 \(\omega\) 从 \(0^+\) 变到 \(+\infty\) 时对应的开环幅相特性曲线 \(G(\mathrm{j}\omega)H(\mathrm{j}\omega)\)；② 当开环传函在虚轴上有极点（如积分环节 \(1/s^\nu\) 或等幅振荡环节）时，在 \(s\) 平面右半边用无穷小半圆绕开虚轴极点所映射出的<strong>半径无穷大的虚线圆弧</strong>。</li><li><strong>如何计算逆时针包围临界点 \((-1,\mathrm{j}0)\) 的圈数 \(R\)？</strong> 只需看 \(\Gamma_{GH}\) 穿越 \((-1,\mathrm{j}0)\) <strong>左侧负实轴 \((-\infty, -1)\)</strong> 的次数！按胡寿松教材统一约定：</li></ol>
+<ul class="list-tight"><li><strong>正穿越（\(N_+\)）</strong>：沿频率增大方向，\(\Gamma_{GH}\) 由<strong>上向下</strong>穿越 \((-\infty, -1)\) 一次，计 \(+1\)（若从上方止于或起于 \((-\infty, -1)\)，为半次正穿越，计 \(+\dfrac{1}{2}\)）。</li><li><strong>负穿越（\(N_-\)）</strong>：沿频率增大方向，\(\Gamma_{GH}\) 由<strong>下向上</strong>穿越 \((-\infty, -1)\) 一次，计 \(+1\)（若从下方止于或起于 \((-\infty, -1)\)，为半次负穿越，计 \(+\dfrac{1}{2}\)）。</li><li>总圈数：<strong>\(R = 2N = 2(N_+ - N_-)\)</strong>（乘 2 是因为半闭合曲线只画了正频上半支，负频下半支对称再贡献一倍穿越）。</li></ul>
+<ol class="list-tight"><li><strong>闭环正实部极点数 \(Z\) 如何计算？</strong> \(Z = P - R = P - 2(N_+ - N_-)\)。其中 \(P\) 为开环传函在 \(s\) <strong>开右半平面</strong>（\(\operatorname{Re} s &gt; 0\)，不含虚轴）的极点数；\(Z = 0\) 闭环稳定，\(Z &gt; 0\) 闭环不稳定（有 \(Z\) 个不稳定极点）。</li><li><strong>为什么 \((-1,\mathrm{j}0)\) 是临界点？</strong> 闭环特征方程是 \(F(s) = 1 + G(s)H(s) = 0\)，等价于 \(G(s)H(s) = -1 + \mathrm{j}0\)。因此 \(F(s)\) 包围原点 \((0,\mathrm{j}0)\) 就等价于 \(G(s)H(s)\) 包围 \((-1,\mathrm{j}0)\)；一旦 \(\Gamma_{GH}\) 刚好穿过 \((-1,\mathrm{j}0)\)，就说明存在某个 \(\omega\) 使 \(1 + G(\mathrm{j}\omega)H(\mathrm{j}\omega) = 0\)，即闭环极点落在虚轴上，系统处于<strong>临界稳定</strong>状态！</li></ol>
+<figure class="figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-labelledby="svg2-title svg2-desc">
+    <title id="svg2-title">图2 正穿越 / 负穿越 / 半次穿越判别图</title>
+    <desc id="svg2-desc">四格示意图展示在临界点 (-1,j0) 左侧负实轴 (-∞,-1) 上的四种穿越情况：上向下完整正穿越 N+=1、下向上完整负穿越 N-=1、半次正穿越 N+=1/2、半次负穿越 N-=1/2。</desc>
+    <defs>
+      <marker id="arr-ok-2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <polygon points="0 0, 7 3.5, 0 7" fill="#4E5739"/>
+      </marker>
+      <marker id="arr-bad-2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <polygon points="0 0, 7 3.5, 0 7" fill="#A36552"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="720" height="220" fill="#FCFBF7" rx="6"/>
+    <!-- Cell 1: Full positive crossing -->
+    <g transform="translate(10,12)">
+      <rect x="0" y="0" width="167" height="196" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="83" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#2C3027">正穿越（N₊ = 1）</text>
+      <line x1="16" y1="106" x2="122" y2="106" stroke="#A36552" stroke-width="3.2"/>
+      <line x1="122" y1="106" x2="152" y2="106" stroke="#6D7161" stroke-width="1.2"/>
+      <circle cx="122" cy="106" r="4" fill="#A36552"/>
+      <text x="126" y="94" text-anchor="middle" font-size="12" fill="#A36552">(-1,j0)</text>
+      <path d="M 64 52 C 64 82, 64 128, 64 156" fill="none" stroke="#4E5739" stroke-width="2.6" marker-end="url(#arr-ok-2)"/>
+      <text x="82" y="64" font-size="12" fill="#4E5739">上 → 下</text>
+      <text x="83" y="180" text-anchor="middle" font-size="12" fill="#2C3027">贡献 R = +2</text>
+    </g>
+    <!-- Cell 2: Full negative crossing -->
+    <g transform="translate(187,12)">
+      <rect x="0" y="0" width="167" height="196" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="83" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#2C3027">负穿越（N₋ = 1）</text>
+      <line x1="16" y1="106" x2="122" y2="106" stroke="#A36552" stroke-width="3.2"/>
+      <line x1="122" y1="106" x2="152" y2="106" stroke="#6D7161" stroke-width="1.2"/>
+      <circle cx="122" cy="106" r="4" fill="#A36552"/>
+      <text x="126" y="94" text-anchor="middle" font-size="12" fill="#A36552">(-1,j0)</text>
+      <path d="M 64 158 C 64 128, 64 82, 64 54" fill="none" stroke="#A36552" stroke-width="2.6" marker-end="url(#arr-bad-2)"/>
+      <text x="82" y="150" font-size="12" fill="#A36552">下 → 上</text>
+      <text x="83" y="180" text-anchor="middle" font-size="12" fill="#2C3027">贡献 R = −2</text>
+    </g>
+    <!-- Cell 3: Half positive crossing -->
+    <g transform="translate(364,12)">
+      <rect x="0" y="0" width="167" height="196" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="83" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#2C3027">半次正穿越（N₊ = 1/2）</text>
+      <line x1="16" y1="106" x2="122" y2="106" stroke="#A36552" stroke-width="3.2"/>
+      <line x1="122" y1="106" x2="152" y2="106" stroke="#6D7161" stroke-width="1.2"/>
+      <circle cx="122" cy="106" r="4" fill="#A36552"/>
+      <text x="126" y="94" text-anchor="middle" font-size="12" fill="#A36552">(-1,j0)</text>
+      <path d="M 64 52 C 64 74, 64 90, 64 103" fill="none" stroke="#4E5739" stroke-width="2.6" marker-end="url(#arr-ok-2)"/>
+      <circle cx="64" cy="106" r="3.5" fill="#7B6843"/>
+      <text x="83" y="142" text-anchor="middle" font-size="12" fill="#4E5739">上向下止于/起于实轴</text>
+      <text x="83" y="180" text-anchor="middle" font-size="12" fill="#2C3027">贡献 R = +1</text>
+    </g>
+    <!-- Cell 4: Half negative crossing -->
+    <g transform="translate(541,12)">
+      <rect x="0" y="0" width="167" height="196" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="83" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#2C3027">半次负穿越（N₋ = 1/2）</text>
+      <line x1="16" y1="106" x2="122" y2="106" stroke="#A36552" stroke-width="3.2"/>
+      <line x1="122" y1="106" x2="152" y2="106" stroke="#6D7161" stroke-width="1.2"/>
+      <circle cx="122" cy="106" r="4" fill="#A36552"/>
+      <text x="126" y="94" text-anchor="middle" font-size="12" fill="#A36552">(-1,j0)</text>
+      <path d="M 64 106 C 64 88, 64 70, 64 54" fill="none" stroke="#A36552" stroke-width="2.6" marker-end="url(#arr-bad-2)"/>
+      <circle cx="64" cy="106" r="3.5" fill="#7B6843"/>
+      <text x="83" y="142" text-anchor="middle" font-size="12" fill="#A36552">下向上起于/止于实轴</text>
+      <text x="83" y="180" text-anchor="middle" font-size="12" fill="#2C3027">贡献 R = −1</text>
+    </g>
+  </svg>
+  <figcaption><strong>图 2｜正穿越 / 负穿越 / 半次穿越判别图</strong> 仅统计加粗陶土色线段 \((-\infty, -1)\) 上的穿越；落在 \((-1, +\infty)\) 一侧的交点一律计 0 次！</figcaption>
+</figure>
+<p><strong>奈氏判据逆用求稳定参数 \(K\) / \(T\) 范围——标准五步法</strong>：</p>
+<ol class="list-tight"><li>把 \(G(\mathrm{j}\omega)\) 分母有理化，写成实部 \(U(\omega)\) + \(\mathrm{j}\times\) 虚部 \(V(\omega)\)。</li><li>令 \(V(\omega) = 0\)（且 \(\omega &gt; 0\)），解出穿越频率 \(\omega_x\)。</li><li>把 \(\omega_x\) 代入 \(U(\omega)\)，得到负实轴交点横坐标 \(G(\mathrm{j}\omega_x) = U(\omega_x)\)。</li><li>由开环极点确定 \(P\)，要使 \(Z = 0\) 必须有 \(N = P/2\)（当 \(P = 0\) 时即不包围 \((-1,\mathrm{j}0)\)，常为 \(U(\omega_x) &gt; -1\)）。</li><li>解不等式得到 \(K\) 或 \(T\) 的范围，并用<strong>劳斯判据</strong>做一次交叉核验！</li></ol>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li>大题最常考逆用求稳定 \(K\) 范围（如 <code>5-16</code>），常带多个小问分别固定 \(T\) 求 \(K\)、固定 \(K\) 求 \(T\)。</li><li>得分细则：正确分离实虚部（3 分）、求准 \(\omega_x\) 与 \(G(\mathrm{j}\omega_x)\)（4 分）、写出 \(P=0 \Rightarrow\) 不包围 \((-1,\mathrm{j}0)\) 即 \(G(\mathrm{j}\omega_x) &gt; -1\)（2 分）、解全三问不等式并注意 \(K&gt;0, T&gt;0\) 前提（3 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：</span></div>
+<div class="mother-body">
+<p>来源：教材课后题 5-16（已对照《自动控制原理习题解析（第三版）》）</p>
+<p><strong>题目：</strong>已知单位反馈系统开环传递函数</p>
+<div class="formula">\[
+G(s) = \frac{K}{s(Ts+1)(s+1)}, \qquad K, T &gt; 0
+\]</div>
+<p>试根据奈氏判据确定其闭环稳定条件： (1) \(T = 2\) 时，\(K\) 值的范围；(2) \(K = 10\) 时，\(T\) 值的范围；(3) \(K, T\) 值的关系范围。</p>
+<p><strong>思路：</strong>本题是标准 I 型三阶系统（\(P=0\)）。先用复数乘法展开分母，再同乘共轭拆出实部与虚部；令虚部等于 0 就能一眼解出 \(\omega_x\)；最后让交点待在 \((-1,\mathrm{j}0)\) 的右边（即横坐标 \(&gt; -1\)）即可。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<ol class="steps"><li>令 \(s = \mathrm{j}\omega\) 并展开分母（不跳步）：
+<div class="formula">\[
+\begin{aligned}
+\text{分母} &amp;= \mathrm{j}\omega(1 + \mathrm{j}T\omega)(1 + \mathrm{j}\omega) \\
+&amp;= \mathrm{j}\omega\bigl[(1 - T\omega^2) + \mathrm{j}(1 + T)\omega\bigr] \\
+&amp;= -(1 + T)\omega^2 + \mathrm{j}\omega(1 - T\omega^2)
+\end{aligned}
+\]</div></li><li>分子分母同乘共轭分母 \(-(1+T)\omega^2 - \mathrm{j}\omega(1-T\omega^2)\)（或直接按各因式共轭相乘，更不易错）：
+<div class="formula">\[
+\begin{aligned}
+G(\mathrm{j}\omega) &amp;= \frac{K(-\mathrm{j}\omega)(1 - \mathrm{j}T\omega)(1 - \mathrm{j}\omega)}{\omega^2(1 + T^2\omega^2)(1 + \omega^2)} \\
+&amp;= -\frac{K(1 + T)}{(1 + \omega^2)(1 + T^2\omega^2)} - \mathrm{j}\frac{K(1 - T\omega^2)}{\omega(1 + \omega^2)(1 + T^2\omega^2)}
+\end{aligned}
+\]</div></li><li>求起点、终点与补弧：</li></ol>
+<ul class="list-tight"><li>\(\omega = 0^+\) 时：\(G(\mathrm{j}0_+) = -K(1+T) - \mathrm{j}\infty\)（第三象限，补 \(90^\circ\) 无穷大虚圆弧）；</li><li>\(\omega \to +\infty\) 时：\(G(\mathrm{j}\infty) = 0\angle -270^\circ\)（从第二象限缩向原点）。</li></ul>
+<ol class="steps"><li>求与负实轴交点：令虚部 \(\operatorname{Im}[G(\mathrm{j}\omega)] = 0\)：
+<div class="formula">\[
+1 - T\omega_x^2 = 0 \implies \omega_x = \sqrt{\frac{1}{T}} = \frac{1}{\sqrt{T}}
+\]</div> 把 \(\omega_x^2 = \dfrac{1}{T}\) 代入实部表达式（分子分母逐项化简）：
+<div class="formula">\[
+G(\mathrm{j}\omega_x) = -\frac{K(1+T)}{\left(1 + \dfrac{1}{T}\right)\left(1 + T^2\cdot\dfrac{1}{T}\right)} = -\frac{K(1+T)}{\left(\dfrac{T+1}{T}\right)(1+T)} = -\frac{KT}{T+1}
+\]</div></li><li>应用奈氏判据：开环极点为 \(0, -1/T, -1\)，均不在开右半平面，故 \(P = 0\)。要使 \(Z = P - 2N = 0\)，必须 \(N = 0\)，即曲线与负实轴交点落在 \((-1,\mathrm{j}0)\) 的<strong>右侧</strong>：
+<div class="formula">\[
+-\frac{KT}{T+1} &gt; -1 \iff \frac{KT}{T+1} &lt; 1
+\]</div></li><li>分小问求解：</li></ol>
+<ul class="list-tight"><li><strong>(1) \(T = 2\) 时</strong>：\(-\dfrac{2K}{3} &gt; -1 \implies K &lt; 1.5\)，结合题设 \(K &gt; 0\)，得 <strong>\(0 &lt; K &lt; 1.5\)</strong>。</li><li><strong>(2) \(K = 10\) 时</strong>：\(-\dfrac{10T}{T+1} &gt; -1 \implies 10T &lt; T + 1 \implies 9T &lt; 1 \implies T &lt; \dfrac{1}{9}\)，结合 \(T &gt; 0\)，得 <strong>\(0 &lt; T &lt; \dfrac{1}{9}\)</strong>。</li><li><strong>(3) 一般 \(K, T\) 条件</strong>：由 \(KT &lt; T + 1\)，得 <strong>\(0 &lt; K &lt; 1 + \dfrac{1}{T}\)</strong>（等价于当 \(K &gt; 1\) 时 \(0 &lt; T &lt; \dfrac{1}{K-1}\)，当 \(0 &lt; K \leqslant 1\) 时任意 \(T &gt; 0\) 皆稳定）。</li></ul>
+<p class="score-point"><strong>得分点：</strong>分离实虚部（4 分）；解出 \(\omega_x = 1/\sqrt{T}\) 与 \(G(\mathrm{j}\omega_x) = -KT/(T+1)\)（3 分）；写出 \(P=0\) 与判据不等式（2 分）；正确写出 3 小问范围（3 分）。</p>
+<p><strong>自查（劳斯判据交叉验证）</strong>：闭环特征方程 \(Ts^3 + (T+1)s^2 + s + K = 0\)。劳斯表首列为 \(T\)、\(T+1\)、\(\dfrac{(T+1)\cdot 1 - TK}{T+1}\)、\(K\)。全正充要条件为 \(T+1 &gt; TK \iff KT &lt; T+1\)，与奈氏结果完全一致！再代一组数值验算：取 \(T=2, K=1\)，\(\omega_x = 1/\sqrt{2} \approx 0.7071\)，\(G(\mathrm{j}\omega_x) = -2/3 \approx -0.6667 &gt; -1\)（稳定）；取 \(T=2, K=2\)，\(G(\mathrm{j}\omega_x) = -4/3 \approx -1.3333 &lt; -1\)（不稳定）。</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果题干把单位反馈改成 \(H(s) \neq 1\)，求实虚部与交点的一定是<strong>开环传函乘积 \(G(\mathrm{j}\omega)H(\mathrm{j}\omega)\)</strong>，而不是单独的 \(G(\mathrm{j}\omega)\)！此外，当 \(K \leqslant 1\) 时，第 (3) 问中 \(T &gt; 0\) 恒满足 \(KT &lt; T+1\)，写清这个边界更严谨。</p>
+<p>---</p>
+<h3 id="kp-1-4">1.4 伯德图与奈氏图对应 + 5-4 稳定裕度 \(\gamma / h\)（必选知识点）</h3>
+<p><strong>一句话</strong>：伯德图就是把奈氏图“展开成两张横轴为对数频率的直方图”——单位圆拉平成 \(0\,\mathrm{dB}\) 线，负实轴拉平成 \(-180^\circ\) 线。</p>
+<p><strong>定义与公式</strong>：</p>
+<h4>（1）奈氏图 ↔ 伯德图（对数频率特性）一一对应关系</h4>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th>奈氏图（复平面）</th>
+<th>伯德图（半对数坐标）</th>
+<th>物理/判稳意义</th>
+</tr></thead><tbody>
+<tr>
+<td>单位圆 \(\lvert G(\mathrm{j}\omega)H(\mathrm{j}\omega)\rvert = 1\)</td>
+<td>零分贝线 \(L(\omega) = 0\,\mathrm{dB}\)</td>
+<td>交点频率均为<strong>截止频率 \(\omega_c\)</strong></td>
+</tr>
+<tr>
+<td>单位圆<strong>外</strong> \(\lvert G\rvert &gt; 1\)</td>
+<td>\(L(\omega) &gt; 0\,\mathrm{dB}\) 频段</td>
+<td>只有此频段内的穿越才计入 \(N_+, N_-\)</td>
+</tr>
+<tr>
+<td>单位圆<strong>内</strong> \(\lvert G\rvert &lt; 1\)</td>
+<td>\(L(\omega) &lt; 0\,\mathrm{dB}\) 频段</td>
+<td>对应的 \(-180^\circ\) 交点在 \((-1,\mathrm{j}0)\) 右侧，不计穿越</td>
+</tr>
+<tr>
+<td>负实轴 \(\varphi(\omega) = (2k+1)\pi\)</td>
+<td>水平线 \(\varphi(\omega) = -180^\circ\)（或 \(\pm 180^\circ\)）</td>
+<td>交点频率均为<strong>穿越频率 \(\omega_x\)</strong></td>
+</tr>
+<tr>
+<td>临界点 \((-1,\mathrm{j}0)\)</td>
+<td>同一频率 \(\omega\) 同时有 \(L(\omega)=0\,\mathrm{dB}\) 且 \(\varphi(\omega)=-180^\circ\)</td>
+<td>临界稳定标志（\(\gamma=0^\circ, h=1\)）</td>
+</tr>
+<tr>
+<td><strong>正穿越</strong>（上→下穿 \((-\infty,-1)\)）</td>
+<td>\(L(\omega)&gt;0\) 段，\(\varphi(\omega)\) <strong>下→上</strong>穿 \((2k+1)\pi\)</td>
+<td>记 \(N_+ = +1\)（方向恰好反转！）</td>
+</tr>
+<tr>
+<td><strong>负穿越</strong>（下→上穿 \((-\infty,-1)\)）</td>
+<td>\(L(\omega)&gt;0\) 段，\(\varphi(\omega)\) <strong>上→下</strong>穿 \((2k+1)\pi\)</td>
+<td>记 \(N_- = +1\)（低频补作的虚直线穿越皆为负穿越）</td>
+</tr>
+</tbody></table></div>
+<aside class="callout memo">
+<p><span class="callout-label">必背</span><strong>对数稳定判据</strong>：对于开环无右半平面极点（\(P = 0\)）的最小相位系统，在 \(L(\omega) &gt; 0\,\mathrm{dB}\)（即 \(\omega &lt; \omega_c\)）频段内，若相频曲线 \(\varphi(\omega)\) 穿越 \((2k+1)\pi\) 线的正穿越次数等于负穿越次数（\(N_+ = N_-\)，最常见情形是<strong>一次也不穿越</strong>），则闭环系统稳定。</p>
+</aside>
+<h4>（2）5-4 稳定裕度（相对稳定性指标）</h4>
+<p>仅仅知道“稳不稳定”还不够，工程上还要看奈氏曲线离临界点 \((-1,\mathrm{j}0)\) <strong>有多远</strong>（距离太近系统就会剧烈振荡、超调极大）：</p>
+<ol class="list-tight"><li><strong>相角裕度 \(\gamma\)</strong>：在截止频率 \(\omega_c\)（满足 \(\lvert G(\mathrm{j}\omega_c)H(\mathrm{j}\omega_c)\rvert = 1\)，即 \(L(\omega_c) = 0\,\mathrm{dB}\)）处：</li></ol>
+<div class="formula">\[
+\gamma = 180^\circ + \varphi(\omega_c) = 180^\circ + \angle\bigl[G(\mathrm{j}\omega_c)H(\mathrm{j}\omega_c)\bigr]
+\]</div>
+<p>物理含义：对于稳定系统，如果相频曲线再滞后 \(\gamma\) 度，系统就会撞上 \((-1,\mathrm{j}0)\) 变临界稳定。一般工程希望 \(\gamma \approx 30^\circ \sim 60^\circ\)。</p>
+<ol class="list-tight"><li><strong>幅值裕度 \(h\)</strong>：在穿越频率 \(\omega_x\)（满足 \(\varphi(\omega_x) = -180^\circ\)）处：</li></ol>
+<div class="formula">\[
+h = \frac{1}{\lvert G(\mathrm{j}\omega_x)H(\mathrm{j}\omega_x)\rvert}
+\]</div>
+<p>分贝（dB）形式：</p>
+<div class="formula">\[
+h(\mathrm{dB}) = 20\lg h = -20\lg\lvert G(\mathrm{j}\omega_x)H(\mathrm{j}\omega_x)\rvert = -L(\omega_x)
+\]</div>
+<p>物理含义：对于稳定系统，若开环增益再放大 \(h\) 倍（即伯德图幅频曲线整体上移 \(h(\mathrm{dB})\)），系统就会变临界稳定。一般工程希望 \(h(\mathrm{dB}) \geqslant 6\,\mathrm{dB}\)（即 \(h \geqslant 2\)）。</p>
+<ol class="list-tight"><li><strong>用稳定裕度判稳的条件</strong>：对于 <strong>\(P = 0\)</strong>（最小相位）且 \(\Gamma_{GH}\) 与单位圆、负实轴至多各有一个交点的系统：</li></ol>
+<div class="formula">\[
+\text{闭环稳定} \iff \gamma &gt; 0^\circ \;\text{且}\; h &gt; 1 \;\bigl(\text{即}\; h(\mathrm{dB}) &gt; 0\,\mathrm{dB}\bigr)
+\]</div>
+<p>注意：对于<strong>非最小相位不稳定开环系统</strong>（\(P &gt; 0\)），稳定时反而需要包围临界点，可能出现<strong>负的</strong> \(\gamma\) 和 \(h(\mathrm{dB})\)，不能死套“正裕度才稳定”！另外，一阶或理想二阶系统永不穿过负实轴，故 \(h = \infty\)。</p>
+<figure class="figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" aria-labelledby="svg3-title svg3-desc">
+    <title id="svg3-title">图3 奈氏图单位圆 ↔ 伯德图 0 dB / -180° 双图对应图</title>
+    <desc id="svg3-desc">左侧绘制奈氏图，包含单位圆、临界点 (-1,j0)、截止频率 ωc 对应的相角裕度 γ、穿越频率 ωx 对应的 -1/h；右侧上下绘制伯德图 L(ω) 与 φ(ω)，用竖直虚线对齐 ωc 与 ωx，直观呈现单位圆对应 0 dB、负实轴对应 -180°。</desc>
+    <defs>
+      <marker id="arr-olive-3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <polygon points="0 0, 6 3, 0 6" fill="#4E5739"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="720" height="290" fill="#FCFBF7" rx="6"/>
+    <!-- Left: Nyquist plot -->
+    <g transform="translate(14,14)">
+      <rect x="0" y="0" width="290" height="262" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="145" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#2C3027">奈氏图（复平面）</text>
+      <!-- axes -->
+      <line x1="20" y1="126" x2="268" y2="126" stroke="#6D7161" stroke-width="1.2"/>
+      <line x1="176" y1="42" x2="176" y2="236" stroke="#6D7161" stroke-width="1.2"/>
+      <text x="262" y="119" text-anchor="end" font-size="12" fill="#6D7161">Re</text>
+      <text x="182" y="54" font-size="12" fill="#6D7161">Im</text>
+      <!-- unit circle r=82 centered at (176,126) -->
+      <circle cx="176" cy="126" r="82" fill="none" stroke="#7B6843" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="234" y="64" font-size="12" fill="#7B6843">单位圆 |G|=1</text>
+      <!-- (-1, j0) at (94, 126) -->
+      <circle cx="94" cy="126" r="4.5" fill="#A36552"/>
+      <text x="72" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#A36552">(-1,j0)</text>
+      <!-- Nyquist curve (stable): enters from Q3 low, crosses unit circle at ωc=(-135 deg -> x=176-58=118, y=126+58=184), crosses neg real at -1/h (x=134, y=126), goes to origin -->
+      <path d="M 152 246 C 142 216, 130 202, 118 184 C 108 168, 112 138, 134 126 C 150 118, 166 121, 174 125" fill="none" stroke="#4E5739" stroke-width="2.6" marker-end="url(#arr-olive-3)"/>
+      <!-- ωc point & γ arc -->
+      <line x1="176" y1="126" x2="118" y2="184" stroke="#7B6843" stroke-width="1.3"/>
+      <circle cx="118" cy="184" r="4" fill="#4E5739"/>
+      <text x="98" y="196" text-anchor="end" font-size="12" font-weight="bold" fill="#4E5739">ωc</text>
+      <!-- arc showing gamma between -180 (left) and ray to wc -->
+      <path d="M 134 126 A 42 42 0 0 0 146 156" fill="none" stroke="#7B6843" stroke-width="2"/>
+      <text x="128" y="152" font-size="13" font-weight="bold" fill="#7B6843">γ</text>
+      <!-- ωx point (-1/h) -->
+      <circle cx="134" cy="126" r="3.8" fill="#4E5739"/>
+      <text x="134" y="113" text-anchor="middle" font-size="12" fill="#4E5739">ωx</text>
+      <text x="135" y="142" font-size="12" fill="#6D7161">−1/h</text>
+      <text x="145" y="254" text-anchor="middle" font-size="12" fill="#2C3027">稳定时：ωc 在左下方、ωx 在右侧</text>
+    </g>
+    <!-- Middle mapping arrow -->
+    <text x="322" y="148" text-anchor="middle" font-size="22" font-weight="bold" fill="#747C5A">↔</text>
+    <!-- Right: Bode plot -->
+    <g transform="translate(340,14)">
+      <rect x="0" y="0" width="366" height="262" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="183" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#2C3027">伯德图（对数频率特性 · 稳定系统）</text>
+      <!-- Upper subplot: L(ω) -->
+      <line x1="50" y1="84" x2="344" y2="84" stroke="#7B6843" stroke-width="1.6" stroke-dasharray="5,3"/>
+      <line x1="50" y1="42" x2="50" y2="128" stroke="#6D7161" stroke-width="1.2"/>
+      <text x="45" y="88" text-anchor="end" font-size="12" font-weight="bold" fill="#7B6843">0 dB</text>
+      <text x="45" y="54" text-anchor="end" font-size="12" fill="#6D7161">L(ω)</text>
+      <!-- L(ω) curve crossing 0dB at x=190 (ωc), at x=258 (ωx) below 0dB -->
+      <path d="M 60 50 L 140 66 L 240 100 L 336 126" fill="none" stroke="#4E5739" stroke-width="2.5"/>
+      <!-- Lower subplot: φ(ω) -->
+      <line x1="50" y1="204" x2="344" y2="204" stroke="#A36552" stroke-width="1.6" stroke-dasharray="5,3"/>
+      <line x1="50" y1="146" x2="50" y2="236" stroke="#6D7161" stroke-width="1.2"/>
+      <text x="45" y="208" text-anchor="end" font-size="12" font-weight="bold" fill="#A36552">−180°</text>
+      <text x="45" y="158" text-anchor="end" font-size="12" fill="#6D7161">φ(ω)</text>
+      <!-- φ(ω) curve: at ωc (x=190) y=180 (above -180 -> γ>0), crosses -180 at ωx (x=258) -->
+      <path d="M 60 156 C 120 158, 165 170, 196 181 C 228 193, 248 200, 266 208 C 296 220, 320 226, 338 228" fill="none" stroke="#4E5739" stroke-width="2.5"/>
+      <!-- Vertical align lines for ωc (x=190) and ωx (x=258) -->
+      <line x1="190" y1="84" x2="190" y2="236" stroke="#7B6843" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <line x1="258" y1="84" x2="258" y2="236" stroke="#A36552" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <!-- ωc dot & γ double arrow -->
+      <circle cx="190" cy="84" r="3.5" fill="#7B6843"/>
+      <text x="190" y="250" text-anchor="middle" font-size="12" font-weight="bold" fill="#7B6843">ωc</text>
+      <line x1="190" y1="181" x2="190" y2="202" stroke="#7B6843" stroke-width="2.6"/>
+      <text x="172" y="196" text-anchor="end" font-size="12" font-weight="bold" fill="#7B6843">γ &gt; 0°</text>
+      <!-- ωx dot & h(dB) vertical bar -->
+      <circle cx="258" cy="204" r="3.5" fill="#A36552"/>
+      <text x="258" y="250" text-anchor="middle" font-size="12" font-weight="bold" fill="#A36552">ωx</text>
+      <line x1="258" y1="86" x2="258" y2="106" stroke="#A36552" stroke-width="2.6"/>
+      <text x="266" y="99" font-size="12" font-weight="bold" fill="#A36552">h(dB) &gt; 0</text>
+      <text x="340" y="250" text-anchor="end" font-size="12" fill="#6D7161">lg ω</text>
+      <text x="115" y="79" font-size="12" fill="#4E5739">L &gt; 0 dB</text>
+    </g>
+  </svg>
+  <figcaption><strong>图 3｜奈氏图单位圆 ↔ 伯德图 0 dB / −180° 双图对应图</strong> 竖虚线对齐 \(\omega_c\) 与 \(\omega_x\)；最小相位系统稳态判据为 \(\omega_c &lt; \omega_x\)（即 \(\gamma &gt; 0^\circ\) 且 \(h(\mathrm{dB}) &gt; 0\)）。</figcaption>
+</figure>
+<p><strong>考法与得分点</strong>：</p>
+<ul class="list-tight"><li>考法 A（看图判稳，如 <code>5-17</code>/<code>5-18</code>）：给定最小相位系统伯德图或相频曲线，判断当前稳定性，并求改变增益 \(K\) 后使闭环稳定的 \(\omega_c\) 范围。</li><li>考法 B（裕度数值算，如教材 <code>例 5-12</code>）：给定开环传函，分别计算 \(\omega_x, h, h(\mathrm{dB})\) 与 \(\omega_c, \varphi(\omega_c), \gamma\) 并判稳。</li><li>得分细则：写出 \(L(\omega) &gt; 0\) 频段范围（2 分）、正确数出正负穿越（4 分）、准确列出 \(\omega_x/\omega_c\) 定义方程并算出 \(\gamma, h\)（4 分）、写明 \(P=0\) 判稳结论（2 分）。</li></ul>
+<article class="mother">
+<div class="mother-head"><span class="tag">母题</span><span class="source">来源：</span></div>
+<div class="mother-body">
+<p>来源：改编自教材课后题 5-18(1) 与教材例 5-12（已对照《自动控制原理习题解析（第三版）》）</p>
+<p><strong>题目：</strong></p>
+<ul class="list-tight"><li><strong>(A) 读图判稳</strong>：某最小相位系统（\(P=0\)）的开环对数相频曲线 \(\varphi(\omega)\) 从 \(0^\circ\) 出发，随频率增大先向下穿过 \(-180^\circ\)（交点 \(\omega_1\)），跌破 \(-180^\circ\) 后又回升穿过 \(-180^\circ\)（交点 \(\omega_2 &gt; \omega_1\)），此后一直位于 \(-180^\circ\) 上方。试讨论改变开环增益 \(K\) 使截止频率 \(\omega_c\) 落在下列 3 个区间时闭环系统的稳定性：① \(\omega_c &lt; \omega_1\)；② \(\omega_1 &lt; \omega_c &lt; \omega_2\)；③ \(\omega_c &gt; \omega_2\)。</li><li><strong>(B) 稳定裕度数值计算</strong>：已知单位反馈系统 \(G(s) = \dfrac{K}{(s+1)^3}\)，分别求 \(K = 4\) 和 \(K = 10\) 时的 \(\omega_x, h, h(\mathrm{dB}), \omega_c, \varphi(\omega_c), \gamma\)，并判别闭环稳定性。</li></ul>
+<p><strong>思路：</strong>(A) 抓住“只数 \(\omega &lt; \omega_c\) 这段 \(L(\omega)&gt;0\) 频段内的穿越次数，且最小相位上→下穿为负穿越、下→上穿为正穿越”；(B) 分别套 \(\varphi(\omega_x)=-180^\circ\) 和 \(\lvert G(\mathrm{j}\omega_c)\rvert=1\) 两个方程即可，最后用劳斯判据核验 \(K\) 的临界值。</p>
+<p class="field-label"><strong>标准解答：</strong></p>
+<p><strong>(A) 读图判稳（\(P = 0\)）</strong></p>
+<ul class="list-tight"><li>① 当 \(\omega_c &lt; \omega_1\) 时：在 \(L(\omega) &gt; 0\)（即 \(\omega &lt; \omega_c\)）频段内，\(\varphi(\omega)\) 未碰到 \(-180^\circ\) 线，故 \(N_+ = 0, N_- = 0 \implies Z = 0\)，<strong>闭环稳定</strong>。</li><li>② 当 \(\omega_1 &lt; \omega_c &lt; \omega_2\) 时：在 \(\omega &lt; \omega_c\) 频段内，\(\varphi(\omega)\) 在 \(\omega_1\) 处由<strong>上向下</strong>穿过 \(-180^\circ\) 线 1 次，为负穿越 \(N_- = 1, N_+ = 0 \implies Z = 0 - 2(0-1) = 2\)，<strong>闭环不稳定（有 2 个右半平面极点）</strong>。</li><li>③ 当 \(\omega_c &gt; \omega_2\) 时：在 \(\omega &lt; \omega_c\) 频段内，\(\omega_1\) 处上→下负穿越 1 次（\(N_-=1\)），\(\omega_2\) 处下→上正穿越 1 次（\(N_+=1\)），两者抵消 \(N = N_+ - N_- = 0 \implies Z = 0\)，<strong>闭环重新稳定！</strong>（这就是“条件稳定系统”。）</li></ul>
+<p><strong>(B) 稳定裕度数值计算</strong></p>
+<ol class="steps"><li>写出开环频率特性：
+<div class="formula">\[
+G(\mathrm{j}\omega) = \frac{K}{(1 + \mathrm{j}\omega)^3} = \frac{K}{(1 + \omega^2)^{3/2}}\angle(-3\arctan\omega)
+\]</div></li><li>求穿越频率 \(\omega_x\)（与 \(K\) 无关）：
+<div class="formula">\[
+\varphi(\omega_x) = -3\arctan\omega_x = -180^\circ \implies \arctan\omega_x = 60^\circ \implies \omega_x = \tan 60^\circ = \sqrt{3} \approx 1.7321\,\mathrm{rad/s}
+\]</div> （<code>【计算器 DEG 模式】</code> 验算：\(-3\arctan\sqrt{3} = -3\times 60^\circ = -180^\circ\)。）</li><li><strong>当 \(K = 4\) 时</strong>：</li></ol>
+<ul class="list-tight"><li>\(\lvert G(\mathrm{j}\omega_x)\rvert = \dfrac{4}{(1 + 3)^{3/2}} = \dfrac{4}{8} = 0.5\)，即 \(G(\mathrm{j}\omega_x) = -0.5\)。</li><li>幅值裕度：\(h = \dfrac{1}{0.5} = 2\)，\(h(\mathrm{dB}) = 20\lg 2 \approx 6.0206\,\mathrm{dB}\)。</li><li>截止频率：\(\dfrac{4}{(1+\omega_c^2)^{3/2}} = 1 \implies 1 + \omega_c^2 = 4^{2/3} = 16^{1/3} \approx 2.5198 \implies \omega_c = \sqrt{1.5198} \approx 1.2328\,\mathrm{rad/s}\)。</li><li>相角裕度（<code>【计算器 DEG 模式】</code>）：\(\varphi(\omega_c) = -3\arctan(1.2328) \approx -152.8584^\circ\)，故 \(\gamma = 180^\circ + (-152.8584^\circ) \approx +27.14^\circ\)。</li><li>判稳：因 \(P=0\)，且 \(\gamma &gt; 0^\circ\)、\(h &gt; 1\)（\(h(\mathrm{dB}) &gt; 0\)），<strong>闭环稳定</strong>。</li></ul>
+<ol class="steps"><li><strong>当 \(K = 10\) 时</strong>：</li></ol>
+<ul class="list-tight"><li>\(\lvert G(\mathrm{j}\omega_x)\rvert = \dfrac{10}{8} = 1.25\)，即 \(G(\mathrm{j}\omega_x) = -1.25\)。</li><li>幅值裕度：\(h = \dfrac{1}{1.25} = 0.8\)，\(h(\mathrm{dB}) = 20\lg 0.8 \approx -1.9382\,\mathrm{dB}\)。</li><li>截止频率：\(\dfrac{10}{(1+\omega_c^2)^{3/2}} = 1 \implies 1 + \omega_c^2 = 10^{2/3} = 100^{1/3} \approx 4.6416 \implies \omega_c = \sqrt{3.6416} \approx 1.9083\,\mathrm{rad/s}\)。</li><li>相角裕度（<code>【计算器 DEG 模式】</code>）：\(\varphi(\omega_c) = -3\arctan(1.9083) \approx -187.0326^\circ\)，故 \(\gamma = 180^\circ + (-187.0326^\circ) \approx -7.03^\circ\)。</li><li>判稳：因 \(P=0\)，且 \(\gamma &lt; 0^\circ\)、\(h &lt; 1\)（\(h(\mathrm{dB}) &lt; 0\)），<strong>闭环不稳定</strong>。</li></ul>
+<p class="score-point"><strong>得分点：</strong>(A) 准确给出三段穿越数与结论（4 分）；(B) 算出 \(\omega_x = \sqrt{3}\)（2 分）、\(K=4\) 的 \(h, \omega_c, \gamma\)（3 分）、\(K=10\) 的 \(h, \omega_c, \gamma\) 与判稳（3 分）。</p>
+<p class="self-check"><strong>自查：</strong>用劳斯判据核验闭环特征方程 \((s+1)^3 + K = s^3 + 3s^2 + 3s + (1+K) = 0\)：稳定条件为 \(3\times 3 &gt; 1 + K \implies K &lt; 8\)！所以 \(K=4\) 稳定（且 \(h = 8/4 = 2\) 刚好等于“离临界增益 \(K=8\) 还有几倍”！）、\(K=10\) 不稳定（\(h = 8/10 = 0.8\)，刚好要降到原来的 \(0.8\) 倍才临界稳定！）。</p>
+</div>
+</article>
+<p><strong>变式提示</strong>：如果题干直接给你 \(L(\omega_x) = +6\,\mathrm{dB}\)，记住 \(h(\mathrm{dB}) = -L(\omega_x) = -6\,\mathrm{dB}\)，说明当前增益比临界值高了 \(6\,\mathrm{dB}\)，要降回临界值必须乘以 \(h = 10^{-6/20} \approx 0.5012\)（约减半）。</p>
+<p>---</p>
+</section>
+<section id="sec-2">
+<h2><span class="sec">SECTION 02</span>简答必背</h2>
+<h3 id="kp-2-1">2.1 Q9 奈奎斯特稳定判据表述及半闭合曲线 \(\Gamma_{GH}\) 定义、圈数 \(R\) 算式</h3>
+<aside class="callout memo">
+<p><span class="callout-label">必背</span><strong>采分点满分模板（闭卷默写，按点给分）</strong>： 1. <strong>判据充要条件</strong>：反馈控制系统稳定的充分必要条件是，半闭合曲线 \(\Gamma_{GH}\) <strong>不穿过</strong> \((-1,\mathrm{j}0)\) 点，且<strong>逆时针</strong>包围临界点 \((-1,\mathrm{j}0)\) 的圈数 \(R\) 等于开环传递函数位于 \(s\) <strong>右半平面</strong>的极点数 \(P\)（即 \(R = P\)）。 2. <strong>半闭合曲线 \(\Gamma_{GH}\) 定义</strong>：由两部分组成——① \(\omega\) 从 \(0^+\) 到 \(+\infty\) 的开环幅相特性曲线 \(G(\mathrm{j}\omega)H(\mathrm{j}\omega)\)；② 当开环传函在虚轴上有极点（如积分环节 \(1/s^\nu\) 或等幅振荡环节）时，用半径无穷小的半圆从右半平面绕开虚轴极点后，在 \(G(s)H(s)\) 平面映射得到的<strong>半径无穷大虚线圆弧</strong>。 3. <strong>圈数 \(R\) 算式</strong>：\(R = 2N = 2(N_+ - N_-)\)。其中 \(N_+\) 为 \(\Gamma_{GH}\) <strong>由上向下</strong>（正穿越）穿过 \((-1,\mathrm{j}0)\) 左侧负实轴 \((-\infty, -1)\) 的次数，\(N_-\) 为<strong>由下向上</strong>（负穿越）穿过 \((-\infty, -1)\) 的次数；止于或起于 \((-\infty, -1)\) 的半次穿越计 \(\pm \dfrac{1}{2}\)。</p>
+</aside>
+<p><strong>30 秒复述关键词</strong>：<mark>不穿过 \((-1,\mathrm{j}0)\)</mark> · <mark>逆时针圈数 \(R = P\)</mark> · <mark>幅相曲线 + 无穷大补弧</mark> · <mark>\(R = 2(N_+ - N_-)\)</mark> · <mark>上→下正穿越、半次计 \(1/2\)</mark>。</p>
+<p>---</p>
+<h3 id="kp-2-2">2.2 Q10 \(Z = P - R\) 意义、\((-1,\mathrm{j}0)\) 临界点由来及伯德图/奈氏图对应关系</h3>
+<aside class="callout memo">
+<p><span class="callout-label">必背</span><strong>采分点满分模板（闭卷默写，按点给分）</strong>： 1. <strong>\(Z = P - R\) 的物理意义</strong>：\(Z\) 为闭环系统位于 \(s\) 右半平面的极点数（不稳定极点数），\(P\) 为开环系统位于 \(s\) 右半平面的极点数（不含虚轴极点），\(R\) 为 \(\Gamma_{GH}\) 逆时针包围 \((-1,\mathrm{j}0)\) 的圈数；系统闭环稳定的充要条件是 <strong>\(Z = 0\)</strong>。 2. <strong>\((-1,\mathrm{j}0)\) 临界点的由来</strong>：闭环特征方程 \(F(s) = 1 + G(s)H(s) = 0 \iff G(s)H(s) = -1 + \mathrm{j}0\)。故 \(F(s)\) 曲线绕原点等同于 \(\Gamma_{GH}\) 绕 \((-1,\mathrm{j}0)\)；一旦 \(\Gamma_{GH}\) 穿过 \((-1,\mathrm{j}0)\)，即有纯虚根满足特征方程，系统处于临界稳定。 3. <strong>伯德图与奈氏图对应关系</strong>：单位圆内 \(\lvert G\rvert &lt; 1 \leftrightarrow L(\omega) &lt; 0\,\mathrm{dB}\)，单位圆外 \(\lvert G\rvert &gt; 1 \leftrightarrow L(\omega) &gt; 0\,\mathrm{dB}\)，单位圆 \(\leftrightarrow L(\omega) = 0\,\mathrm{dB}\)（交点为 \(\omega_c\)），负实轴 \(\leftrightarrow \varphi(\omega) = -180^\circ\)（交点为 \(\omega_x\)）；最小相位（\(P=0\)）且单交点时，\(\gamma &gt; 0^\circ\) 且 \(h &gt; 1\)（\(h(\mathrm{dB}) &gt; 0\)）则闭环稳定。</p>
+</aside>
+<p><strong>30 秒复述关键词</strong>：<mark>\(Z\) 闭环右极点、\(P\) 开环右极点</mark> · <mark>\(1+GH=0 \iff GH=-1\)</mark> · <mark>单位圆 ↔ \(0\,\mathrm{dB}\)</mark> · <mark>负实轴 ↔ \(-180^\circ\)</mark> · <mark>\(\gamma&gt;0^\circ\) 且 \(h&gt;1\)</mark>。</p>
+<p>---</p>
+</section>
+<section id="sec-3">
+<h2><span class="sec">SECTION 03</span>易错点与考场技巧</h2>
+<h3 id="kp-3-1">3.1 易错点</h3>
+<ol class="list-tight"><li><strong>把原点极点 \(s = 0\) 错算进 \(P\)</strong>：\(P\) 只统计<strong>开右半平面</strong>（实部严格大于 0）的开环极点！积分环节在虚轴上，它决定的是<strong>补弧角度</strong>（\(\nu \times 90^\circ\)），绝不计入 \(P\)。</li><li><strong>忘记“半次穿越”和“乘 2”</strong>：碰到虚轴极点补弧或 0 型实轴起点在 \((-1,\mathrm{j}0)\) 左侧时，务必数出半次穿越 \(\pm \frac{1}{2}\)，再套 \(R = 2(N_+ - N_-)\)，不要漏掉前面的 2。</li><li><strong>奈氏图与伯德图的穿越方向弄反</strong>：奈氏图里“上→下”是正穿越；到了伯德图 \(L(\omega) &gt; 0\) 频段里，对应“<strong>下→上</strong>”才是正穿越（因为负角往下更负，是顺时针旋转方向！）。</li><li><strong>相角裕度符号写反或算错计算器模式</strong>：记住是 <strong>\(\gamma = 180^\circ + \varphi(\omega_c)\)</strong>，不是 \(180^\circ - \varphi(\omega_c)\)！比如 \(\varphi(\omega_c) = -150^\circ\)，则 \(\gamma = 180^\circ + (-150^\circ) = +30^\circ\)。用 <code>arctan</code> 算角度时必须确认屏幕显示 <strong><code>DEG</code></strong>。</li><li><strong>死背“\(\gamma &gt; 0^\circ\) 一定稳定”</strong>：若开环系统含右半平面极点（\(P &gt; 0\)，非最小相位不稳定开环系统），闭合稳定时往往必须包围 \((-1,\mathrm{j}0)\)，此时 \(\gamma\) 和 \(h(\mathrm{dB})\) 反而可能是负值！</li></ol>
+<h3 id="kp-3-2">3.2 得分技巧</h3>
+<ul class="list-tight"><li><strong>“代一个小数进复数”验证象限</strong>：画 II 型或含右极点传函的奈氏图时，别凭感觉猜象限——直接把 \(\omega = 0.1\) 或 \(\omega = 1\) 代进去看实部、虚部的正负号，10 秒就能 100% 确定曲线在哪个象限。</li><li><strong>双轨核验</strong>：做完“奈氏判据逆用求 \(K\) 范围”（如 <code>5-16</code>），顺手用 Day 4 的劳斯表算一遍！只要 30 秒，两法答案一样，这 12 分就稳拿满分。</li><li><strong>幅值裕度快速口算锚点</strong>：记住几个常用对数值，考场检查不出错：\(20\lg 2 \approx 6.02\,\mathrm{dB}\)，\(20\lg 4 \approx 12.04\,\mathrm{dB}\)，\(20\lg 10 = 20\,\mathrm{dB}\)，\(20\lg\sqrt{2} \approx 3.01\,\mathrm{dB}\)。</li><li><strong>计算器防失误三连</strong>：① 算相角前看顶部有没有 <code>DEG</code>；② 遇到 \(10^{-x/20}\) 时先算括号里的负小数，再按 \(10^\square\)；③ 答题纸写明关键中间值（保留 4 位有效数字），拿满步骤分。</li></ul>
+<p>---</p>
+</section>
+<section id="sec-4">
+<h2><span class="sec">SECTION 04</span>限时练习（8 题）</h2>
+<blockquote><p>闭卷计时 <strong>40 分钟</strong>。本区只放题目，不看答案；全部完成后再翻到第 6 节逐题核对订正。</p></blockquote>
+<h3 id="kp-4-1">4.1 概念选择/填空</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q1</span><span class="qtag">单选</span><span class="qtag">2 分</span><span class="qtag">来源：自编</span></div>
+<p>某最小相位开环系统的传递函数为 \(G(s) = \dfrac{5(2s+1)}{s(s+1)(0.5s+1)}\)，当频率 \(\omega\) 从 \(0^+\) 变化到 \(+\infty\) 时，其开环相频特性 \(\varphi(\omega)\) 从（ ）变化到（ ）。</p>
+<p>- A. \(0^\circ \to -180^\circ\)</p>
+<p>- B. \(-90^\circ \to -180^\circ\)</p>
+<p>- C. \(-90^\circ \to -270^\circ\)</p>
+<p>- D. \(-180^\circ \to -270^\circ\)</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q2</span><span class="qtag">填空</span><span class="qtag">4 分</span><span class="qtag">来源：课堂重点图 奈氏判据四连问改编</span></div>
+<p>根据奈奎斯特稳定判据回答下列关键空：</p>
+<p>(1) 半闭合曲线 \(\Gamma_{GH}\) 由 \(\omega: 0^+ \to +\infty\) 的开环幅相曲线和避开虚轴极点所补作的\_\_\_\_\_\_\_\_虚线圆弧组成；</p>
+<p>(2) 逆时针包围临界点 \((-1,\mathrm{j}0)\) 的圈数算式为 \(R =\) \_\_\_\_\_\_\_\_；</p>
+<p>(3) 闭环右半平面极点数 \(Z =\) \_\_\_\_\_\_\_\_，其中 \(P\) 不包含位于\_\_\_\_\_\_\_\_上的开环极点；</p>
+<p>(4) \((-1,\mathrm{j}0)\) 之所以成为临界点，是因为闭环特征方程 \(1 + G(s)H(s) = 0\) 等价于\_\_\_\_\_\_\_\_。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q3</span><span class="qtag">单选</span><span class="qtag">2 分</span><span class="qtag">来源：自编</span></div>
+<p>关于最小相位系统（\(P=0\)）的奈氏图与伯德图对应关系，下列说法<strong>错误</strong>的是（ ）。</p>
+<p>- A. 奈氏图单位圆 \(\lvert G(\mathrm{j}\omega)\rvert = 1\) 对应伯德图 \(L(\omega) = 0\,\mathrm{dB}\) 线</p>
+<p>- B. 奈氏图单位圆内 \(\lvert G(\mathrm{j}\omega)\rvert &lt; 1\) 对应伯德图 \(L(\omega) &lt; 0\,\mathrm{dB}\) 频段</p>
+<p>- C. 奈氏图由上向下正穿越 \((-\infty, -1)\) 对应伯德图 \(L(\omega) &gt; 0\,\mathrm{dB}\) 时由下向上穿越 \((2k+1)\pi\) 线</p>
+<p>- D. 只要相角裕度 \(\gamma &gt; 0^\circ\)，即使幅值裕度 \(h &lt; 1\)，单交点最小相位系统也一定稳定</p>
+</div>
+<h3 id="kp-4-2">4.2 必做计算</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q4</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 5-2</span></div>
+<p>已知某线性定常系统在单位阶跃输入下的响应为</p>
+<div class="formula">\[
+c(t) = 1 - 1.5\mathrm{e}^{-2t} + 0.5\mathrm{e}^{-6t}
+\]</div>
+<p>(1) 求系统的传递函数 \(\Phi(s)\)；</p>
+<p>(2) 求系统的幅频特性 \(M(\omega)\) 与相频特性 \(\alpha(\omega)\)；</p>
+<p>(3) 计算 \(\omega = 2\,\mathrm{rad/s}\) 时的幅值与相角（写出计算过程，保留 4 位有效数字）。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q5</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 5-14</span></div>
+<p>试用奈氏判据判定下列单位反馈系统的闭环稳定性；若不稳定，求 \(s\) 右半平面闭环极点数 \(Z\)（要求写出 \(P\)、补弧角度、实虚部符号判断、穿越数 \(N_+, N_-\) 与 \(Z\)）：</p>
+<p>- (a) \(G(s) = \dfrac{K}{s(s+1)(0.5s+1)}\)，分别取 \(K = 2\) 与 \(K = 4\)；</p>
+<p>- (b) \(G(s) = \dfrac{5}{s(s-1)}\)。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q6</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 5-16</span></div>
+<p>已知单位反馈系统开环传递函数</p>
+<div class="formula">\[
+G(s) = \frac{K}{s(s+1)(s+2)}, \qquad K &gt; 0
+\]</div>
+<p>(1) 将 \(G(\mathrm{j}\omega)\) 分离为实部与虚部，求穿越频率 \(\omega_x\) 与实轴交点 \(G(\mathrm{j}\omega_x)\)；</p>
+<p>(2) 用奈氏判据确定闭环稳定的 \(K\) 值范围；</p>
+<p>(3) 用劳斯判据对结果进行交叉核验。</p>
+</div>
+<h3 id="kp-4-3">4.3 提分附加题（90 分专练）</h3>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q7</span><span class="qtag bonus">附加题</span><span class="qtag">计算</span><span class="qtag">12 分</span><span class="qtag">来源：自编</span><span class="qtag">参考教材 5-4 例 5-12</span></div>
+<p>已知最小相位单位反馈系统的开环传递函数为</p>
+<div class="formula">\[
+G(s) = \frac{K}{(s+1)^3}, \qquad K &gt; 0
+\]</div>
+<p>(1) 当 \(K = 2\sqrt{2}\) 时，精确求出 \(\omega_x, G(\mathrm{j}\omega_x), h, h(\mathrm{dB}), \omega_c, \varphi(\omega_c), \gamma\) 并判稳；</p>
+<p>(2) 当 \(K = 5\sqrt{5}\) 时，精确求出上述各量并判稳；</p>
+<p>(3) 结合闭环稳定临界增益 \(K_{\text{cr}} = 8\)，说明幅值裕度 \(h\) 与 \(K_{\text{cr}}/K\) 的关系。</p>
+</div>
+<div class="quiz">
+<div class="quiz-head"><span class="qno">Q8</span><span class="qtag bonus">附加题</span><span class="qtag">综合读图</span><span class="qtag">12 分</span><span class="qtag">来源：改编自教材课后题 5-17 / 5-18</span></div>
+<p>两个最小相位系统（\(P=0\)）的开环伯德图特征如图 4 所示（假定 \(L(\omega)\) 均随频率单调下降）：</p>
+<p>- <strong>系统 A</strong>：相频曲线在 \(\omega_1 = 1\,\mathrm{rad/s}\) 和 \(\omega_2 = 4\,\mathrm{rad/s}\) 处两次穿过 \(-180^\circ\)（仅在 \(1 &lt; \omega &lt; 4\) 时 \(\varphi(\omega) &lt; -180^\circ\)）；当前增益下 \(\omega_c = 0.5\,\mathrm{rad/s}\)，且读得 \(\varphi(0.5) = -135^\circ\)、\(L(1) = -6\,\mathrm{dB}\)、\(L(4) = -18\,\mathrm{dB}\)。</p>
+<p>- <strong>系统 B</strong>：相频曲线单调下降，仅在 \(\omega_x = 2\,\mathrm{rad/s}\) 处穿过 \(-180^\circ\)；当前增益下 \(\omega_c = 3\,\mathrm{rad/s}\)，且读得 \(\varphi(3) = -200^\circ\)、\(L(2) = +6\,\mathrm{dB}\)。</p>
+<figure class="figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" role="img" aria-labelledby="svg4-title svg4-desc">
+    <title id="svg4-title">图4 练习 8 系统 A 与系统 B 伯德图读图示意</title>
+    <desc id="svg4-desc">左右双联展示系统 A（条件稳定，φ 在 ω1=1 与 ω2=4 两次穿过 -180°，当前 ωc=0.5）和系统 B（单调下降，当前 ωc=3 大于 ωx=2，φ(3)=-200°，L(2)=+6 dB，不稳定）的读图信息。</desc>
+    <rect x="0" y="0" width="720" height="250" fill="#FCFBF7" rx="6"/>
+    <!-- System A -->
+    <g transform="translate(12,12)">
+      <rect x="0" y="0" width="342" height="226" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="171" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#2C3027">系统 A（双交点 · 当前 ωc = 0.5）</text>
+      <!-- L subplot -->
+      <line x1="46" y1="68" x2="322" y2="68" stroke="#7B6843" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <line x1="46" y1="36" x2="46" y2="106" stroke="#6D7161" stroke-width="1.1"/>
+      <text x="41" y="72" text-anchor="end" font-size="12" fill="#7B6843">0 dB</text>
+      <path d="M 56 44 L 106 68 L 176 80 L 260 98 L 316 106" fill="none" stroke="#4E5739" stroke-width="2.3"/>
+      <text x="176" y="74" font-size="12" fill="#6D7161">−6 dB</text>
+      <text x="260" y="92" font-size="12" fill="#6D7161">−18 dB</text>
+      <!-- φ subplot -->
+      <line x1="46" y1="168" x2="322" y2="168" stroke="#A36552" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <line x1="46" y1="120" x2="46" y2="202" stroke="#6D7161" stroke-width="1.1"/>
+      <text x="41" y="172" text-anchor="end" font-size="12" fill="#A36552">−180°</text>
+      <path d="M 56 130 C 86 134, 118 142, 176 168 C 204 186, 232 186, 260 168 C 282 154, 300 148, 316 146" fill="none" stroke="#4E5739" stroke-width="2.3"/>
+      <!-- vertical markers -->
+      <line x1="106" y1="68" x2="106" y2="202" stroke="#7B6843" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="176" y1="80" x2="176" y2="202" stroke="#6D7161" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="260" y1="98" x2="260" y2="202" stroke="#6D7161" stroke-width="1" stroke-dasharray="3,3"/>
+      <circle cx="106" cy="140" r="3.5" fill="#7B6843"/>
+      <text x="108" y="129" font-size="12" fill="#7B6843">−135°</text>
+      <circle cx="176" cy="168" r="3.5" fill="#A36552"/>
+      <circle cx="260" cy="168" r="3.5" fill="#A36552"/>
+      <text x="106" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#7B6843">ωc=0.5</text>
+      <text x="176" y="216" text-anchor="middle" font-size="12" fill="#2C3027">ω1=1</text>
+      <text x="260" y="216" text-anchor="middle" font-size="12" fill="#2C3027">ω2=4</text>
+    </g>
+    <!-- System B -->
+    <g transform="translate(366,12)">
+      <rect x="0" y="0" width="342" height="226" rx="6" fill="#F0F2E8" stroke="#747C5A" stroke-width="1"/>
+      <text x="171" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#2C3027">系统 B（单交点 · 当前 ωc = 3）</text>
+      <!-- L subplot -->
+      <line x1="46" y1="74" x2="322" y2="74" stroke="#7B6843" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <line x1="46" y1="36" x2="46" y2="106" stroke="#6D7161" stroke-width="1.1"/>
+      <text x="41" y="78" text-anchor="end" font-size="12" fill="#7B6843">0 dB</text>
+      <path d="M 56 40 L 164 56 L 238 74 L 316 96" fill="none" stroke="#4E5739" stroke-width="2.3"/>
+      <text x="164" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#A36552">+6 dB</text>
+      <!-- φ subplot -->
+      <line x1="46" y1="164" x2="322" y2="164" stroke="#A36552" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <line x1="46" y1="120" x2="46" y2="202" stroke="#6D7161" stroke-width="1.1"/>
+      <text x="41" y="168" text-anchor="end" font-size="12" fill="#A36552">−180°</text>
+      <path d="M 56 130 C 110 134, 140 148, 164 164 C 194 182, 224 186, 250 188 C 282 192, 304 195, 316 196" fill="none" stroke="#4E5739" stroke-width="2.3"/>
+      <!-- vertical markers -->
+      <line x1="164" y1="56" x2="164" y2="202" stroke="#A36552" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="238" y1="74" x2="238" y2="202" stroke="#7B6843" stroke-width="1" stroke-dasharray="3,3"/>
+      <circle cx="164" cy="164" r="3.5" fill="#A36552"/>
+      <circle cx="238" cy="187" r="3.5" fill="#7B6843"/>
+      <text x="245" y="198" font-size="12" font-weight="bold" fill="#A36552">−200°</text>
+      <text x="164" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#A36552">ωx=2</text>
+      <text x="238" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#7B6843">ωc=3</text>
+    </g>
+  </svg>
+  <figcaption><strong>图 4｜练习 8 系统 A 与系统 B 伯德图读图示意</strong> 读数已标在对应频率竖线上，请结合 \(L(\omega) &gt; 0\,\mathrm{dB}\) 频段内的穿越方向判定稳定性并求裕度。</figcaption>
+</figure>
+<p>试求：</p>
+<p>(1) 判定系统 A 当前是否稳定，求出当前相角裕度 \(\gamma_A\)；若改变开环增益 \(K\) 使 \(\omega_c\) 移动，系统 A 闭环稳定的 \(\omega_c\) 范围是什么？</p>
+<p>(2) 判定系统 B 当前是否稳定，写出 \(N_+, N_-, Z\)，并求出 \(\gamma_B\)、\(h_B(\mathrm{dB})\) 与 \(h_B\)；若要使系统 B 达到临界稳定，开环增益应调整为原来的多少倍（约减小多少 dB）？</p>
+</div>
+<p>---</p>
+</section>
+<section id="sec-5">
+<h2><span class="sec">SECTION 05</span>闭卷复盘清单</h2>
+<ul class="check-list"><li><input type="checkbox"><span>能不查表写出 7 种最小相位典型环节的 \(A(\omega)\)、\(\varphi(\omega)\) 与 \(\omega: 0^+ \to +\infty\) 相角变化。</span></li><li><input type="checkbox"><span>能独立完成 <code>5-2</code> 同型题：\(c(t) \to C(s) \to \Phi(s) \to M(\omega), \alpha(\omega)\)，并做 \(t=0\) 初值与 \(t\to\infty\) 终值双校验。</span></li><li><input type="checkbox"><span>牢记 0/I/II 型奈氏图起点象限与“沿 \(\Gamma_s\) 顺时针扫向 \(\omega=0^+\) 补 \(\nu\times 90^\circ\) 大圆弧”法则，分清与“倒退逆时针画虚线”的关系。</span></li><li><input type="checkbox"><span>牢记 \(P\) 不包含虚轴极点（如积分环节 \(s=0\)），能熟练计算 \(N_+, N_-\)（含半次穿越）与 \(Z = P - 2(N_+ - N_-)\)。</span></li><li><input type="checkbox"><span>能独立完成 <code>5-16</code> 逆用求稳定 \(K\) 范围五步法，并习惯用劳斯判据交叉验证。</span></li><li><input type="checkbox"><span>能准确复述奈氏图单位圆/负实轴与伯德图 \(0\,\mathrm{dB}\)/\(-180^\circ\) 线的对应关系，不混淆两者的穿越方向。</span></li><li><input type="checkbox"><span>闭卷写对 \(\gamma = 180^\circ + \varphi(\omega_c)\)、\(h = 1/\lvert G(\mathrm{j}\omega_x)\rvert\)、\(h(\mathrm{dB}) = -L(\omega_x)\) 三个公式，并知道非最小相位 \(P&gt;0\) 不能盲套“正裕度稳定”。</span></li><li><input type="checkbox"><span>闭卷背诵 Q9、Q10，关键采分点命中 ≥80%。</span></li><li><input type="checkbox"><span>确认科学计算器算相角时处于 <code>DEG</code> 模式，算 \(h = 10^{-L/20}\) 时负号不漏。</span></li><li><input type="checkbox"><span>今日 8 题全部订正完毕，已把错因写到错题本。</span></li></ul>
+<p>---</p>
+</section>
+<section id="sec-6">
+<h2><span class="sec">SECTION 06</span>参考答案与解析</h2>
+<h3 id="kp-6-1">6.1 概念题答案</h3>
+<details>
+<summary>第 1 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>1. <strong>B</strong></p>
+<p><strong>关键步骤：</strong>逐项看各典型环节在 \(\omega = 0^+\) 与 \(\omega \to +\infty\) 的相角贡献：</p>
+<ul class="list-tight"><li>比例环节 \(5\)：始终 \(0^\circ\)；</li><li>积分环节 \(1/s\)：始终 \(-90^\circ\)；</li><li>一阶微分环节 \((2s+1)\)：\(0^\circ \to +90^\circ\)；</li><li>两个惯性环节 \(\dfrac{1}{(s+1)(0.5s+1)}\)：合计 \(0^\circ \to -180^\circ\)。</li></ul>
+<p>总相角在 \(\omega = 0^+\) 为 \(-90^\circ + 0^\circ + 0^\circ = -90^\circ\)；在 \(\omega \to +\infty\) 为 \(-90^\circ + 90^\circ - 180^\circ = -180^\circ\)。</p>
+<p><strong>易错提醒：</strong>别漏掉分子的一阶微分环节 \((2s+1)\) 它提供的是 <strong>\(+90^\circ\)</strong> 而不是 \(-90^\circ\)；终点角也可用 \(-90^\circ(n-m) = -90^\circ(3-1) = -180^\circ\) 秒验。</p>
+</div>
+</details>
+<details>
+<summary>第 2 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>2. (1) 半径无穷大（或无穷大半径）；(2) \(2(N_+ - N_-)\)（或 \(2N\)）；(3) \(P - R\)（或 \(P - 2(N_+ - N_-)\)），虚轴；(4) \(G(s)H(s) = -1 + \mathrm{j}0\)（或 \(-1\)）。</p>
+<p><strong>关键步骤：</strong>对照课堂重点图四连问逐项填空，记住 \(N_+\) 为上→下穿 \((-\infty,-1)\)，\(N_-\) 为下→上穿 \((-\infty,-1)\)，半次穿越计 \(\pm 1/2\)。</p>
+<p><strong>易错提醒：</strong>第 (3) 空千万别写成“右半平面”或“原点”，\(P\) 本身就是右半平面开环极点数，它<strong>不包含虚轴上的极点</strong>（包含 \(s=0\) 和 \(\pm\mathrm{j}\omega_n\)）。</p>
+</div>
+</details>
+<details>
+<summary>第 3 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>3. <strong>D</strong></p>
+<p><strong>关键步骤：</strong>对于单交点最小相位系统（\(P=0\)），闭环稳定的充要条件是 <strong>\(\gamma &gt; 0^\circ\) 且 \(h &gt; 1\)（即 \(h(\mathrm{dB}) &gt; 0\)）</strong>，缺一不可。若 \(h &lt; 1\)，说明 \(\omega_x &lt; \omega_c\)，曲线已将 \((-1,\mathrm{j}0)\) 包围，系统不稳定。A、B、C 三项均为奈氏图与伯德图严格对应的正确表述。</p>
+<p><strong>易错提醒：</strong>考试常见陷阱就是把“且”偷换成“或”，记住两个裕度必须<strong>同时为正</strong>（对 dB 而言）或同时满足 \(\gamma&gt;0^\circ, h&gt;1\)。</p>
+</div>
+</details>
+<h3 id="kp-6-2">6.2 必做计算答案</h3>
+<details>
+<summary>第 4 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>4. \(\Phi(s) = \dfrac{12}{(s+2)(s+6)}\)；\(M(\omega) = \dfrac{12}{\sqrt{(4+\omega^2)(36+\omega^2)}}\)，\(\alpha(\omega) = -\arctan\dfrac{\omega}{2} - \arctan\dfrac{\omega}{6}\)；\(\omega=2\) 时 \(M(2) \approx 0.6708\)，\(\alpha(2) \approx -63.4349^\circ\)。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li>零初始拉氏变换：\(C(s) = \dfrac{1}{s} - \dfrac{1.5}{s+2} + \dfrac{0.5}{s+6}\)。</li><li>通分合并分子：
+<div class="formula">\[
+\begin{aligned}
+\text{分子} &amp;= (s+2)(s+6) - 1.5s(s+6) + 0.5s(s+2) \\
+&amp;= (s^2 + 8s + 12) - (1.5s^2 + 9s) + (0.5s^2 + s) \\
+&amp;= (1 - 1.5 + 0.5)s^2 + (8 - 9 + 1)s + 12 = 12
+\end{aligned}
+\]</div> 故 \(C(s) = \dfrac{12}{s(s+2)(s+6)}\)。</li><li>因 \(R(s) = \dfrac{1}{s}\)，得 \(\Phi(s) = \dfrac{C(s)}{R(s)} = \dfrac{12}{(s+2)(s+6)}\)。</li><li>令 \(s = \mathrm{j}\omega\)，得 \(\Phi(\mathrm{j}\omega) = \dfrac{12}{(2+\mathrm{j}\omega)(6+\mathrm{j}\omega)}\)，故：
+<div class="formula">\[
+M(\omega) = \frac{12}{\sqrt{(4+\omega^2)(36+\omega^2)}}, \qquad \alpha(\omega) = -\arctan\frac{\omega}{2} - \arctan\frac{\omega}{6}
+\]</div></li><li>代入 \(\omega = 2\,\mathrm{rad/s}\)（<code>【计算器 DEG 模式】</code>）：
+<div class="formula">\[
+M(2) = \frac{12}{\sqrt{(4+4)(36+4)}} = \frac{12}{\sqrt{8 \times 40}} = \frac{12}{\sqrt{320}} = \frac{12}{8\sqrt{5}} = \frac{3}{2\sqrt{5}} \approx 0.6708
+\]</div>
+<div class="formula">\[
+\alpha(2) = -\arctan(1) - \arctan\left(\frac{1}{3}\right) \approx -45^\circ - 18.4349^\circ = -63.4349^\circ
+\]</div> （自查：\(c(0) = 1 - 1.5 + 0.5 = 0\)；\(M(0) = 12/\sqrt{4\times 36} = 1 = c(\infty)\)，完全正确。）</li></ol>
+<p><strong>易错提醒：</strong>别忘了除以 \(R(s) = 1/s\)！如果直接拿 \(C(\mathrm{j}\omega)\) 当成频率特性，就多了一个积分环节，全题扣大半。</p>
+</div>
+</details>
+<details>
+<summary>第 5 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>5. (a) \(K=2\) 时<strong>闭环稳定</strong>（\(Z=0\)）；\(K=4\) 时<strong>闭环不稳定</strong>（\(Z=2\)）。(b) <strong>闭环不稳定</strong>（\(Z=2\)）。</p>
+<p><strong>关键步骤：</strong></p>
+<p><strong>(a) \(G(s) = \dfrac{K}{s(s+1)(0.5s+1)}\)</strong>：</p>
+<ol class="steps"><li>开环极点 \(0, -1, -2\)，无右半平面极点，故 \(P = 0\)；\(\nu = 1\)，沿 \(\Gamma_s\) 从 \(\theta=0^\circ\) 顺时针补作 \(90^\circ\) 无穷大虚圆弧至 \(\omega = 0^+\)。</li><li>分离实虚部（先展开 \((1+\mathrm{j}\omega)(1+0.5\mathrm{j}\omega) = (1-0.5\omega^2) + 1.5\mathrm{j}\omega\)）：
+<div class="formula">\[
+G(\mathrm{j}\omega) = \frac{K(-\mathrm{j}\omega)(1-\mathrm{j}\omega)(1-0.5\mathrm{j}\omega)}{\omega^2(1+\omega^2)(1+0.25\omega^2)} = -\frac{1.5K}{(1+\omega^2)(1+0.25\omega^2)} - \mathrm{j}\frac{K(1-0.5\omega^2)}{\omega(1+\omega^2)(1+0.25\omega^2)}
+\]</div></li><li>令虚部为 0：\(1 - 0.5\omega_x^2 = 0 \implies \omega_x = \sqrt{2} \approx 1.4142\,\mathrm{rad/s}\)。代入实部：
+<div class="formula">\[
+G(\mathrm{j}\omega_x) = -\frac{1.5K}{(1+2)(1+0.5)} = -\frac{1.5K}{4.5} = -\frac{K}{3}
+\]</div></li><li>起点在第三象限 \((-1.5K, -\mathrm{j}\infty)\)，曲线在 \(\omega_x = \sqrt{2}\) 处由下向上穿过负实轴，再由第二象限趋向原点 \(0\angle -270^\circ\)：</li></ol>
+<ul class="list-tight"><li>当 <strong>\(K = 2\)</strong> 时：\(G(\mathrm{j}\omega_x) = -\dfrac{2}{3} \approx -0.6667 &gt; -1\)（在临界点右侧），故 \(N_+ = 0, N_- = 0 \implies Z = 0\)，<strong>闭环稳定</strong>。</li><li>当 <strong>\(K = 4\)</strong> 时：\(G(\mathrm{j}\omega_x) = -\dfrac{4}{3} \approx -1.3333 &lt; -1\)（在临界点左侧），由下向上负穿越 1 次，故 \(N_- = 1, N_+ = 0 \implies Z = 0 - 2(0-1) = 2\)，<strong>闭环不稳定（2 个正实部极点）</strong>。</li></ul>
+<p><strong>(b) \(G(s) = \dfrac{5}{s(s-1)}\)</strong>：</p>
+<ol class="steps"><li>开环极点为 \(0\)（虚轴上，不计入 \(P\)）和 \(+1\)（右半平面），故 <strong>\(P = 1\)</strong>。</li><li>因 \(\nu = 1\)，原点处 \(G_1(0) = \dfrac{5}{-1} = -5 = 5\angle 180^\circ\)；补弧从 \(\theta = 0^\circ\)（\(\varphi = 180^\circ\)，负实轴无穷远左侧）顺时针扫 \(90^\circ\) 经第二象限至 \(\omega = 0^+\)。</li><li>分离实虚部：
+<div class="formula">\[
+G(\mathrm{j}\omega) = \frac{5}{\mathrm{j}\omega(-1+\mathrm{j}\omega)} = \frac{5}{-\omega^2 - \mathrm{j}\omega} = -\frac{5}{1+\omega^2} + \mathrm{j}\frac{5}{\omega(1+\omega^2)}
+\]</div> 对任意 \(\omega &gt; 0\)，实部 \(&lt; 0\)、虚部 \(&gt; 0\)，整条实曲线全在第二象限，缩向原点 \(0\angle +180^\circ\)（临界点右侧）。</li><li>仅在补弧起点 \(\theta = 0^\circ\) 处从 \((-\infty, -1)\) <strong>向上</strong>离开，计半次负穿越：\(N_- = \dfrac{1}{2}, N_+ = 0\)。</li><li>\(Z = P - 2(N_+ - N_-) = 1 - 2\times\left(-\dfrac{1}{2}\right) = 2\)，<strong>闭环不稳定（2 个正实部极点）</strong>。（用特征方程验算：\(s^2 - s + 5 = 0 \implies s_{1,2} = 0.5 \pm \mathrm{j}2.1794\)，确实 2 个右半平面根！）</li></ol>
+<p><strong>易错提醒：</strong>(b) 小题最容易把 \(P\) 误判成 \(0\) 或 \(2\)，记住：<strong>\(s=0\) 是虚轴极点不算进 \(P\)</strong>，\(s=+1\) 才是唯一正实部极点。</p>
+</div>
+</details>
+<details>
+<summary>第 6 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>6. \(\omega_x = \sqrt{2} \approx 1.4142\,\mathrm{rad/s}\)，\(G(\mathrm{j}\omega_x) = -\dfrac{K}{6}\)；稳定范围 <strong>\(0 &lt; K &lt; 6\)</strong>。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li>将分母先化成时间常数型或直接展开（直接展开同样清晰）：
+<div class="formula">\[
+\mathrm{j}\omega(\mathrm{j}\omega+1)(\mathrm{j}\omega+2) = \mathrm{j}\omega\bigl[(2-\omega^2) + 3\mathrm{j}\omega\bigr] = -3\omega^2 + \mathrm{j}\omega(2-\omega^2)
+\]</div></li><li>分子分母同乘共轭 \(-3\omega^2 - \mathrm{j}\omega(2-\omega^2)\)：
+<div class="formula">\[
+G(\mathrm{j}\omega) = \frac{-3K\omega^2 - \mathrm{j}K\omega(2-\omega^2)}{9\omega^4 + \omega^2(2-\omega^2)^2} = -\frac{3K}{9\omega^2 + (2-\omega^2)^2} - \mathrm{j}\frac{K(2-\omega^2)}{\omega\bigl[9\omega^2 + (2-\omega^2)^2\bigr]}
+\]</div></li><li>令虚部为 0：\(2 - \omega_x^2 = 0 \implies \omega_x = \sqrt{2} \approx 1.4142\,\mathrm{rad/s}\)。</li><li>代回实部：
+<div class="formula">\[
+G(\mathrm{j}\omega_x) = -\frac{3K}{9\times 2 + 0} = -\frac{3K}{18} = -\frac{K}{6}
+\]</div></li><li>奈氏判据：开环极点 \(0, -1, -2\)，故 \(P = 0\)；要使 \(Z = 0\) 须曲线不包围 \((-1,\mathrm{j}0)\)，即：
+<div class="formula">\[
+-\frac{K}{6} &gt; -1 \implies K &lt; 6
+\]</div> 结合题设 \(K &gt; 0\)，得稳定范围 <strong>\(0 &lt; K &lt; 6\)</strong>。</li><li><strong>劳斯判据交叉核验</strong>：闭环特征方程 \(s(s+1)(s+2) + K = s^3 + 3s^2 + 2s + K = 0\)。劳斯表如下：</li></ol>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th>阶次</th>
+<th>第 1 列</th>
+<th>第 2 列</th>
+</tr></thead><tbody>
+<tr>
+<td>\(s^3\)</td>
+<td>\(1\)</td>
+<td>\(2\)</td>
+</tr>
+<tr>
+<td>\(s^2\)</td>
+<td>\(3\)</td>
+<td>\(K\)</td>
+</tr>
+<tr>
+<td>\(s^1\)</td>
+<td>\(\dfrac{6 - K}{3}\)</td>
+<td>\(0\)</td>
+</tr>
+<tr>
+<td>\(s^0\)</td>
+<td>\(K\)</td>
+<td>\(0\)</td>
+</tr>
+</tbody></table></div>
+<p>首列全正充要条件为 \(\dfrac{6-K}{3} &gt; 0\) 且 \(K &gt; 0\)，即 \(0 &lt; K &lt; 6\)，与奈氏判据完全一致！临界值 \(K = 6\) 时辅助方程 \(3s^2 + 6 = 0 \implies s = \pm\mathrm{j}\sqrt{2}\)，恰好等于 \(\omega_x\)！</p>
+<p><strong>易错提醒：</strong>别忘了把 \(s(s+1)(s+2)\) 改成 \(\frac{1}{2}s(s+1)(0.5s+1)\) 时分母系数会同步变 2；用上述直接展开法最不易漏系数，且必须最后用劳斯表核验。</p>
+</div>
+</details>
+<h3 id="kp-6-3">6.3 附加题答案</h3>
+<details>
+<summary>第 7 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>7. (1) \(K=2\sqrt{2}\)：<strong>闭环稳定</strong>（\(\omega_x=\sqrt{3}, G(\mathrm{j}\omega_x)=-\frac{\sqrt{2}}{4}\approx -0.3536, h=2\sqrt{2}\approx 2.8284, h(\mathrm{dB})\approx 9.0309\,\mathrm{dB}, \omega_c=1, \varphi(1)=-135^\circ, \gamma=45^\circ\)）；(2) \(K=5\sqrt{5}\)：<strong>闭环不稳定</strong>（\(\omega_x=\sqrt{3}, G(\mathrm{j}\omega_x)=-\frac{5\sqrt{5}}{8}\approx -1.3975, h=\frac{8}{5\sqrt{5}}\approx 0.7155, h(\mathrm{dB})\approx -2.9073\,\mathrm{dB}, \omega_c=2, \varphi(2)\approx -190.3048^\circ, \gamma\approx -10.3048^\circ\)）；(3) \(h = K_{\text{cr}}/K\)。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li>通用表达式：\(G(\mathrm{j}\omega) = \dfrac{K}{(1+\omega^2)^{3/2}}\angle(-3\arctan\omega)\)。</li></ol>
+<ul class="list-tight"><li>由 \(-3\arctan\omega_x = -180^\circ \implies \arctan\omega_x = 60^\circ \implies \omega_x = \sqrt{3} \approx 1.7321\,\mathrm{rad/s}\)。</li><li>此时 \((1+\omega_x^2)^{3/2} = (1+3)^{3/2} = 4^{3/2} = 8\)，故 \(G(\mathrm{j}\omega_x) = -\dfrac{K}{8}\)，\(h = \dfrac{8}{K}\)。</li></ul>
+<ol class="steps"><li><strong>(1) \(K = 2\sqrt{2} \approx 2.8284\)</strong>：</li></ol>
+<ul class="list-tight"><li>\(G(\mathrm{j}\omega_x) = -\dfrac{2\sqrt{2}}{8} = -\dfrac{\sqrt{2}}{4} \approx -0.3536\)。</li><li>\(h = \dfrac{8}{2\sqrt{2}} = 2\sqrt{2} \approx 2.8284\)，\(h(\mathrm{dB}) = 20\lg(2\sqrt{2}) = 30\lg 2 \approx 9.0309\,\mathrm{dB}\)。</li><li>截止频率：\(\dfrac{2\sqrt{2}}{(1+\omega_c^2)^{3/2}} = 1 \implies (1+\omega_c^2)^{3/2} = 2^{3/2} \implies 1 + \omega_c^2 = 2 \implies \omega_c = 1\,\mathrm{rad/s}\)（精确值！）。</li><li>相角裕度（<code>【计算器 DEG 模式】</code>）：\(\varphi(1) = -3\arctan(1) = -3\times 45^\circ = -135^\circ\)，故 \(\gamma = 180^\circ + (-135^\circ) = +45^\circ\)。</li><li>判稳：因 \(P=0\)，且 \(\gamma = 45^\circ &gt; 0^\circ\)、\(h = 2.8284 &gt; 1\)，<strong>闭环稳定</strong>。</li></ul>
+<ol class="steps"><li><strong>(2) \(K = 5\sqrt{5} \approx 11.1803\)</strong>：</li></ol>
+<ul class="list-tight"><li>\(G(\mathrm{j}\omega_x) = -\dfrac{5\sqrt{5}}{8} \approx -1.3975\)。</li><li>\(h = \dfrac{8}{5\sqrt{5}} \approx 0.7155\)，\(h(\mathrm{dB}) = 20\lg(0.71554) \approx -2.9073\,\mathrm{dB}\)。</li><li>截止频率：\(\dfrac{5\sqrt{5}}{(1+\omega_c^2)^{3/2}} = 1 \implies (1+\omega_c^2)^{3/2} = 5^{3/2} \implies 1 + \omega_c^2 = 5 \implies \omega_c = 2\,\mathrm{rad/s}\)（精确值！）。</li><li>相角裕度（<code>【计算器 DEG 模式】</code>）：\(\arctan 2 \approx 63.4349^\circ\)，故 \(\varphi(2) = -3\times 63.4349^\circ = -190.3048^\circ\)，\(\gamma = 180^\circ + (-190.3048^\circ) = -10.3048^\circ\)。</li><li>判稳：因 \(P=0\)，且 \(\gamma &lt; 0^\circ\)、\(h &lt; 1\)，<strong>闭环不稳定</strong>。</li></ul>
+<ol class="steps"><li><strong>(3) 物理关系</strong>：由于 \(\omega_x = \sqrt{3}\) 与增益 \(K\) 无关，且 \(\lvert G(\mathrm{j}\omega_x)\rvert = K/8 = K/K_{\text{cr}}\)，故 <strong>\(h = K_{\text{cr}}/K\)</strong>——它正好度量“当前增益再乘多少倍（\(&gt;1\)）就会达到临界稳定”或“需要缩到原来的几分之几（\(&lt;1\)）才能回到临界稳定”。</li></ol>
+<p><strong>易错提醒：</strong>\((1+\omega_c^2)^{3/2} = 5^{3/2}\) 直接两边同时取 \(2/3\) 次方就能精确得到 \(1+\omega_c^2=5\)，不要盲目用小数近似开方丢精度。</p>
+</div>
+</details>
+<details>
+<summary>第 8 题 · 展开答案与解析</summary>
+<div class="details-body">
+<p><strong>答案：</strong>8. (1) 系统 A <strong>稳定</strong>，\(\gamma_A = 45^\circ\)，保持稳定范围为 <strong>\(\omega_c &lt; 1\,\mathrm{rad/s}\) 或 \(\omega_c &gt; 4\,\mathrm{rad/s}\)</strong>；(2) 系统 B <strong>不稳定</strong>（\(N_+=0, N_-=1, Z=2\)），\(\gamma_B = -20^\circ\)，\(h_B(\mathrm{dB}) = -6\,\mathrm{dB}\)，\(h_B \approx 0.5012\)，增益需调整为原来的约 <strong>0.5012 倍（减小 6 dB）</strong>。</p>
+<p><strong>关键步骤：</strong></p>
+<ol class="steps"><li><strong>系统 A</strong>：</li></ol>
+<ul class="list-tight"><li>当前 \(\omega_c = 0.5\,\mathrm{rad/s} &lt; \omega_1 = 1\,\mathrm{rad/s}\)，即在 \(L(\omega) &gt; 0\,\mathrm{dB}\) 频段内相频曲线从未触碰 \(-180^\circ\) 线，故 \(N_+ = 0, N_- = 0 \implies Z = 0 - 0 = 0\)，<strong>闭环稳定</strong>。</li><li>相角裕度：\(\gamma_A = 180^\circ + \varphi(0.5) = 180^\circ + (-135^\circ) = +45^\circ\)。</li><li>改变增益 \(K\) 时，\(L(\omega)\) 曲线整体上下平移（\(\varphi(\omega)\) 不变）：</li><li>若 \(\omega_c &lt; 1\)：\(L&gt;0\) 段无穿越，\(N = 0, Z = 0\)（稳定）；</li><li>若 \(1 &lt; \omega_c &lt; 4\)：\(L&gt;0\) 段在 \(\omega_1=1\) 处上→下负穿越 1 次，\(N_-=1, Z=2\)（不稳定）；</li><li>若 \(\omega_c &gt; 4\)：\(\omega_1=1\) 负穿越 1 次，\(\omega_2=4\) 下→上正穿越 1 次，\(N = 1 - 1 = 0, Z = 0\)（再次稳定！）。</li><li>故稳定范围为 <strong>\(\omega_c &lt; 1\,\mathrm{rad/s}\) 或 \(\omega_c &gt; 4\,\mathrm{rad/s}\)</strong>。</li></ul>
+<ol class="steps"><li><strong>系统 B</strong>：</li></ol>
+<ul class="list-tight"><li>当前 \(\omega_c = 3\,\mathrm{rad/s} &gt; \omega_x = 2\,\mathrm{rad/s}\)，说明在 \(L(\omega) &gt; 0\,\mathrm{dB}\)（即 \(\omega &lt; 3\)）频段内，\(\varphi(\omega)\) 在 \(\omega_x = 2\) 处由<strong>上向下</strong>穿过 \(-180^\circ\) 线 1 次，计为 <strong>\(N_- = 1, N_+ = 0\)</strong>，故 \(Z = P - 2(N_+ - N_-) = 0 - 2(0-1) = 2\)，<strong>闭环不稳定（2 个正实部极点）</strong>。</li><li>相角裕度：\(\gamma_B = 180^\circ + \varphi(3) = 180^\circ + (-200^\circ) = -20^\circ\)。</li><li>幅值裕度（dB）：\(h_B(\mathrm{dB}) = -L(\omega_x) = -L(2) = -6\,\mathrm{dB}\)。</li><li>幅值裕度（线性倍数）：\(h_B = 10^{-6/20} = 10^{-0.3} \approx 0.5012\)。</li><li>临界调整：要使 \(L(2)\) 从 \(+6\,\mathrm{dB}\) 降到 \(0\,\mathrm{dB}\)，开环增益应<strong>减小 \(6\,\mathrm{dB}\)</strong>，即调整为原来的 <strong>\(0.5012\) 倍</strong>（约一半）。</li></ul>
+<p><strong>易错提醒：</strong>看系统 A 时题目给了 \(L(1)=-6\,\mathrm{dB}\)、\(L(4)=-18\,\mathrm{dB}\) 作为验证条件（均在 \(0\,\mathrm{dB}\) 以下，印证了当前不穿越）；系统 B 的幅值裕度公式是 \(h(\mathrm{dB}) = -L(\omega_x)\)，看到 \(L(2) = +6\,\mathrm{dB}\) 千万别漏掉最前面的负号！</p>
+</div>
+</details>
+<p>---</p>
+</section>
+<section id="sec-7">
+<h2><span class="sec">SECTION 07</span>重点复习与速记</h2>
+<h3 id="kp-7-1">7.1 必背公式与结论速记表</h3>
+<div class="table-wrap"><table class="striped">
+<thead><tr>
+<th class="num">徽章</th>
+<th>核心条目</th>
+<th>必背公式 / 结论</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">★</td>
+<td>频率特性替换</td>
+<td>\(G(\mathrm{j}\omega) = \left.G(s)\right\|_{s=\mathrm{j}\omega} = A(\omega)\mathrm{e}^{\mathrm{j}\varphi(\omega)}\)，模相乘除、角相加减</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>奈氏稳定判据</td>
+<td>\(Z = P - R = P - 2(N_+ - N_-)\)；稳定充要条件为不穿 \((-1,\mathrm{j}0)\) 且 \(Z = 0\)（\(R = P\)）</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>积分补弧法则</td>
+<td>\(\nu\) 阶积分环节：沿 \(\Gamma_s\) 从 \(\theta=0^\circ\) <strong>顺时针</strong>补 \(\nu\times 90^\circ\) 大圆弧扫向 \(\omega=0^+\)</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>相角裕度</td>
+<td>\(\gamma = 180^\circ + \varphi(\omega_c)\)，其中 \(\lvert G(\mathrm{j}\omega_c)H(\mathrm{j}\omega_c)\rvert = 1\)（\(L(\omega_c) = 0\,\mathrm{dB}\)）</td>
+</tr>
+<tr>
+<td class="num">★</td>
+<td>幅值裕度</td>
+<td>\(h = \dfrac{1}{\lvert G(\mathrm{j}\omega_x)H(\mathrm{j}\omega_x)\rvert}\)，\(h(\mathrm{dB}) = 20\lg h = -L(\omega_x)\)，其中 \(\varphi(\omega_x)=-180^\circ\)</td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>穿越方向易混对照</td>
+<td>奈氏：上→下为正 \(N_+\)；伯德（\(L&gt;0\)）：<strong>下→上</strong>为正 \(N_+\)；补弧穿越皆为<strong>负穿越</strong></td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>单位圆与负实轴对照</td>
+<td>单位圆 ↔ <mark>\(0\,\mathrm{dB}\)</mark>；单位圆外 ↔ <mark>\(L &gt; 0\,\mathrm{dB}\)</mark>；负实轴 ↔ <mark>\(-180^\circ\)</mark></td>
+</tr>
+<tr>
+<td class="num">◆</td>
+<td>稳定判定适用前提</td>
+<td>最小相位（\(P=0\)）且单交点：<mark>\(\gamma &gt; 0^\circ\) 且 \(h &gt; 1\)</mark> 才稳定；\(P&gt;0\) 不可套用</td>
+</tr>
+</tbody></table></div>
+<h3 id="kp-7-2">7.2 口诀</h3>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>补弧判稳口诀</strong>：「零不补、一补九、二补一百八，顺向扫向零正点；\(P\) 零不管虚轴点，上向下正、下向上负，减完乘二再算 \(Z\)。」</p></div></div>
+<div class="recap-item recap-mnemonic"><span class="recap-sym">▲</span><div class="recap-body"><p><strong>双图裕度口诀</strong>：「单位圆平零分贝，负实轴直负百八；<mark>先找 \(\omega_c\) 加百八，再找 \(\omega_x\) 取倒数</mark>，同正同大才算稳。」</p></div></div>
+<h3 id="kp-7-3">7.3 最易错 4 条</h3>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>\(P\) 误计虚轴极点</strong>：积分环节 \(1/s\) 的极点在虚轴上，<strong>绝对不计入 \(P\)</strong>，它只管补弧角度。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>半次穿越漏算或忘乘 2</strong>：含右极点或实轴起点在 \((-1,\mathrm{j}0)\) 左侧时，别忘了半次穿越是 \(\pm 1/2\)，且公式里是 \(2(N_+ - N_-)\)。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>相角裕度错写成减号</strong>：永远是 <mark>\(180^\circ + \varphi(\omega_c)\)</mark>（因为 \(\varphi(\omega_c)\) 本身是负角！）。</p></div></div>
+<div class="recap-item recap-qa"><span class="recap-sym">●</span><div class="recap-body"><p><strong>\(h(\mathrm{dB})\) 漏负号或算错模式</strong>：\(h(\mathrm{dB}) = -L(\omega_x)\)，\(L(\omega_x) &gt; 0\) 时 \(h(\mathrm{dB}) &lt; 0\)（不稳定）；算 <code>atan</code> 务必核对 <code>DEG</code>。</p></div></div>
+<h3 id="kp-7-4">7.4 考前 30 秒自问自答</h3>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：奈氏判据为什么盯紧 \((-1,\mathrm{j}0)\)？</strong> 答：因为闭环特征方程 \(1 + G(s)H(s) = 0 \iff G(s)H(s) = -1 + \mathrm{j}0\)。</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：教材说“从 \(\omega=0^+\) 逆时针补作虚圆弧”，为什么又说“顺时针补弧”？</strong> 答：同一条弧！沿 \(\Gamma_s\) 闭合方向箭头是<mark>从 \(\theta=0^\circ\) 顺时针扫向 \(\omega=0^+\)</mark>；画笔从 \(\omega=0^+\) 倒退回 \(\theta=0^\circ\) 才是逆时针。</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：求稳定 \(K\) 范围做完后怎么 30 秒验算？</strong> 答：立刻列三阶/四阶劳斯表，令首列全正，结果和临界频率 \(\omega_x\) 必完全一致！</p></div></div>
+<div class="recap-item recap-pitfall"><span class="recap-sym">●</span><div class="recap-body"><p><strong>问：最小相位系统 \(L(\omega_x) = +6\,\mathrm{dB}\) 时稳不稳定？增益要怎么调？</strong> 答：不稳定（\(h(\mathrm{dB}) = -6\,\mathrm{dB} &lt; 0\)），增益需减小 \(6\,\mathrm{dB}\)（变为原来的 \(10^{-6/20} \approx 0.5012\) 倍）达到临界稳定。</p></div></div>
+</section>
+<div class="footer-note">《自动控制原理》7 天 21 小时零基础冲 90 分离线讲义 · Day 6 ｜ 全部数学结果已通过 Python 独立复算并与《自动控制原理习题解析（第三版）》核对 ｜ 零外部 CDN，支持手机、平板与 A4 打印展开答案。</div>
+  </article>
+
+  <aside aria-label="本日速记">
+    <div class="side-card">
+      <h4>TODAY AT A GLANCE</h4>
+      <div class="side-title">Day 6 频域与判稳卡</div>
+      <p>今天打通三大模块：频率特性与 7 典型环节（5-2 母题）、奈氏图补弧与判据逆用（5-14 / 5-16）、伯德图对应与稳定裕度 <em>γ / h</em>（必选 5-4）。</p>
+      <div class="side-rule"></div>
+      <p class="side-note">建议节奏：回炉 15 min → 精讲 90 min → Q9/Q10 20 min → 练习 40 min → 复盘 15 min。</p>
+    </div>
+    <div class="side-card">
+      <h4>NYQUIST CRITERION</h4>
+      <div class="side-formula">\(Z = P - R = P - 2(N_+ - N_-)\)</div>
+      <table class="mini-table">
+        <thead><tr><th>项</th><th>几何含义</th><th>计数</th></tr></thead>
+        <tbody>
+          <tr><td>\(N_+\)</td><td>上→下穿 \((-\infty,-1)\)</td><td>\(+1\)（半次 \(+1/2\)）</td></tr>
+          <tr><td>\(N_-\)</td><td>下→上穿 \((-\infty,-1)\)</td><td>\(-1\)（半次 \(-1/2\)）</td></tr>
+          <tr><td>\(\nu\)</td><td>积分环节阶次</td><td>补 \(\nu\times 90^\circ\) 大圆弧</td></tr>
+        </tbody>
+      </table>
+      <p class="side-note">\(Z = 0\) 闭环稳定；补弧产生的穿越皆按<strong>负穿越</strong>计。</p>
+    </div>
+    <div class="side-card">
+      <h4>STABILITY MARGINS</h4>
+      <div class="side-formula">\(\gamma = 180^\circ + \varphi(\omega_c),\quad h = \dfrac{1}{\lvert G(\mathrm{j}\omega_x)\rvert}\)</div>
+      <p><strong>截止频率 \(\omega_c\)：</strong>\(\lvert G(\mathrm{j}\omega_c)\rvert = 1\) ↔ \(L(\omega_c) = 0\,\mathrm{dB}\)</p>
+      <p><strong>穿越频率 \(\omega_x\)：</strong>\(\varphi(\omega_x) = -180^\circ\) ↔ 负实轴</p>
+      <p class="side-note">最小相位（\(P=0\)）：<strong>\(\gamma &gt; 0^\circ\) 且 \(h &gt; 1\)</strong> 稳定。</p>
+    </div>
+    <div class="side-card">
+      <h4>QUICK JUMP</h4>
+      <div class="side-title">考前 30 秒速记</div>
+      <p>含 0/I/II 型补弧表、奈氏↔伯德对照表、双口诀、最易错 4 条与闭卷自问自答。</p>
+      <p><a href="#sec-7">→ 直达第 7 节 重点复习与速记</a></p>
+    </div>
+  </aside>
+</div>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "\\[", right: "\\]", display: true},
+    {left: "$$", right: "$$", display: true},
+    {left: "\\(", right: "\\)", display: false}
+  ],
+  throwOnError: false,
+  strict: false
+});
+</script>
+</body>
+</html>

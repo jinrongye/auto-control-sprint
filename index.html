@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动控制原理 · 7 天 90 分零基础冲刺讲义</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234E5739'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='16' fill='%23FCFBF7' font-family='serif'%3E%E6%8E%A7%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --c-bg:#F2F1EA;
+  --c-surface:#FCFBF7;
+  --c-surface-alt:#F7F6EF;
+  --c-text:#2C3027;
+  --c-muted:#6D7161;
+  --c-border:#DADBCB;
+  --c-primary:#747C5A;
+  --c-primary-strong:#4E5739;
+  --c-primary-soft:#E3E7D7;
+  --c-primary-tint:#F0F2E8;
+  --c-example:#7B6843;
+  --shadow:0 8px 22px rgba(71,76,55,.07);
+  --radius:8px;
+  --font-serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",Georgia,serif;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"SFMono-Regular","Cascadia Code",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:var(--font-sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.masthead{border-bottom:1px solid var(--c-border);background:var(--c-surface)}
+.masthead-inner{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.12em;font-weight:700;color:var(--c-primary-strong)}
+.brand-seal{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--c-primary-strong);border-radius:50%;font-family:var(--font-serif);font-size:15px}
+.issue{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--c-muted)}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 72px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;color:var(--c-muted);margin:0 0 10px}
+h1{font-family:var(--font-serif);font-size:clamp(30px,4.5vw,48px);line-height:1.18;margin:0 0 14px;color:#252C1F}
+.lede{font-size:15.5px;color:var(--c-muted);max-width:740px;margin:0 0 18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.badge{font-family:var(--font-mono);font-size:12px;color:#49513A;background:rgba(255,255,255,.65);border:1px solid var(--c-border);padding:4px 11px;border-radius:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--c-primary-strong);color:#FCFBF7;padding:12px 22px;border-radius:6px;font-weight:700;font-size:15px;box-shadow:var(--shadow);transition:transform .16s ease,background .16s ease}
+.btn-primary:hover{background:#3F472E;transform:translateY(-1px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:var(--c-surface);color:var(--c-primary-strong);border:1px solid var(--c-border);padding:12px 18px;border-radius:6px;font-weight:600;font-size:14.5px;transition:background .16s ease}
+.btn-secondary:hover{background:var(--c-primary-tint)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:9px;min-height:192px;padding:20px 20px 16px;background:var(--c-surface);border:1px solid var(--c-border);border-top:3px solid var(--c-primary);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(71,76,55,.12);border-color:var(--c-primary)}
+.card.bonus-card{border-top-color:var(--c-example)}
+.card-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.num{font-family:var(--font-serif);font-size:32px;line-height:1;color:var(--c-primary);letter-spacing:-.03em}
+.card.bonus-card .num{color:var(--c-example)}
+.meta-r{font-family:var(--font-mono);font-size:11px;color:var(--c-muted)}
+.title{font-family:var(--font-serif);font-size:18px;font-weight:700;line-height:1.4;color:#252C1F}
+.desc{font-size:13.5px;line-height:1.7;color:var(--c-muted);margin:0}
+.foot{margin-top:auto;padding-top:10px;border-top:1px dashed var(--c-border);display:flex;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--c-primary-strong)}
+.tips{margin-top:36px;padding:18px 20px;background:var(--c-surface);border:1px solid var(--c-border);border-left:4px solid var(--c-primary-strong);border-radius:4px}
+.tips h2{font-family:var(--font-serif);font-size:18px;margin:0 0 8px;color:#252C1F}
+.tips ul{margin:0;padding-left:20px;font-size:14px;color:var(--c-muted)}
+.tips li{margin:4px 0}
+.tips strong{color:var(--c-text)}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--c-border);font-size:12.5px;color:var(--c-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){
+  .issue{display:none}
+  .wrap{padding:26px 16px 52px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .card{min-height:0;padding:16px 16px 14px}
+  .btn-primary,.btn-secondary{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="brand-seal">控</span><span>自动控制原理 · 7 天 90 分冲刺讲义</span></div>
+    <div class="issue">胡寿松第 7 版（第 1–5 章）· 橄榄手册</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="kicker">MOBILE &amp; TABLET READY · LOCAL ZERO-CDN KATEX</p>
+  <h1>自动控制原理 7 天冲刺讲义</h1>
+  <p class="lede">面向零基础冲刺 90 分的逐日讲义库：一对一家教级零跳步推导，内嵌矢量 SVG 图示与本地 KaTeX 数学公式（零外部 CDN，手机/平板/电脑秒开，支持导出 A4 PDF）。</p>
+
+  <div class="badges">
+    <span class="badge">7 天 · 21 小时（1260 min）</span>
+    <span class="badge">68 道精练与模拟题（含 8 道附加题）</span>
+    <span class="badge">10 道高频简答模板（Q1–Q10）</span>
+    <span class="badge">30 张内联矢量 SVG</span>
+    <span class="badge">6,576 个 KaTeX 公式</span>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn-primary" href="pages/all.html">打开 7 天总合集（一页通读 · 支持分页打印）</a>
+    <a class="btn-secondary" href="pages/day1.html">从 Day 1 开始学 →</a>
+  </div>
+
+  <section class="grid" aria-label="每日讲义目录">
+    <a class="card" href="pages/day1.html">
+      <div class="card-top"><span class="num">01</span><span class="meta-r">180 min · Q1/Q2</span></div>
+      <div class="title">数学电路通关 + 第 1 章 + RLC/运放建模</div>
+      <p class="desc">拉氏变换 10 常用对、部分分式、复数模幅角、开/闭/复合控制、例 2-1/2-8 与 2-4/2-9/2-12 零跳步。</p>
+      <div class="foot"><span>概念 3 + 计算 5</span><span>3 张 SVG →</span></div>
+    </a>
+
+    <a class="card" href="pages/day2.html">
+      <div class="card-top"><span class="num">02</span><span class="meta-r">180 min · Q3</span></div>
+      <div class="title">结构图等效化简 + 信号流图与梅森公式</div>
+      <p class="desc">比较点/引出点移动四铁律、双输入叠加原理、2-17～2-20 双法对照、2-22(1) 防漏回路清单法。</p>
+      <div class="foot"><span>概念 2 + 计算 6</span><span>11 张 SVG →</span></div>
+    </a>
+
+    <a class="card" href="pages/day3.html">
+      <div class="card-top"><span class="num">03</span><span class="meta-r">180 min · Q4/Q5</span></div>
+      <div class="title">时域性能 + 一/二阶系统 + 稳态误差</div>
+      <p class="desc">3-3 反求传函、ζ 四态与 tr 推导、3-5 动态指标、3-6 稳态误差，另配二阶反求参数附加题。</p>
+      <div class="foot"><span>9 题（含附加 2）</span><span>3 张 SVG →</span></div>
+    </a>
+
+    <a class="card" href="pages/day4.html">
+      <div class="card-top"><span class="num">04</span><span class="meta-r">180 min · Q6</span></div>
+      <div class="title">劳斯稳定判据 + 根轨迹七条法则</div>
+      <p class="desc">3-11/3-12 两种特殊情形与纯虚根、3-13/3-14 劳斯逆用、例 4-1 根轨迹完整七步拆解。</p>
+      <div class="foot"><span>概念 2 + 计算 6</span><span>3 张 SVG →</span></div>
+    </a>
+
+    <a class="card" href="pages/day5.html">
+      <div class="card-top"><span class="num">05</span><span class="meta-r">180 min · Q7/Q8</span></div>
+      <div class="title">根轨迹实战 + 广义/零度根轨迹</div>
+      <p class="desc">猜想做题法 4-2、出射角量角、4-11/4-12 参数根轨迹、4-14 零度根轨迹及两道绘制附加题。</p>
+      <div class="foot"><span>8 题（含附加 2）</span><span>3 张 SVG →</span></div>
+    </a>
+
+    <a class="card" href="pages/day6.html">
+      <div class="card-top"><span class="num">06</span><span class="meta-r">180 min · Q9/Q10</span></div>
+      <div class="title">频率特性 + 奈氏判据 + 伯德图与稳定裕度</div>
+      <p class="desc">5-2 反求频率特性、5-14 补弧、5-16 逆用求 K，伯德图对应与 5-4 稳定裕度 γ/h 附加题。</p>
+      <div class="foot"><span>8 题（含附加 2）</span><span>4 张 SVG →</span></div>
+    </a>
+
+    <a class="card bonus-card" href="pages/day7.html">
+      <div class="card-top"><span class="num">07</span><span class="meta-r">180 min · 模拟卷</span></div>
+      <div class="title">全真 100 分冲刺模拟卷 + 考前速查卡</div>
+      <p class="desc">30 条总公式矩阵、10 道简答采分总索引、17 题全真自编模拟卷（100 分）+ 2 道挑战附加题。</p>
+      <div class="foot"><span>19 题（含附加 2）</span><span>3 张 SVG →</span></div>
+    </a>
+  </section>
+
+  <section class="tips">
+    <h2>手机 / 平板 / 电脑阅读小贴士</h2>
+    <ul>
+      <li><strong>收藏本页</strong>：手机浏览器可“添加到主屏幕”，平板分屏一边看讲义一边拿草稿纸跟算。</li>
+      <li><strong>公式零外链</strong>：全部 KaTeX 字体已随站内置，长公式支持在框内左右滑动，不撑破手机屏幕。</li>
+      <li><strong>折叠答案与打印</strong>：题目答案默认折叠，点击展开核对；电脑浏览器按 <code>Ctrl + P</code> 打印会自动展开全部答案。</li>
+      <li><strong>计算器提醒</strong>：幅角、出射角、相角裕度 γ 用 <strong>DEG</strong> 模式；二阶上升时间 t<sub>r</sub> 用 <strong>RAD</strong> 模式。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>范围：胡寿松《自动控制原理》第 7 版第 1–5 章（不含校正/离散/非线性/状态空间）</span>
+    <span>样板 C · 橄榄手册 · 本地 KaTeX 静态站点</span>
+  </footer>
+</main>
+</body>
+</html>
